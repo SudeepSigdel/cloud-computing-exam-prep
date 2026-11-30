@@ -54,7 +54,7 @@ for group, files in SECTIONS:
                      r'<pre class="mermaid">\1</pre>', out, flags=re.S)
         # toc entries: h1 + h2 of this file
         first = True
-        for m in re.finditer(r'<h([12]) id="([^"]+)">(.*?)</h\1>', out, flags=re.S):
+        for m in re.finditer(r'<h([12])s+id="([^"]+)">(.*?)</h\1>', out, flags=re.S):
             lvl, hid, txt = m.groups()
             txt = re.sub(r'<[^>]+>', '', txt)
             if lvl == "1":
