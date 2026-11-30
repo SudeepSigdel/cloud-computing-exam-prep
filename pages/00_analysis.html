@@ -1,0 +1,402 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="on">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="00--analysis-syllabus-exam-pattern-priorities--predictions">00 —
+Analysis: Syllabus, Exam Pattern, Priorities &amp; Predictions</h1>
+<blockquote class="warn">
+<p> <strong>Important limitation:</strong>
+<code>past year questions.txt</code> in this folder is <strong>empty (0
+bytes)</strong>, so <strong>no frequency table could be built from real
+papers</strong>. Everything below is based on the <strong>syllabus
+(CSC481)</strong>, <strong>hours per unit</strong>, and the standard
+<strong>TU BSc CSIT Semester VIII</strong> paper pattern. Predictions
+are <em>informed estimates</em>, not counts. <strong>If you paste the
+past questions into that file, tell me and I'll add a real frequency
+table.</strong></p>
+</blockquote>
+<hr />
+<h2
+id="1-syllabus-breakdown-full-marks-60-theory--20--20-lab-3-credit-hrs-45-hrs">1.
+Syllabus breakdown (Full marks 60 theory + 20 + 20 lab; 3 credit hrs; 45
+hrs)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Title</th>
+<th>Hours</th>
+<th>Sub-topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Introduction to Cloud Computing</td>
+<td><strong>6</strong></td>
+<td>Evolution · characteristics · types of cloud &amp; services ·
+benefits &amp; challenges · applications · cloud storage · service
+requirements · cloud &amp; dynamic infrastructure · adoption</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Cloud Computing Architecture</td>
+<td><strong>6</strong></td>
+<td>PaaS, SaaS, IaaS · public, private, community, hybrid · design &amp;
+implementation using SOA · security, trust, privacy</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Cloud Virtualization Technology</td>
+<td><strong>10</strong></td>
+<td>Virtualization intro · types · implementation levels · benefits ·
+server virtualization · virtualization software · hypervisor types ·
+load balancing · infrastructure requirement</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Cloud Programming Models</td>
+<td><strong>12</strong></td>
+<td>Thread · Task · <strong>Map-Reduce</strong> · parallel efficiency of
+MR · enterprise batch processing using MR · comparison
+thread/task/MR</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Cloud Security</td>
+<td><strong>6</strong></td>
+<td>Issues, challenges, risks · SaaS security · monitoring ·
+architecture design · data &amp; application security · <strong>VM
+security</strong> · legal issues · multi-tenancy</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Cloud Platforms and Applications</td>
+<td><strong>12</strong></td>
+<td>Web services · <strong>App Engine</strong> · <strong>Azure</strong>
+· <strong>Aneka</strong> · open challenges · scientific apps · business
+&amp; consumer apps</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Weight by hours:</strong> U4 (12) = U6 (12) &gt; U3 (10) &gt;
+U1 = U2 = U5 (6 each).</p>
+<hr />
+<h2 id="2-exam-pattern-standard-tu-semester-viii">2. Exam pattern
+(standard TU Semester VIII)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theory marks</td>
+<td><strong>60</strong> (pass 24) + 20 internal + 20 lab (pass 8 +
+8)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>3 hours</td>
+</tr>
+<tr>
+<td><strong>Section A</strong> (long)</td>
+<td>3 questions, <strong>attempt any 2</strong> → 2 ×
+<strong>10</strong> = 20</td>
+</tr>
+<tr>
+<td><strong>Section B</strong> (short)</td>
+<td>9 questions, <strong>attempt any 8</strong> → 8 × <strong>5</strong>
+= 40</td>
+</tr>
+<tr>
+<td>Style</td>
+<td>Often 2–3 linked parts per question; Q12-type "short notes on a) …
+b) …"</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Pattern assumed from other TU Sem-VIII papers in this repo; the
+marks split 2×10 + 8×5 = 60. Verify against your own paper.)</em></p>
+<hr />
+<h2 id="3-priority-ranking-by-typical-tu-emphasis--hours">3. Priority
+ranking (by typical TU emphasis + hours)</h2>
+<h3 id="must-know">MUST-KNOW</h3>
+<ol type="1">
+<li><strong>Service models IaaS / PaaS / SaaS</strong> — definitions,
+examples, comparison (U2)</li>
+<li><strong>Deployment models</strong> public / private / community /
+hybrid (U2)</li>
+<li><strong>MapReduce</strong> — model, phases, word-count, parallel
+efficiency (U4)</li>
+<li><strong>Hypervisor types</strong>, types of virtualization,
+benefits, implementation levels (U3)</li>
+<li><strong>Cloud security issues/risks; multi-tenancy; VM security;
+SaaS security</strong> (U5)</li>
+<li><strong>Characteristics, benefits &amp; challenges of cloud</strong>
+(U1)</li>
+<li><strong>Google App Engine / Azure / Aneka</strong> (U6)</li>
+<li><strong>Thread vs Task vs MapReduce comparison</strong> (U4)</li>
+<li><strong>SOA + cloud</strong>, <strong>load balancing</strong> (U2,
+U3)</li>
+</ol>
+<h3 id="important">IMPORTANT</h3>
+<ul>
+<li>Cloud adoption, dynamic infrastructure, cloud storage, evolution
+(U1)</li>
+<li>Trust &amp; privacy, shared responsibility (U2)</li>
+<li>Server virtualization (full vs para), virtualization software
+(U3)</li>
+<li>Enterprise batch processing with MR, task computing HPC/HTC/MTC
+(U4)</li>
+<li>Security monitoring, security architecture, data/app security, legal
+issues (U5)</li>
+<li>Web services (SOAP/REST/WSDL/UDDI), open challenges,
+scientific/business/consumer apps (U6)</li>
+</ul>
+<h3 id="good-to-know">GOOD TO KNOW</h3>
+<ul>
+<li>Grid vs cloud vs cluster, VM vs container, infrastructure
+requirements, SLA details.</li>
+</ul>
+<hr />
+<h2
+id="4-predicted-questions-reasoning-syllabus-keywords--usual-tu-style">4.
+Predicted questions (reasoning: syllabus keywords + usual TU style)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Predicted question</th>
+<th>Marks</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Explain IaaS, PaaS, SaaS with examples;
+compare</strong></td>
+<td>10</td>
+<td>very high</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Explain public/private/community/hybrid cloud</strong></td>
+<td>5/10</td>
+<td>very high</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Explain MapReduce with example (word count)</strong></td>
+<td>10/5</td>
+<td>very high</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>What is hypervisor? Types with diagram</strong></td>
+<td>5/10</td>
+<td>very high</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Cloud characteristics; benefits &amp;
+challenges</strong></td>
+<td>5</td>
+<td>high</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Types/benefits of virtualization; implementation
+levels</strong></td>
+<td>5/10</td>
+<td>high</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Cloud security issues &amp; risks</strong> /
+multi-tenancy</td>
+<td>5/10</td>
+<td>high</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>VM security / SaaS security</strong></td>
+<td>5</td>
+<td>high</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Compare Thread, Task and MapReduce</strong></td>
+<td>5/10</td>
+<td>high</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Google App Engine / Azure / Aneka</strong> (short
+notes)</td>
+<td>5</td>
+<td>high</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Cloud and SOA</strong></td>
+<td>5/10</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Load balancing</strong></td>
+<td>5</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Parallel efficiency of MapReduce</strong></td>
+<td>5</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Cloud adoption / dynamic infrastructure / cloud
+storage</strong></td>
+<td>5</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Legal issues; data &amp; application security</strong></td>
+<td>5</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Web services; open challenges; cloud
+applications</strong></td>
+<td>5</td>
+<td>medium</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="imp">
+<p> <strong>Short-note (Q12) candidates:</strong> Hypervisor · Load
+balancing · Cloud storage · Multi-tenancy · Aneka · Google App Engine ·
+Web services · Cloud bursting · Virtualization benefits · Task
+computing.</p>
+</blockquote>
+<hr />
+<h2 id="5-study-depth-decision">5. Study depth decision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>U2 + U3</td>
+<td>biggest question families (service/deployment models,
+hypervisor)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>U4</td>
+<td>12 hrs, MapReduce near-certain</td>
+</tr>
+<tr>
+<td>3</td>
+<td>U6</td>
+<td>12 hrs, platform short notes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>U5</td>
+<td>security — easy marks with bulleted lists</td>
+</tr>
+<tr>
+<td>5</td>
+<td>U1</td>
+<td>definitions, characteristics, benefits</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-syllabus-coverage-check">6. Syllabus coverage check</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sub-topic</th>
+<th>Where</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evolution, characteristics, types, benefits/challenges,
+applications, storage, requirements, dynamic infrastructure,
+adoption</td>
+<td>U1 §1.1–1.10</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>PaaS/SaaS/IaaS, public/private/community/hybrid, SOA,
+security-trust-privacy</td>
+<td>U2 §2.2–2.5</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Virtualization, types, levels, benefits, server virtualization,
+software, hypervisor, load balancing, infrastructure</td>
+<td>U3 §3.1–3.9</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Thread, task, MapReduce, parallel efficiency, batch processing,
+comparison</td>
+<td>U4 §4.2–4.7</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Issues/risks, SaaS sec, monitoring, architecture, data/app sec, VM
+sec, legal, multi-tenancy</td>
+<td>U5 §5.1–5.8</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Web services, App Engine, Azure, Aneka, open challenges, scientific,
+business/consumer</td>
+<td>U6 §6.1–6.8</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No syllabus gaps.</strong> <em>Notes:</em> service
+names/features reflect the textbook-era platforms (Buyya; Saurabh);
+modern product names differ (e.g., Firestore replaces classic App Engine
+Datastore). If your lecturer's slides use older names, write those.</p>
+<div class="pager"><span></span><a href="03_study_plan.html" style="text-align:right"><small>Next</small>Study plan</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

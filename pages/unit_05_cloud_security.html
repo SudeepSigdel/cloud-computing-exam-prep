@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 5 · Cloud Security — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="on">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="unit-5--cloud-security-6-hrs-starstarstar">Unit 5 — Cloud
+Security (6 hrs) <span class="pri p3">Must-know</span></h1>
+<blockquote>
+<p>Typical questions: security issues/challenges/risks, SaaS security,
+VM security, multi-tenancy, legal issues. Use CIA triad + numbered
+lists.</p>
+</blockquote>
+<hr />
+<h2 id="51-security-issues-challenges-and-risks-starstarstar">5.1
+Security Issues, Challenges and Risks <span class="pri p3">Must-know</span></h2>
+<p><strong>CIA triad:</strong> <strong>Confidentiality</strong> (only
+authorized see data) · <strong>Integrity</strong> (data not altered) ·
+<strong>Availability</strong> (data/service accessible).</p>
+<p><strong>Security issues / risks:</strong></p>
+<ol type="1">
+<li><strong>Data breach / data loss</strong> (leak, deletion,
+corruption)</li>
+<li><strong>Data privacy &amp; location</strong> — unknown storage
+location, cross-border law</li>
+<li><strong>Insecure interfaces &amp; APIs</strong></li>
+<li><strong>Account / service hijacking</strong>, weak authentication,
+credential theft</li>
+<li><strong>Insider threat</strong> (malicious provider/customer
+employee)</li>
+<li><strong>Multi-tenancy</strong> — co-resident attack, side-channel,
+isolation failure</li>
+<li><strong>Denial of Service (DoS/DDoS)</strong></li>
+<li><strong>Malware injection, VM escape</strong>, hypervisor
+attacks</li>
+<li><strong>Vendor lock-in &amp; loss of control</strong></li>
+<li><strong>Insufficient due diligence, shared-technology
+vulnerabilities</strong></li>
+<li><strong>Compliance / audit</strong> difficulty; <strong>data
+remanence</strong></li>
+<li><strong>Abuse of cloud services</strong> (use for attacks)</li>
+</ol>
+<p><strong>Challenges:</strong> lack of visibility/control, shared
+responsibility confusion, standards absent, integrating with on-prem
+security, securing data in transit/at rest/in use, identity management
+at scale.</p>
+<p><strong>Risk types:</strong> technical (attacks) · operational
+(outage) · legal/compliance · organizational (lock-in, provider
+bankruptcy).</p>
+<hr />
+<h2 id="52-software-as-a-service-saas-security-starstarstar">5.2
+Software-as-a-Service (SaaS) Security <span class="pri p3">Must-know</span></h2>
+<p>Provider controls the app, so customer must <strong>trust and
+verify</strong>. Key concerns:</p>
+<ul>
+<li><strong>Data security</strong> — encryption at rest/in transit, data
+segregation between tenants, backup, <strong>data
+remanence/deletion</strong>.</li>
+<li><strong>Application security</strong> — web vulns (<strong>OWASP Top
+10</strong>: SQL injection, XSS, CSRF), secure SDLC, patching,
+<strong>API security</strong>.</li>
+<li><strong>Identity &amp; access management</strong> — authentication,
+<strong>SSO, federation (SAML/OAuth)</strong>, MFA, RBAC.</li>
+<li><strong>Availability</strong> — SLA, DR, uptime.</li>
+<li><strong>Privacy &amp; compliance</strong> — GDPR, HIPAA; audit
+logs.</li>
+<li><strong>Network security</strong> — TLS, firewalls, DDoS
+protection.</li>
+<li><strong>Customer responsibility:</strong> user accounts, passwords,
+data classification, config. <strong>Measures:</strong> vet provider
+(certifications), contract/SLA, encryption with customer-held keys,
+monitoring, exit plan.</li>
+</ul>
+<hr />
+<h2 id="53-security-monitoring-starstar">5.3 Security Monitoring
+<span class="pri p2">Important</span></h2>
+<p>Continuous <strong>collection, analysis and alerting</strong> of
+security events to detect threats early.</p>
+<ul>
+<li><strong>What:</strong> logs (system, network, application, access),
+traffic flows, VM activity, configuration changes, user behavior.</li>
+<li><strong>Tools/techniques:</strong> <strong>SIEM</strong> (log
+correlation), <strong>IDS/IPS</strong>, vulnerability scanning,
+file-integrity monitoring, <strong>audit trails</strong>, anomaly
+detection, security dashboards (e.g., AWS CloudTrail/GuardDuty, Azure
+Monitor).</li>
+<li><strong>Goals:</strong> detect breaches, ensure compliance, incident
+response/forensics, SLA verification.</li>
+<li><strong>Challenge:</strong> multi-tenant visibility — customers
+cannot see provider's layers; need provider-supplied logs/APIs.</li>
+</ul>
+<hr />
+<h2 id="54-security-architecture-design-starstar">5.4 Security
+Architecture Design <span class="pri p2">Important</span></h2>
+<p>Layered ("defence in depth") design:</p>
+<pre class="mermaid">flowchart TB
+    A[&quot;Governance, risk, compliance, policies&quot;] --&gt; B[&quot;Identity &amp; access management (IAM)&quot;]
+    B --&gt; C[&quot;Application security&quot;]
+    C --&gt; D[&quot;Data security (encryption, key mgmt, DLP)&quot;]
+    D --&gt; E[&quot;Virtualization / VM &amp; hypervisor security&quot;]
+    E --&gt; F[&quot;Network security (firewall, IDS/IPS, VPN, segmentation)&quot;]
+    F --&gt; G[&quot;Physical security (data centre)&quot;]</pre>
+<p><strong>Principles:</strong> least privilege · defence in depth ·
+separation of duties · secure by default · zero trust · fail-safe
+defaults · audit everything. <strong>Components:</strong> IAM,
+encryption &amp; key management, firewalls/WAF, IDS/IPS, SIEM,
+backup/DR, secure APIs, VM isolation, compliance management.
+<strong>Trust boundaries:</strong> provider vs consumer responsibilities
+per service model (IaaS: customer secures OS &amp; up; SaaS: provider
+secures nearly all).</p>
+<hr />
+<h2 id="55-data-and-application-security-starstarstar">5.5 Data and
+Application Security <span class="pri p3">Must-know</span></h2>
+<p><strong>Data security (lifecycle: create → store → use → share →
+archive → destroy):</strong></p>
+<ul>
+<li><strong>Encryption</strong> at rest (AES), in transit (TLS/SSL), key
+management (HSM, customer-managed keys).</li>
+<li><strong>Access control</strong> (RBAC), authentication/MFA.</li>
+<li><strong>Data segregation</strong>, masking/tokenization,
+<strong>DLP</strong>.</li>
+<li><strong>Backup &amp; recovery</strong>, <strong>secure
+deletion</strong>, data classification, integrity checks
+(hash/signature). <strong>Application security:</strong></li>
+<li>Secure coding &amp; testing (SAST/DAST), patching, <strong>input
+validation</strong>.</li>
+<li>Protect against injection, XSS, CSRF, broken authentication.</li>
+<li><strong>WAF</strong>, API gateways, rate limiting, secrets
+management, DevSecOps.</li>
+</ul>
+<hr />
+<h2 id="56-virtual-machine-security-starstarstar">5.6 Virtual Machine
+Security <span class="pri p3">Must-know</span></h2>
+<p><strong>Threats:</strong> <strong>VM escape</strong> (guest breaks
+into hypervisor/host), <strong>VM sprawl</strong> (forgotten insecure
+VMs), <strong>hypervisor compromise (hyperjacking)</strong>,
+<strong>co-resident / side-channel attacks</strong>, <strong>VM image
+tampering/ vulnerable templates</strong>, <strong>snapshot/ migration
+exposure</strong> (memory in transit), <strong>inter-VM traffic
+invisible</strong> to physical firewalls, <strong>DoS</strong> by
+resource hogging. <strong>Countermeasures:</strong> harden &amp; patch
+hypervisor, minimize its attack surface; <strong>isolate</strong> VMs
+(VLAN, virtual firewalls); secure/sign VM images; encrypt snapshots
+&amp; live-migration traffic; <strong>access control</strong> on
+management console; monitor VMs (introspection, IDS); anti-malware;
+resource limits; delete unused VMs; separate trust levels onto different
+hosts.</p>
+<hr />
+<h2 id="57-legal-issues-and-aspects-starstar">5.7 Legal Issues and
+Aspects <span class="pri p2">Important</span></h2>
+<ul>
+<li><strong>Data location / jurisdiction</strong> — data stored abroad
+falls under foreign laws (e.g., US PATRIOT Act).</li>
+<li><strong>Data protection &amp; privacy laws</strong> —
+<strong>GDPR</strong>, HIPAA, PCI-DSS; Nepal's <strong>Electronic
+Transactions Act 2063 / Privacy Act 2075</strong>.</li>
+<li><strong>Ownership of data &amp; IP</strong>;
+<strong>e-discovery</strong>, subpoenas, law-enforcement access.</li>
+<li><strong>Contracts &amp; SLAs</strong> — liability, penalties, breach
+notification, termination &amp; data return/deletion,
+<strong>exit/lock-in</strong>.</li>
+<li><strong>Compliance &amp; audit</strong> rights; <strong>third-party
+/ sub-contractor</strong> liability.</li>
+<li><strong>Cybercrime laws</strong>; copyright/licensing.</li>
+</ul>
+<hr />
+<h2 id="58-multi-tenancy-issues-starstarstar">5.8 Multi-tenancy Issues
+<span class="pri p3">Must-know</span></h2>
+<p><strong>Multi-tenancy:</strong> one instance/infrastructure
+<strong>serves multiple customers (tenants)</strong> with logical
+isolation of their data and config.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data isolation/leakage</strong></td>
+<td>One tenant sees another's data (bad query/config)</td>
+</tr>
+<tr>
+<td><strong>Co-residency attacks</strong></td>
+<td>Malicious tenant on same host uses side channels</td>
+</tr>
+<tr>
+<td><strong>Noisy neighbour</strong></td>
+<td>One tenant hogs CPU/IO, degrading others</td>
+</tr>
+<tr>
+<td><strong>Customization limits</strong></td>
+<td>Hard to tailor shared app per tenant</td>
+</tr>
+<tr>
+<td><strong>Compliance/audit</strong></td>
+<td>Different regulatory needs on shared platform</td>
+</tr>
+<tr>
+<td><strong>Fault propagation</strong></td>
+<td>Failure/attack affects all tenants</td>
+</tr>
+<tr>
+<td><strong>Security of shared stack</strong></td>
+<td>One flaw impacts everyone</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Models:</strong> shared DB+shared schema (cheap, weakest
+isolation) → shared DB + separate schema → separate DB per tenant
+(strong isolation, costly). <strong>Mitigation:</strong> strong
+isolation (hypervisor/containers), encryption per tenant, quotas/QoS,
+RBAC, tenant-aware monitoring, dedicated hosts for sensitive
+tenants.</p>
+<div class="pager"><a href="unit_04_programming_models.html"><small>Previous</small>Unit 4 · Cloud Programming Models</a><a href="unit_06_platforms_applications.html" style="text-align:right"><small>Next</small>Unit 6 · Cloud Platforms and Applications</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

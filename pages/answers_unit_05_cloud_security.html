@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answers · Unit 5 — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="on">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="model-answers--unit-5-cloud-security-starstarstar">Model Answers
+— Unit 5: Cloud Security <span class="pri p3">Must-know</span></h1>
+<hr />
+<h2 id="a51-10-explain-cloud-security-issues-challenges-and-risks">A5.1
+[10] Explain cloud security issues, challenges and risks.</h2>
+<p><strong>Intro:</strong> Moving data and services to third-party
+shared infrastructure reduces the customer's control and creates new
+threats to <strong>CIA — Confidentiality, Integrity,
+Availability</strong>.</p>
+<p><strong>Issues / risks:</strong></p>
+<ol type="1">
+<li>Data breach, loss or leakage</li>
+<li>Data location and privacy/jurisdiction</li>
+<li>Insecure interfaces/APIs</li>
+<li>Account and service hijacking; weak authentication</li>
+<li>Insider threats</li>
+<li>Multi-tenancy risks — co-residency, side-channel attacks</li>
+<li>DoS / DDoS</li>
+<li>VM escape, hypervisor attacks, malware injection</li>
+<li>Vendor lock-in; loss of control</li>
+<li>Compliance and audit difficulty; data remanence</li>
+</ol>
+<p><strong>Challenges:</strong> lack of visibility,
+shared-responsibility confusion, no uniform standards, identity
+management at scale, protecting data in transit/at rest/in use.
+<strong>Mitigation:</strong> encryption, IAM + MFA, SLAs, audit logs,
+secure APIs, monitoring, regular patching, backups.</p>
+<hr />
+<h2 id="a52-510-explain-saas-security">A5.2 [5–10] Explain SaaS
+security.</h2>
+<p>In SaaS the provider owns app + infrastructure, so customers depend
+on provider controls.</p>
+<ul>
+<li><strong>Data security:</strong> encryption, tenant data segregation,
+backup, secure deletion.</li>
+<li><strong>Application security:</strong> OWASP Top-10 (SQLi, XSS,
+CSRF), secure SDLC, patching, API security.</li>
+<li><strong>Identity &amp; access:</strong> SSO, federation
+(SAML/OAuth), MFA, RBAC.</li>
+<li><strong>Availability:</strong> SLA, DR, redundancy.</li>
+<li><strong>Privacy/compliance:</strong> GDPR/HIPAA, audit logs.</li>
+<li><strong>Network:</strong> TLS, firewalls, DDoS protection.
+<strong>Customer duty:</strong> manage users, passwords, classification
+and configuration. <strong>Best practice:</strong> vet provider
+certifications, contractual SLA, customer-held keys, exit plan.</li>
+</ul>
+<hr />
+<h2 id="a53-5-explain-security-monitoring">A5.3 [5] Explain security
+monitoring.</h2>
+<p>Continuous <strong>collection, correlation and analysis of logs and
+events</strong> (system, network, application, access, configuration) to
+<strong>detect, alert and respond</strong> to threats. Tools:
+<strong>SIEM, IDS/IPS</strong>, vulnerability scanners, file-integrity
+monitoring, audit trails (CloudTrail), anomaly detection. Goals: early
+detection, compliance, forensics, SLA checking.
+<strong>Challenge:</strong> limited visibility into provider's layers in
+multi-tenant clouds.</p>
+<hr />
+<h2 id="a54-510-explain-security-architecture-design-for-cloud">A5.4
+[5–10] Explain security architecture design for cloud.</h2>
+<p>Layered <strong>defence-in-depth</strong> architecture: governance
+&amp; policy → IAM → application security → data security (encryption,
+key management, DLP) → virtualization/VM security → network security
+(firewall, IDS/IPS, VPN, segmentation) → physical security.
+<em>(Diagram: notes §5.4.)</em> <strong>Principles:</strong> least
+privilege, separation of duties, defence in depth, secure defaults, zero
+trust, auditing. <strong>Components:</strong> IAM, encryption/HSM, WAF,
+SIEM, backup/DR, secure APIs. <strong>Responsibility split</strong>
+depends on IaaS/PaaS/SaaS.</p>
+<hr />
+<h2 id="a55-5-explain-data-and-application-security-in-cloud">A5.5 [5]
+Explain data and application security in cloud.</h2>
+<p><strong>Data:</strong> encryption (AES at rest, TLS in transit), key
+management, RBAC, MFA, tenant segregation, masking/tokenization, DLP,
+backup/recovery, secure deletion, integrity checks.
+<strong>Application:</strong> secure coding, SAST/DAST testing, input
+validation, patching, protection from injection/XSS/CSRF, WAF, API
+gateway, secrets management, DevSecOps.</p>
+<hr />
+<h2 id="a56-510-explain-virtual-machine-security">A5.6 [5–10] Explain
+virtual machine security.</h2>
+<p><strong>Threats:</strong> VM escape, hyperjacking, VM sprawl,
+co-resident/side-channel attacks, tampered VM images, exposure of
+snapshots/live-migration traffic, unmonitored inter-VM traffic,
+resource-exhaustion DoS. <strong>Countermeasures:</strong> harden/patch
+hypervisor; VM isolation (VLANs, virtual firewalls); signed, scanned
+images; encrypt snapshots &amp; migration; strict access control on
+management console; VM-level IDS/introspection; resource quotas; remove
+unused VMs; separate workloads by trust level.</p>
+<hr />
+<h2 id="a57-5-explain-legal-issues-in-cloud-computing">A5.7 [5] Explain
+legal issues in cloud computing.</h2>
+<p>Data <strong>location &amp; jurisdiction</strong> (foreign laws such
+as US PATRIOT Act) · <strong>privacy/data-protection laws</strong>
+(GDPR, HIPAA, PCI-DSS; Nepal's Electronic Transactions Act, Privacy Act)
+· <strong>data ownership &amp; IP</strong> · <strong>e-discovery and
+law-enforcement access</strong> · <strong>SLA/contract</strong>
+liability, breach notification, termination and data return ·
+<strong>compliance &amp; audit</strong> rights ·
+third-party/sub-contractor liability · cybercrime laws.</p>
+<hr />
+<h2 id="a58-510-what-is-multi-tenancy-explain-its-issues">A5.8 [5–10]
+What is multi-tenancy? Explain its issues.</h2>
+<p><strong>Multi-tenancy:</strong> a single software/infrastructure
+instance serves <strong>multiple customers (tenants)</strong> with
+logically isolated data. <strong>Issues:</strong> data leakage between
+tenants; co-residency/side-channel attacks; <strong>noisy
+neighbour</strong> performance impact; limited per-tenant customization;
+differing compliance needs; fault/attack propagation; shared-stack
+vulnerabilities. <strong>Models:</strong> shared DB &amp; schema
+(cheapest, weakest isolation) → shared DB separate schema → separate DB
+per tenant (strongest, costly). <strong>Mitigation:</strong> strong
+isolation (hypervisor/containers), per-tenant encryption, quotas/QoS,
+RBAC, tenant-aware monitoring, dedicated hosts for sensitive
+tenants.</p>
+<div class="pager"><a href="answers_unit_04_programming_models.html"><small>Previous</small>Answers · Unit 4</a><a href="answers_unit_06_platforms_applications.html" style="text-align:right"><small>Next</small>Answers · Unit 6</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

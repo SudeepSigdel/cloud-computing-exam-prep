@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study plan — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="on">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="03--study-plan">03 — Study Plan</h1>
+<p><em>Assumes ~9 focused hours the day before + ~2 h on exam morning.
+Short on time? Do only the  blocks.</em></p>
+<h2 id="day-before">Day before</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Duration</th>
+<th>What</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T+0:00</td>
+<td>20 min</td>
+<td>Read <code>00_analysis.md</code> +
+<code>01_how_to_score_more.md</code></td>
+<td></td>
+</tr>
+<tr>
+<td>T+0:20</td>
+<td> <strong>90 min</strong></td>
+<td><strong>Unit 2</strong> — service &amp; deployment models, SOA.
+Redraw the stack; learn comparison table. Answers A2.1–A2.6</td>
+<td><code>notes/unit_02…</code></td>
+</tr>
+<tr>
+<td>T+1:50</td>
+<td>10 min</td>
+<td>Break</td>
+<td></td>
+</tr>
+<tr>
+<td>T+2:00</td>
+<td> <strong>100 min</strong></td>
+<td><strong>Unit 3</strong> — virtualization, types, levels,
+<strong>hypervisor diagram</strong>, load balancing. Answers
+A3.1–A3.8</td>
+<td><code>notes/unit_03…</code></td>
+</tr>
+<tr>
+<td>T+3:40</td>
+<td>15 min</td>
+<td>Break + snack</td>
+<td></td>
+</tr>
+<tr>
+<td>T+3:55</td>
+<td> <strong>90 min</strong></td>
+<td><strong>Unit 4</strong> — thread/task/MapReduce; <strong>write
+word-count from memory twice</strong>; efficiency formula; comparison
+table. Answers A4.1–A4.8</td>
+<td><code>notes/unit_04…</code></td>
+</tr>
+<tr>
+<td>T+5:25</td>
+<td> <strong>60 min</strong></td>
+<td><strong>Unit 6</strong> — web services, GAE, Azure, Aneka (learn 5
+bullet points each)</td>
+<td><code>notes/unit_06…</code></td>
+</tr>
+<tr>
+<td>T+6:25</td>
+<td>10 min</td>
+<td>Break</td>
+<td></td>
+</tr>
+<tr>
+<td>T+6:35</td>
+<td> <strong>55 min</strong></td>
+<td><strong>Unit 5</strong> — risks list, VM security, multi-tenancy,
+SaaS security</td>
+<td><code>notes/unit_05…</code></td>
+</tr>
+<tr>
+<td>T+7:30</td>
+<td> <strong>45 min</strong></td>
+<td><strong>Unit 1</strong> — NIST definition &amp; 5 characteristics,
+benefits/challenges, adoption</td>
+<td><code>notes/unit_01…</code></td>
+</tr>
+<tr>
+<td>T+8:15</td>
+<td>30 min</td>
+<td>Flashcards + short questions</td>
+<td><code>quiz/</code></td>
+</tr>
+<tr>
+<td>T+8:45</td>
+<td>—</td>
+<td>Sleep</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="exam-morning">Exam morning</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Duration</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 min</td>
+<td>Cheat sheet; redraw the 6 diagrams</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td>Flashcards (cover the right column)</td>
+</tr>
+<tr>
+<td>20 min</td>
+<td>Re-read answers A2.1, A3.3, A4.1, A5.1, A6.2–A6.4</td>
+</tr>
+<tr>
+<td>15 min</td>
+<td>Skim comparison tables: IaaS/PaaS/SaaS · Type1/Type2 ·
+Thread/Task/MR · Public/Private · SOAP/REST</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="if-you-only-have-4-hours">If you only have 4 hours</h2>
+<p>U2 (60) → U3 (60) → U4 (60) → U6 (30) → U5 (20) → U1 quick read
+(10).</p>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Recall, don't reread:</strong> close the file, write from
+memory, compare.</li>
+<li><strong>Draw diagrams.</strong></li>
+<li>Stop new learning 30 min before sleep.</li>
+</ul>
+<div class="pager"><a href="00_analysis.html"><small>Previous</small>Analysis</a><a href="01_how_to_score_more.html" style="text-align:right"><small>Next</small>How to score more</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answers · Unit 3 — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="on">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="model-answers--unit-3-cloud-virtualization-starstarstar">Model
+Answers — Unit 3: Cloud Virtualization <span class="pri p3">Must-know</span></h1>
+<hr />
+<h2 id="a31-5-what-is-virtualization-explain-its-benefits">A3.1 [5] What
+is virtualization? Explain its benefits.</h2>
+<p><strong>Virtualization</strong> is creating a <strong>virtual version
+of physical resources</strong> (server, storage, network, OS) so that
+<strong>one physical machine runs several isolated VMs</strong>, each
+with own OS and applications, managed by a <strong>hypervisor</strong>.
+<strong>Benefits:</strong> (1) higher hardware utilization/server
+consolidation (2) lower cost — hardware, power, cooling, space (3)
+isolation and security between VMs (4) rapid provisioning, scalability
+(5) easy backup, snapshots, DR, <strong>live migration</strong> (6) run
+multiple OS on one machine; test/dev (7) hardware
+independence/portability (8) high availability, green IT.
+<strong>Drawbacks:</strong> performance overhead, host = single point of
+failure, VM sprawl, licensing, hypervisor security.</p>
+<hr />
+<h2 id="a32-510-explain-different-types-of-virtualization">A3.2 [5–10]
+Explain different types of virtualization.</h2>
+<p>Intro: virtualization can be applied at different resource
+levels.</p>
+<ol type="1">
+<li><strong>Server (hardware) virtualization</strong> — physical server
+→ many VMs (VMware ESXi, KVM).</li>
+<li><strong>OS-level virtualization</strong> — containers share host
+kernel (Docker, LXC).</li>
+<li><strong>Storage virtualization</strong> — many storage devices
+pooled as one logical store (SAN, RAID).</li>
+<li><strong>Network virtualization</strong> — virtual networks over
+physical (VLAN, VPN, SDN).</li>
+<li><strong>Desktop virtualization (VDI)</strong> — desktops hosted on
+central server.</li>
+<li><strong>Application virtualization</strong> — apps run without
+install (App-V).</li>
+<li><strong>Data / memory virtualization</strong> — unified data view;
+pooled RAM.</li>
+</ol>
+<hr />
+<h2 id="a33-10-what-is-a-hypervisor-explain-its-types-with-diagram">A3.3
+[10] What is a hypervisor? Explain its types with diagram.</h2>
+<p><strong>Hypervisor / Virtual Machine Monitor (VMM)</strong> =
+software layer that <strong>creates, runs and manages VMs</strong> and
+<strong>allocates CPU, memory, storage and I/O</strong> to them while
+keeping them isolated.</p>
+<pre class="mermaid">flowchart TB
+    subgraph T1[&quot;Type 1 — Bare-metal&quot;]
+      a1[&quot;VM&quot;] &amp; a2[&quot;VM&quot;] --&gt; h1[&quot;Hypervisor&quot;] --&gt; hw1[&quot;Hardware&quot;]
+    end
+    subgraph T2[&quot;Type 2 — Hosted&quot;]
+      b1[&quot;VM&quot;] &amp; b2[&quot;VM&quot;] --&gt; h2[&quot;Hypervisor&quot;] --&gt; os[&quot;Host OS&quot;] --&gt; hw2[&quot;Hardware&quot;]
+    end</pre>
+<p><strong>Type 1 (native/bare-metal):</strong> installed
+<strong>directly on hardware</strong>; best performance and security;
+used in data centres/cloud. <em>VMware ESXi, Hyper-V, Xen, KVM.</em>
+<strong>Type 2 (hosted):</strong> runs <strong>as an application on a
+host OS</strong>; easy to install, lower performance; for
+desktops/testing. <em>VirtualBox, VMware Workstation.</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Type 1</th>
+<th>Type 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs on</td>
+<td>Hardware</td>
+<td>Host OS</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Faster</td>
+<td>Slower</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Better</td>
+<td>Weaker</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Production/cloud</td>
+<td>Dev/test</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="a34-10-explain-implementation-levels-of-virtualization">A3.4
+[10] Explain implementation levels of virtualization.</h2>
+<p>Five levels (hardware → application):</p>
+<ol type="1">
+<li><strong>ISA level</strong> — emulate one instruction set on another
+using interpretation/dynamic translation (QEMU, Bochs). Flexible,
+slow.</li>
+<li><strong>Hardware abstraction level (HAL)</strong> — hypervisor
+virtualizes CPU, memory, I/O directly over hardware (VMware, Xen, KVM).
+Best performance; base of cloud IaaS.</li>
+<li><strong>Operating-system level</strong> — multiple isolated
+containers on one kernel (Docker, OpenVZ). Lightweight; same OS
+only.</li>
+<li><strong>Library (user-API) level</strong> — virtualize API/library
+calls (WINE, vCUDA). Light, compatibility issues.</li>
+<li><strong>Application level</strong> — process-level VM runs bytecode
+(JVM, .NET CLR). Portability. <em>(Add comparison table: notes
+§3.3.)</em></li>
+</ol>
+<hr />
+<h2 id="a35-510-explain-server-virtualization-and-its-approaches">A3.5
+[5–10] Explain server virtualization and its approaches.</h2>
+<p><strong>Server virtualization</strong> partitions a physical server
+into <strong>multiple isolated virtual servers</strong> using a
+hypervisor.</p>
+<ul>
+<li><strong>Full virtualization:</strong> unmodified guest OS;
+hypervisor traps privileged instructions (binary translation /
+hardware-assist VT-x, AMD-V) — VMware ESXi, KVM.</li>
+<li><strong>Para-virtualization:</strong> guest OS
+<strong>modified</strong> to use <strong>hypercalls</strong> — faster;
+Xen.</li>
+<li><strong>Hardware-assisted:</strong> CPU features support
+virtualization.</li>
+<li><strong>OS-level:</strong> containers. Needs <strong>CPU, memory and
+I/O virtualization</strong>. Gives consolidation, isolation, migration,
+HA.</li>
+</ul>
+<hr />
+<h2
+id="a36-510-what-is-load-balancing-explain-its-algorithms-and-importance">A3.6
+[5–10] What is load balancing? Explain its algorithms and
+importance.</h2>
+<p><strong>Load balancing</strong> = distributing incoming
+requests/workload <strong>across multiple servers or VMs</strong> to
+avoid overload and improve <strong>response time, throughput,
+availability, scalability</strong>. <strong>Algorithms:</strong> round
+robin, weighted round robin, <strong>least connections</strong>, least
+response time, IP-hash, random. <strong>Working:</strong> client → load
+balancer (health checks) → chosen server; failed server removed
+automatically. <strong>Importance in cloud:</strong> supports
+<strong>elasticity</strong> (auto-scaling adds servers behind balancer),
+<strong>fault tolerance</strong>, even resource use, SLA compliance.
+<strong>Issue:</strong> balancer can be single point of failure →
+redundant balancers. <em>(Diagram: notes §3.8.)</em></p>
+<hr />
+<h2 id="a37-5-infrastructure-requirements-for-virtualization">A3.7 [5]
+Infrastructure requirements for virtualization.</h2>
+<p>Hardware with <strong>VT-x/AMD-V</strong>, multi-core CPU, large RAM;
+<strong>shared storage (SAN/NAS)</strong>; high-bandwidth redundant
+network (VLANs); hypervisor + management software (vCenter, OpenStack);
+power, cooling, UPS; backup/DR; security tools; licenses; skilled staff;
+monitoring.</p>
+<hr />
+<h2 id="a38-5-differentiate-virtual-machines-and-containers">A3.8 [5]
+Differentiate virtual machines and containers.</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>VM</th>
+<th>Container</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Isolation</td>
+<td>Full OS per VM, hypervisor</td>
+<td>Share host kernel</td>
+</tr>
+<tr>
+<td>Size/boot</td>
+<td>GBs, minutes</td>
+<td>MBs, seconds</td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>Higher</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>OS variety</td>
+<td>Any guest OS</td>
+<td>Same kernel family</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Stronger isolation</td>
+<td>Weaker</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>VMware, KVM</td>
+<td>Docker</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a href="answers_unit_02_architecture.html"><small>Previous</small>Answers · Unit 2</a><a href="answers_unit_04_programming_models.html" style="text-align:right"><small>Next</small>Answers · Unit 4</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

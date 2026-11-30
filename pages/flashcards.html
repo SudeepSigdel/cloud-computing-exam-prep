@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashcards — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="on">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="flashcards--term--definition">Flashcards — Term →
+Definition</h1>
+<h2 id="unit-1">Unit 1</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cloud computing</strong></td>
+<td>On-demand network access to a shared pool of configurable resources,
+rapidly provisioned, pay-per-use</td>
+</tr>
+<tr>
+<td><strong>On-demand self-service</strong></td>
+<td>User provisions resources without provider interaction</td>
+</tr>
+<tr>
+<td><strong>Rapid elasticity</strong></td>
+<td>Scale out/in quickly, seems unlimited</td>
+</tr>
+<tr>
+<td><strong>Measured service</strong></td>
+<td>Usage metered and billed</td>
+</tr>
+<tr>
+<td><strong>Resource pooling</strong></td>
+<td>Multi-tenant sharing of dynamically assigned resources</td>
+</tr>
+<tr>
+<td><strong>Utility computing</strong></td>
+<td>Computing sold like a metered utility</td>
+</tr>
+<tr>
+<td><strong>Object / Block / File storage</strong></td>
+<td>S3-style objects / raw disk volumes / shared file system</td>
+</tr>
+<tr>
+<td><strong>SLA</strong></td>
+<td>Contract guaranteeing availability/performance with penalties</td>
+</tr>
+<tr>
+<td><strong>Dynamic infrastructure</strong></td>
+<td>Virtualized, automated infrastructure that adapts to workload</td>
+</tr>
+<tr>
+<td><strong>Vendor lock-in</strong></td>
+<td>Difficulty moving away from a provider</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit-2">Unit 2</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IaaS</strong></td>
+<td>Virtualized infrastructure on demand (EC2)</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong></td>
+<td>Platform to build/deploy apps (App Engine)</td>
+</tr>
+<tr>
+<td><strong>SaaS</strong></td>
+<td>Ready-made software via browser (Gmail)</td>
+</tr>
+<tr>
+<td><strong>Public cloud</strong></td>
+<td>Provider-owned, open to public, shared</td>
+</tr>
+<tr>
+<td><strong>Private cloud</strong></td>
+<td>Dedicated to one organization</td>
+</tr>
+<tr>
+<td><strong>Community cloud</strong></td>
+<td>Shared by orgs with common concerns</td>
+</tr>
+<tr>
+<td><strong>Hybrid cloud</strong></td>
+<td>Private + public linked together</td>
+</tr>
+<tr>
+<td><strong>Cloud bursting</strong></td>
+<td>Overflow from private to public at peak load</td>
+</tr>
+<tr>
+<td><strong>SOA</strong></td>
+<td>Architecture of loosely coupled reusable services</td>
+</tr>
+<tr>
+<td><strong>WSDL / UDDI / SOAP</strong></td>
+<td>Interface description / service registry / XML messaging
+protocol</td>
+</tr>
+<tr>
+<td><strong>Shared responsibility</strong></td>
+<td>Provider secures cloud; customer secures what is in it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit-3">Unit 3</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Virtualization</strong></td>
+<td>Many isolated virtual machines on one physical machine</td>
+</tr>
+<tr>
+<td><strong>Hypervisor / VMM</strong></td>
+<td>Software that creates and runs VMs</td>
+</tr>
+<tr>
+<td><strong>Type 1 hypervisor</strong></td>
+<td>Bare-metal, runs on hardware (ESXi, Xen, KVM, Hyper-V)</td>
+</tr>
+<tr>
+<td><strong>Type 2 hypervisor</strong></td>
+<td>Hosted on an OS (VirtualBox, VMware Workstation)</td>
+</tr>
+<tr>
+<td><strong>Full virtualization</strong></td>
+<td>Unmodified guest OS; trap &amp; emulate</td>
+</tr>
+<tr>
+<td><strong>Para-virtualization</strong></td>
+<td>Modified guest OS using hypercalls (Xen)</td>
+</tr>
+<tr>
+<td><strong>Container</strong></td>
+<td>OS-level virtualization sharing host kernel (Docker)</td>
+</tr>
+<tr>
+<td><strong>Live migration</strong></td>
+<td>Moving a running VM between hosts</td>
+</tr>
+<tr>
+<td><strong>Load balancing</strong></td>
+<td>Spreading requests across servers</td>
+</tr>
+<tr>
+<td><strong>Round robin</strong></td>
+<td>Requests sent to servers in turn</td>
+</tr>
+<tr>
+<td><strong>Least connections</strong></td>
+<td>Send to server with fewest active connections</td>
+</tr>
+<tr>
+<td><strong>VT-x / AMD-V</strong></td>
+<td>CPU hardware support for virtualization</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit-4">Unit 4</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thread</strong></td>
+<td>Lightweight execution unit sharing process memory</td>
+</tr>
+<tr>
+<td><strong>Task</strong></td>
+<td>Independent unit of work scheduled by runtime</td>
+</tr>
+<tr>
+<td><strong>HPC / HTC / MTC</strong></td>
+<td>Tightly coupled short / long bag-of-tasks / many small tasks</td>
+</tr>
+<tr>
+<td><strong>MapReduce</strong></td>
+<td>Map + reduce data-parallel model for big data</td>
+</tr>
+<tr>
+<td><strong>Map</strong></td>
+<td>(k1,v1) → list(k2,v2)</td>
+</tr>
+<tr>
+<td><strong>Reduce</strong></td>
+<td>(k2, list(v2)) → output</td>
+</tr>
+<tr>
+<td><strong>Shuffle &amp; sort</strong></td>
+<td>Group intermediate values by key</td>
+</tr>
+<tr>
+<td><strong>Combiner</strong></td>
+<td>Local mini-reduce to cut network traffic</td>
+</tr>
+<tr>
+<td><strong>Speedup</strong></td>
+<td>T₁ / Tₚ</td>
+</tr>
+<tr>
+<td><strong>Parallel efficiency</strong></td>
+<td>Speedup ÷ number of processors</td>
+</tr>
+<tr>
+<td><strong>Straggler</strong></td>
+<td>Slow task delaying the job</td>
+</tr>
+<tr>
+<td><strong>HDFS</strong></td>
+<td>Hadoop distributed file system (NameNode + DataNodes)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit-5">Unit 5</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CIA triad</strong></td>
+<td>Confidentiality, Integrity, Availability</td>
+</tr>
+<tr>
+<td><strong>Multi-tenancy</strong></td>
+<td>One instance serves many isolated customers</td>
+</tr>
+<tr>
+<td><strong>Noisy neighbour</strong></td>
+<td>Tenant that hogs shared resources</td>
+</tr>
+<tr>
+<td><strong>VM escape</strong></td>
+<td>Guest breaks out to hypervisor/host</td>
+</tr>
+<tr>
+<td><strong>Hyperjacking</strong></td>
+<td>Taking control of the hypervisor</td>
+</tr>
+<tr>
+<td><strong>VM sprawl</strong></td>
+<td>Uncontrolled growth of forgotten VMs</td>
+</tr>
+<tr>
+<td><strong>SIEM</strong></td>
+<td>Log collection and correlation for security monitoring</td>
+</tr>
+<tr>
+<td><strong>IAM / SSO / MFA</strong></td>
+<td>Identity mgmt / single sign-on / multi-factor auth</td>
+</tr>
+<tr>
+<td><strong>Data remanence</strong></td>
+<td>Residual data after deletion</td>
+</tr>
+<tr>
+<td><strong>OWASP Top 10</strong></td>
+<td>Most common web-app vulnerabilities</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit-6">Unit 6</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Web service</strong></td>
+<td>Network-accessible component with standard interface</td>
+</tr>
+<tr>
+<td><strong>REST</strong></td>
+<td>Lightweight HTTP-verb based architectural style</td>
+</tr>
+<tr>
+<td><strong>Google App Engine</strong></td>
+<td>Google's PaaS; sandbox, Datastore, auto-scale</td>
+</tr>
+<tr>
+<td><strong>Azure web role / worker role</strong></td>
+<td>Front-end role / background-processing role</td>
+</tr>
+<tr>
+<td><strong>Fabric Controller</strong></td>
+<td>Azure component that manages VMs &amp; deployment</td>
+</tr>
+<tr>
+<td><strong>Blob / Table / Queue</strong></td>
+<td>Azure unstructured / NoSQL / messaging storage</td>
+</tr>
+<tr>
+<td><strong>Aneka</strong></td>
+<td>.NET PaaS framework with Thread, Task, MapReduce models</td>
+</tr>
+<tr>
+<td><strong>Aneka Container</strong></td>
+<td>Runtime on each node hosting Aneka services</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a href="short_questions.html"><small>Previous</small>Short questions</a><span></span></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

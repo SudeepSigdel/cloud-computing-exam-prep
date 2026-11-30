@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answers · Unit 1 — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="on">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1
+id="model-answers--unit-1-introduction-to-cloud-computing-starstarstar">Model
+Answers — Unit 1: Introduction to Cloud Computing <span class="pri p3">Must-know</span></h1>
+<p><em>Predicted questions (no past papers were supplied). Marks shown
+are the usual TU 5 / 10.</em></p>
+<hr />
+<h2 id="a11-5-what-is-cloud-computing-explain-its-characteristics">A1.1
+[5] What is cloud computing? Explain its characteristics.</h2>
+<p><strong>Definition:</strong> Cloud computing is a model for enabling
+<strong>on-demand network access to a shared pool of configurable
+computing resources</strong> (servers, storage, networks, applications,
+services) that can be <strong>rapidly provisioned and released with
+minimal management effort</strong> (NIST). Users <strong>pay only for
+what they use</strong>.</p>
+<p><strong>Characteristics (NIST essential five):</strong></p>
+<ol type="1">
+<li><strong>On-demand self-service</strong> — users provision resources
+automatically without provider staff.</li>
+<li><strong>Broad network access</strong> — available over the Internet
+from any device.</li>
+<li><strong>Resource pooling</strong> — multi-tenant model; resources
+dynamically assigned to many users.</li>
+<li><strong>Rapid elasticity</strong> — scale up/down quickly; appears
+unlimited.</li>
+<li><strong>Measured service</strong> — usage metered, controlled,
+reported and billed (pay-per-use).</li>
+</ol>
+<p><em>Others:</em> cost-effective, high availability/reliability,
+location independence, automatic maintenance, agility.</p>
+<hr />
+<h2 id="a12-510-explain-the-evolution-of-cloud-computing">A1.2 [5–10]
+Explain the evolution of cloud computing.</h2>
+<p>Intro: Cloud is the result of several decades of evolution toward
+sharing and delivering computing as a utility.</p>
+<ol type="1">
+<li><strong>Mainframes / time-sharing (1960s)</strong> — many users
+share a central computer.</li>
+<li><strong>Virtual machines (1970s)</strong> — IBM VM/370 partitions
+one machine.</li>
+<li><strong>Client–server, Internet (1980–90s)</strong>;
+<strong>cluster</strong> computing.</li>
+<li><strong>Grid computing</strong> — resources of many organizations
+work on one big task.</li>
+<li><strong>Utility computing</strong> — metered, pay-per-use
+computing.</li>
+<li><strong>Web 2.0, SOA, virtualization (2000s)</strong> — services
+over web; x86 virtualization.</li>
+<li><strong>Cloud era (2006→)</strong> — AWS EC2/S3 (2006), Google App
+Engine (2008), Azure (2010); SaaS/PaaS/IaaS become mainstream. <em>(Add
+the flow diagram from notes §1.2.)</em></li>
+</ol>
+<hr />
+<h2 id="a13-5-discuss-benefits-and-challenges-of-cloud-computing">A1.3
+[5] Discuss benefits and challenges of cloud computing.</h2>
+<p><strong>Benefits:</strong> cost saving (no CapEx),
+scalability/elasticity, pay-per-use, fast deployment, reliability &amp;
+backup/DR, accessibility anywhere, automatic updates, focus on core
+business. <strong>Challenges:</strong> security &amp; privacy; vendor
+lock-in; downtime/Internet dependence; compliance &amp; legal issues
+(data location); limited control; performance/latency;
+interoperability/standards; hidden costs. <em>Conclusion:</em> benefits
+outweigh risks if provider, SLA and architecture are chosen
+carefully.</p>
+<hr />
+<h2 id="a14-5-what-is-cloud-storage-types-and-advantages">A1.4 [5] What
+is cloud storage? Types and advantages.</h2>
+<p><strong>Cloud storage</strong> = storing data on <strong>remote
+servers managed by a provider</strong>, accessed via Internet and
+<strong>replicated</strong> across machines/data centres; billed by
+usage. <strong>Types:</strong> <strong>Object</strong> (S3),
+<strong>Block</strong> (EBS), <strong>File</strong> (EFS/Azure Files).
+<strong>Advantages:</strong> scalable, durable (replication), accessible
+anywhere, no hardware cost, automatic backup, pay-as-you-go.
+<strong>Disadvantages:</strong> security/privacy, Internet
+dependence/latency, lock-in, recurring cost.</p>
+<hr />
+<h2 id="a15-5-cloud-services-requirements--dynamic-infrastructure">A1.5
+[5] Cloud services requirements / dynamic infrastructure.</h2>
+<p><strong>Requirements:</strong> scalability, availability/reliability,
+SLA-backed performance, security &amp; privacy,
+interoperability/portability, multi-tenancy isolation, metering/billing,
+self-service portal &amp; APIs, monitoring, compliance. <strong>Dynamic
+infrastructure:</strong> IT infrastructure that <strong>automatically
+adjusts to workload</strong> — virtualized &amp; pooled resources,
+<strong>provisioned/de-provisioned on demand</strong> via automation and
+policy-based orchestration. Cloud provides this by
+<strong>virtualization + automation + self-service</strong>, replacing
+static, over-provisioned, manually managed servers → lower cost, faster
+response, better utilization.</p>
+<hr />
+<h2
+id="a16-510-explain-cloud-adoption-what-are-the-drivers-and-barriers">A1.6
+[5–10] Explain cloud adoption. What are the drivers and barriers?</h2>
+<p><strong>Cloud adoption</strong> = process by which an organization
+<strong>moves applications, data and operations to the cloud</strong>.
+<strong>Steps:</strong> assess needs &amp; cost (TCO/ROI) → choose
+service/deployment model &amp; provider → plan security, compliance,
+SLA, exit → pilot → migrate (rehost / replatform / refactor / replace) →
+operate, monitor &amp; optimize. <strong>Drivers:</strong> cost
+reduction, agility, scalability, innovation, DR.
+<strong>Barriers:</strong> security &amp; privacy fears, compliance,
+legacy integration, lock-in, skills shortage, loss of control.</p>
+<hr />
+<h2 id="a17-5-list-applications-of-cloud-computing">A1.7 [5] List
+applications of cloud computing.</h2>
+<p>Storage &amp; backup (Drive, S3) · email &amp; collaboration (Gmail,
+Office 365) · web hosting &amp; app dev/test · big-data analytics &amp;
+ML · CRM/ERP (Salesforce) · e-learning · healthcare records · banking
+&amp; e-government · streaming &amp; gaming (Netflix on AWS) · IoT ·
+disaster recovery.</p>
+<hr />
+<h2 id="a18-5-differentiate-cloud-grid-and-cluster-computing">A1.8 [5]
+Differentiate cloud, grid and cluster computing.</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cluster</th>
+<th>Grid</th>
+<th>Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coupling</td>
+<td>Tight, one site</td>
+<td>Loose, many domains</td>
+<td>Loose, virtualized data centres</td>
+</tr>
+<tr>
+<td>Ownership</td>
+<td>Single org</td>
+<td>Many orgs share</td>
+<td>Provider, rented</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>Homogeneous</td>
+<td>Heterogeneous</td>
+<td>Virtual, elastic</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>None</td>
+<td>Rare</td>
+<td>Pay-per-use</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Local</td>
+<td>Via middleware</td>
+<td>Internet, self-service</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a href="unit_06_platforms_applications.html"><small>Previous</small>Unit 6 · Cloud Platforms and Applications</a><a href="answers_unit_02_architecture.html" style="text-align:right"><small>Next</small>Answers · Unit 2</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

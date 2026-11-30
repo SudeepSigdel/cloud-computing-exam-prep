@@ -1,0 +1,354 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 · Cloud Virtualization Technology — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="on">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1
+id="unit-3--cloud-virtualization-technology-10-hrs-starstarstar">Unit 3
+— Cloud Virtualization Technology (10 hrs) <span class="pri p3">Must-know</span></h1>
+<blockquote>
+<p>Hypervisor types, types of virtualization and benefits are the staple
+questions. Draw the Type-1 vs Type-2 diagram every time.</p>
+</blockquote>
+<hr />
+<h2 id="31-introduction-to-virtualization-starstarstar">3.1 Introduction
+to Virtualization <span class="pri p3">Must-know</span></h2>
+<p><strong>Definition:</strong> Virtualization is the technique of
+creating a <strong>virtual (software-based) version of a physical
+resource</strong> — server, OS, storage, network — so that <strong>one
+physical machine can run multiple isolated virtual machines
+(VMs)</strong>, each with its own OS and apps.</p>
+<p><strong>Why needed:</strong> better hardware utilization (servers
+idle at 10–15 %), lower cost, isolation, easy backup/migration, fast
+provisioning → the <strong>technical foundation of cloud
+computing</strong> (enables multi-tenancy &amp; elasticity).</p>
+<p><strong>Key terms:</strong> <strong>Host</strong> (physical
+machine/OS) · <strong>Guest</strong> (VM/OS) · <strong>VM</strong> ·
+<strong>Hypervisor / VMM</strong> (software that creates &amp; runs
+VMs).</p>
+<pre class="mermaid">flowchart TB
+    subgraph Physical Server
+      VM1[&quot;VM1 : Linux + App&quot;]
+      VM2[&quot;VM2 : Windows + App&quot;]
+      VM3[&quot;VM3 : Linux + App&quot;]
+      HV[&quot;Hypervisor (VMM)&quot;]
+      HW[&quot;Hardware (CPU, RAM, disk, NIC)&quot;]
+      VM1 --&gt; HV
+      VM2 --&gt; HV
+      VM3 --&gt; HV
+      HV --&gt; HW
+    end</pre>
+<hr />
+<h2 id="32-types-of-virtualization-starstarstar">3.2 Types of
+Virtualization <span class="pri p3">Must-know</span></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What is virtualized</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hardware / Server virtualization</strong></td>
+<td>Physical server → many VMs</td>
+<td>VMware ESXi, KVM</td>
+</tr>
+<tr>
+<td><strong>Operating-system virtualization</strong></td>
+<td>One kernel, many isolated containers</td>
+<td>Docker, LXC</td>
+</tr>
+<tr>
+<td><strong>Storage virtualization</strong></td>
+<td>Multiple physical storage → one logical pool</td>
+<td>SAN, RAID, vSAN</td>
+</tr>
+<tr>
+<td><strong>Network virtualization</strong></td>
+<td>Physical network → virtual networks (VLAN, SDN, VPN)</td>
+<td>VMware NSX</td>
+</tr>
+<tr>
+<td><strong>Desktop virtualization (VDI)</strong></td>
+<td>Desktop environment hosted centrally</td>
+<td>Citrix, VMware Horizon</td>
+</tr>
+<tr>
+<td><strong>Application virtualization</strong></td>
+<td>App runs without installation on client</td>
+<td>Microsoft App-V</td>
+</tr>
+<tr>
+<td><strong>Data virtualization</strong></td>
+<td>Unified view over data from many sources</td>
+<td>Denodo</td>
+</tr>
+<tr>
+<td><strong>Memory virtualization</strong></td>
+<td>Pool RAM across servers</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="33-implementation-levels-of-virtualization-starstarstar">3.3
+Implementation Levels of Virtualization <span class="pri p3">Must-know</span></h2>
+<p>From bottom (closest to hardware) to top:</p>
+<pre class="mermaid">flowchart BT
+    A[&quot;1 ISA level — emulate one instruction set on another (Bochs, QEMU)&quot;] --&gt; B[&quot;2 Hardware abstraction level (HAL) — virtual hardware via hypervisor (Xen, VMware, KVM)&quot;]
+    B --&gt; C[&quot;3 Operating-system level — containers share host kernel (Docker, OpenVZ)&quot;]
+    C --&gt; D[&quot;4 Library (user-API) level — API hooking e.g. WINE&quot;]
+    D --&gt; E[&quot;5 Application level — process VM e.g. JVM, .NET CLR&quot;]</pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Idea</th>
+<th>Pros / Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ISA</strong></td>
+<td>Software interprets guest instructions on host ISA</td>
+<td>Runs any ISA, <strong>very slow</strong></td>
+</tr>
+<tr>
+<td><strong>Hardware (HAL)</strong></td>
+<td>Hypervisor virtualizes CPU, memory, I/O</td>
+<td>Good performance; most used in cloud</td>
+</tr>
+<tr>
+<td><strong>OS level</strong></td>
+<td>Isolated containers on same kernel</td>
+<td>Fast, light; same OS only, weaker isolation</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>Intercepts API calls (WINE runs Windows apps on Linux)</td>
+<td>Light; compatibility issues</td>
+</tr>
+<tr>
+<td><strong>Application</strong></td>
+<td>Language VM executes bytecode</td>
+<td>Portable apps</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="34-benefits-of-virtualization-starstarstar">3.4 Benefits of
+Virtualization <span class="pri p3">Must-know</span></h2>
+<ol type="1">
+<li><strong>Better resource utilization</strong> (consolidation of
+servers)</li>
+<li><strong>Cost reduction</strong> — fewer machines, power, cooling,
+space</li>
+<li><strong>Isolation</strong> and security between VMs; fault
+containment</li>
+<li><strong>Rapid provisioning &amp; scalability</strong></li>
+<li><strong>Easy backup, snapshot, disaster recovery, live
+migration</strong></li>
+<li><strong>Testing/dev environments</strong>; run multiple OSs on one
+box</li>
+<li><strong>Hardware independence</strong> (portability)</li>
+<li><strong>High availability</strong>, easier management; <strong>green
+IT</strong></li>
+</ol>
+<p><strong>Drawbacks:</strong> overhead/performance loss, single point
+of failure (host), VM sprawl, licensing, security of hypervisor, needs
+skills.</p>
+<hr />
+<h2 id="35-server-virtualization-starstarstar">3.5 Server Virtualization
+<span class="pri p3">Must-know</span></h2>
+<p>Partitioning one physical server into <strong>multiple isolated
+virtual servers</strong> with a hypervisor. Approaches:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>How</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full virtualization</strong></td>
+<td>Guest OS unmodified; hypervisor traps &amp; emulates privileged
+instructions (binary translation or hardware-assist Intel
+VT-x/AMD-V)</td>
+<td>VMware ESXi, KVM</td>
+</tr>
+<tr>
+<td><strong>Para-virtualization</strong></td>
+<td>Guest OS <strong>modified</strong> to make
+<strong>hypercalls</strong> to hypervisor; faster</td>
+<td>Xen (PV)</td>
+</tr>
+<tr>
+<td><strong>Hardware-assisted</strong></td>
+<td>CPU extensions handle virtualization</td>
+<td>KVM, Hyper-V</td>
+</tr>
+<tr>
+<td><strong>OS-level (containers)</strong></td>
+<td>Shared kernel</td>
+<td>Docker</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Advantages:</strong> server consolidation, isolation,
+migration. <strong>Technique details:</strong> <strong>CPU
+virtualization</strong> (trap &amp; emulate), <strong>memory
+virtualization</strong> (shadow page tables / EPT), <strong>I/O
+virtualization</strong> (virtual devices).</p>
+<hr />
+<h2 id="36-hypervisor--its-types-starstarstar">3.6 Hypervisor &amp; Its
+Types <span class="pri p3">Must-know</span></h2>
+<p><strong>Hypervisor (VMM):</strong> software/firmware layer that
+<strong>creates, runs and manages VMs</strong> and allocates physical
+resources to them.</p>
+<pre class="mermaid">flowchart TB
+    subgraph T1[&quot;Type 1 — Bare-metal (native)&quot;]
+      a1[&quot;VM&quot;] &amp; a2[&quot;VM&quot;] --&gt; h1[&quot;Hypervisor&quot;] --&gt; hw1[&quot;Hardware&quot;]
+    end
+    subgraph T2[&quot;Type 2 — Hosted&quot;]
+      b1[&quot;VM&quot;] &amp; b2[&quot;VM&quot;] --&gt; h2[&quot;Hypervisor&quot;] --&gt; os[&quot;Host OS&quot;] --&gt; hw2[&quot;Hardware&quot;]
+    end</pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Type 1 (bare-metal)</strong></th>
+<th><strong>Type 2 (hosted)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs on</td>
+<td>Directly on hardware</td>
+<td>On a host OS</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td><strong>High</strong>, low overhead</td>
+<td>Lower (extra OS layer)</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>More secure, smaller attack surface</td>
+<td>Less (host OS vulnerabilities)</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Data centres, cloud</td>
+<td>Desktops, testing, learning</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td><strong>VMware ESXi, Microsoft Hyper-V, Xen, KVM</strong></td>
+<td><strong>VirtualBox, VMware Workstation, Parallels</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="37-virtualization-software-starstar">3.7 Virtualization Software
+<span class="pri p2">Important</span></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VMware</strong> (ESXi, vSphere, Workstation)</td>
+<td>Market leader, Type 1 &amp; 2</td>
+</tr>
+<tr>
+<td><strong>Microsoft Hyper-V</strong></td>
+<td>Type 1, Windows Server</td>
+</tr>
+<tr>
+<td><strong>Xen</strong></td>
+<td>Open source, para-virtualization; used by early AWS</td>
+</tr>
+<tr>
+<td><strong>KVM</strong></td>
+<td>Linux kernel module, hardware-assisted; used by many clouds</td>
+</tr>
+<tr>
+<td><strong>Oracle VirtualBox</strong></td>
+<td>Free Type 2</td>
+</tr>
+<tr>
+<td><strong>Docker / LXC</strong></td>
+<td>Containers</td>
+</tr>
+<tr>
+<td><strong>OpenStack</strong></td>
+<td>Open-source cloud management platform</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="38-load-balancing-starstarstar">3.8 Load Balancing <span class="pri p3">Must-know</span></h2>
+<p><strong>Definition:</strong> Distributing incoming requests/workload
+<strong>evenly across multiple servers/VMs</strong> so no single
+resource is overloaded → better <strong>throughput, response time,
+availability, scalability</strong>.</p>
+<pre class="mermaid">flowchart LR
+    C[&quot;Clients&quot;] --&gt; LB{{&quot;Load balancer&quot;}}
+    LB --&gt; S1[&quot;Server 1&quot;]
+    LB --&gt; S2[&quot;Server 2&quot;]
+    LB --&gt; S3[&quot;Server 3&quot;]</pre>
+<p><strong>Algorithms:</strong> <strong>Round robin</strong> ·
+<strong>Weighted round robin</strong> · <strong>Least
+connections</strong> · <strong>Least response time</strong> · <strong>IP
+hash</strong> · <strong>Random</strong>. <strong>Types:</strong> static
+vs dynamic; hardware vs software (HAProxy, Nginx, AWS ELB); centralized
+vs distributed. <strong>Benefits:</strong> high availability (health
+checks, failover), scalability, avoids hotspots, efficient resource use.
+<strong>Challenges:</strong> the balancer itself can be a single point
+of failure (use redundant LBs), session persistence, overhead.
+<strong>In virtualization:</strong> <strong>VM migration / live
+migration</strong> moves VMs from overloaded hosts to underloaded
+hosts.</p>
+<hr />
+<h2 id="39-infrastructure-requirement-for-virtualization-starstar">3.9
+Infrastructure Requirement for Virtualization <span class="pri p2">Important</span></h2>
+<ul>
+<li><strong>Hardware:</strong> multi-core CPU with <strong>VT-x /
+AMD-V</strong>, large RAM, fast disk/SAN, multiple NICs.</li>
+<li><strong>Shared storage</strong> (SAN/NAS) for VM migration and
+HA.</li>
+<li><strong>High-bandwidth network</strong>, VLAN, redundancy.</li>
+<li><strong>Hypervisor</strong> + <strong>management software</strong>
+(vCenter, OpenStack).</li>
+<li><strong>Power, cooling, UPS</strong>, data-centre space;
+<strong>backup &amp; DR</strong>.</li>
+<li><strong>Security</strong> tools; <strong>licenses</strong>;
+<strong>skilled staff</strong>; monitoring.</li>
+</ul>
+<div class="pager"><a href="unit_02_architecture.html"><small>Previous</small>Unit 2 · Cloud Computing Architecture</a><a href="unit_04_programming_models.html" style="text-align:right"><small>Next</small>Unit 4 · Cloud Programming Models</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

@@ -1,0 +1,283 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 4 · Cloud Programming Models — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="on">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="unit-4--cloud-programming-models-12-hrs-starstarstar">Unit 4 —
+Cloud Programming Models (12 hrs) <span class="pri p3">Must-know</span></h1>
+<blockquote>
+<p>Heaviest unit (12 hrs). <strong>MapReduce</strong> is near-certain;
+know the word-count example with all phases, parallel efficiency, and
+the Thread vs Task vs MapReduce comparison. Source: Buyya et al.,
+<em>Mastering Cloud Computing</em>.</p>
+</blockquote>
+<hr />
+<h2 id="41-why-parallel-programming-in-the-cloud-star">4.1 Why Parallel
+Programming in the Cloud? <span class="pri p1">Good to know</span></h2>
+<p>Cloud offers <strong>many processors/VMs</strong>. To exploit them,
+applications must be split into <strong>concurrent units of
+work</strong>. Three abstractions, from low- to high-level:
+<strong>Threads → Tasks → MapReduce</strong>.</p>
+<hr />
+<h2 id="42-thread-programming-starstarstar">4.2 Thread Programming
+<span class="pri p3">Must-know</span></h2>
+<p><strong>Thread</strong> = smallest unit of execution inside a
+<strong>process</strong>; threads of a process <strong>share
+memory</strong> (heap, code, data) but have own stack/registers.</p>
+<p><strong>Thread programming:</strong> the programmer
+<strong>explicitly creates, starts, synchronizes and terminates
+threads</strong> to achieve concurrency (Java <code>Thread</code>, POSIX
+pthreads, .NET <code>Thread</code>). In cloud (Aneka): <em>Aneka Thread
+Model</em> runs "distributed threads" on remote nodes.</p>
+<p><strong>Thread life cycle:</strong> New → Runnable → Running →
+Waiting/Blocked → Terminated.</p>
+<p><strong>Issues:</strong> race conditions, <strong>deadlock</strong>,
+starvation, <strong>synchronization</strong> (locks, semaphores,
+monitors, <code>synchronized</code>), overhead of context switch,
+shared-memory bound (one machine).</p>
+<p><strong>Pros:</strong> fine-grained control, efficient in shared
+memory. <strong>Cons:</strong> hard to write/debug, programmer handles
+all synchronization, does not scale naturally across machines.</p>
+<hr />
+<h2 id="43-task-programming-starstarstar">4.3 Task Programming
+<span class="pri p3">Must-know</span></h2>
+<p><strong>Task</strong> = a <strong>unit of work</strong> (a piece of
+code/program with input and output) that can be <strong>scheduled
+independently</strong>. The programmer defines the tasks; a
+<strong>runtime/scheduler</strong> decides where and when to execute
+them (no explicit thread management).</p>
+<p><strong>Task computing categories:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>High-Performance Computing (HPC)</strong></td>
+<td>Tightly coupled, short, many CPUs (MPI)</td>
+</tr>
+<tr>
+<td><strong>High-Throughput Computing (HTC)</strong></td>
+<td>Long-running loosely coupled <strong>bag of tasks</strong> over long
+time</td>
+</tr>
+<tr>
+<td><strong>Many-Task Computing (MTC)</strong></td>
+<td>Many small/heterogeneous tasks, some dependencies, short time</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Task models:</strong> bag-of-tasks (independent),
+<strong>workflow / DAG</strong> (dependencies), parameter sweep.
+<strong>Frameworks:</strong> Aneka Task Programming Model, Condor,
+Globus, Pegasus. <strong>Characteristics:</strong> independent
+execution, scheduling by middleware, fault tolerance (re-run failed
+task), coarse-grained.</p>
+<hr />
+<h2 id="44-mapreduce-programming-starstarstar">4.4 MapReduce Programming
+<span class="pri p3">Must-know</span></h2>
+<p><strong>Definition:</strong> A <strong>programming model + runtime
+(Google, 2004)</strong> for processing <strong>very large data sets in
+parallel</strong> on a cluster of commodity machines. The programmer
+writes only two functions — <strong>Map</strong> and
+<strong>Reduce</strong>; the framework handles partitioning, scheduling,
+fault tolerance and communication.</p>
+<p><strong>Functions:</strong></p>
+<ul>
+<li><code>map(k1, v1) → list(k2, v2)</code> — processes input records,
+emits intermediate key–value pairs.</li>
+<li><code>reduce(k2, list(v2)) → list(v3)</code> — merges all values
+with same key.</li>
+</ul>
+<p><strong>Execution flow:</strong></p>
+<pre class="mermaid">flowchart LR
+    I[&quot;Input data&lt;br/&gt;(split into blocks)&quot;] --&gt; M1[&quot;Map 1&quot;] &amp; M2[&quot;Map 2&quot;] &amp; M3[&quot;Map 3&quot;]
+    M1 &amp; M2 &amp; M3 --&gt; SH[&quot;Shuffle &amp; Sort&lt;br/&gt;(group by key)&quot;]
+    SH --&gt; R1[&quot;Reduce 1&quot;] &amp; R2[&quot;Reduce 2&quot;]
+    R1 &amp; R2 --&gt; O[&quot;Output files&quot;]</pre>
+<p><strong>Phases:</strong> 1) <strong>Input split</strong> 2)
+<strong>Map</strong> 3) (optional <strong>Combiner</strong> — local
+mini-reduce) 4) <strong>Partition + Shuffle + Sort</strong> 5)
+<strong>Reduce</strong> 6) <strong>Output</strong>.</p>
+<p><strong>Word-count example</strong> — input:
+<code>"cat dog cat"</code>, <code>"dog cat"</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Map</td>
+<td>(cat,1)(dog,1)(cat,1) ; (dog,1)(cat,1)</td>
+</tr>
+<tr>
+<td>Shuffle/sort</td>
+<td>cat→[1,1,1] ; dog→[1,1]</td>
+</tr>
+<tr>
+<td>Reduce</td>
+<td>(cat,3) (dog,2)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>map(String key, String value):          reduce(String word, Iterator counts):
+    for each word w in value:               sum = 0
+        Emit(w, 1)                          for each c in counts: sum += c
+                                            Emit(word, sum)</code></pre>
+<p><strong>Architecture (master–worker):</strong> <strong>Master
+(JobTracker)</strong> schedules map/reduce tasks, tracks status,
+re-executes failed tasks; <strong>Workers (TaskTrackers)</strong> run
+tasks; data on <strong>GFS / HDFS</strong> (data locality — move
+computation to data). <strong>Fault tolerance:</strong> worker
+heartbeat; failed task re-run on another node; <strong>speculative
+execution</strong> for stragglers; master checkpoint.
+<strong>Applications:</strong> word count, inverted index, distributed
+grep, log analysis, PageRank, sorting, ML.
+<strong>Implementations:</strong> <strong>Hadoop</strong>, Google
+MapReduce, Aneka MapReduce, Amazon EMR, Azure HDInsight.
+<strong>Limitations:</strong> batch-oriented, not suitable for
+iterative/interactive/low-latency jobs, disk I/O heavy (Spark
+improves).</p>
+<hr />
+<h2 id="45-parallel-efficiency-of-mapreduce-starstarstar">4.5 Parallel
+Efficiency of MapReduce <span class="pri p3">Must-know</span></h2>
+<p>Measures how well adding nodes speeds up a job.</p>
+<ul>
+<li><strong>Speedup</strong> S(p) = T₁ / Tₚ (time on 1 processor ÷ time
+on p processors)</li>
+<li><strong>Parallel efficiency</strong> E(p) = S(p) / p = T₁ / (p · Tₚ)
+→ ideal = 1 (100 %).</li>
+<li><strong>Amdahl's law:</strong> S(p) = 1 / (f + (1−f)/p), where f =
+serial fraction.</li>
+</ul>
+<p><strong>Example:</strong> job takes 100 min on 1 node, 12.5 min on 10
+nodes → S = 8, <strong>E = 8/10 = 80 %</strong>.</p>
+<p><strong>Factors reducing efficiency in MapReduce:</strong> (1)
+<strong>Shuffle/communication overhead</strong> (network) (2)
+<strong>Stragglers / load imbalance / data skew</strong> (3)
+<strong>Serial parts</strong> — job setup, final merge, single reducer
+(4) <strong>Task start-up / scheduling overhead</strong> for small tasks
+(5) <strong>Disk I/O</strong> between phases (6) <strong>Fault
+recovery</strong> re-execution (7) Too many/few tasks vs slots.
+<strong>Improvements:</strong> combiners, good partitioner, data
+locality, speculative execution, right number of map/reduce tasks,
+compress intermediate data, large input splits.</p>
+<hr />
+<h2 id="46-enterprise-batch-processing-using-mapreduce-starstar">4.6
+Enterprise Batch Processing Using MapReduce <span class="pri p2">Important</span></h2>
+<p><strong>Batch processing:</strong> running large volumes of data
+<strong>non-interactively, in bulk, on schedule</strong> (nightly) —
+payroll, billing, ETL, log analysis, reports, data warehouse
+loading.</p>
+<p><strong>Why MapReduce fits:</strong> scales on commodity clusters,
+fault tolerant, handles huge
+<strong>unstructured/semi-structured</strong> data, simple model, low
+cost, high throughput. <strong>Typical enterprise uses:</strong>
+web-log/clickstream analysis, <strong>ETL</strong>, recommendation &amp;
+fraud analysis, <strong>sales reports</strong>, indexing/search, sensor
+data, data mining. <strong>Pipeline:</strong> ingest (HDFS) → MapReduce
+jobs (chained) → aggregate → load to DW/BI → report.
+<strong>Tools:</strong> Hadoop, Hive/Pig (SQL-like over MR), Oozie (job
+workflow), Sqoop (import RDBMS), Amazon EMR. <strong>Limits:</strong>
+latency (not real-time), complexity for multi-step jobs.</p>
+<hr />
+<h2 id="47-comparison-thread-vs-task-vs-mapreduce-starstarstar">4.7
+Comparison: Thread vs Task vs MapReduce <span class="pri p3">Must-know</span></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th><strong>Thread</strong></th>
+<th><strong>Task</strong></th>
+<th><strong>MapReduce</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstraction level</td>
+<td>Low (execution unit)</td>
+<td>Medium (unit of work)</td>
+<td>High (data-parallel model)</td>
+</tr>
+<tr>
+<td>Programmer controls</td>
+<td>Creation, sync, lifecycle</td>
+<td>Define tasks &amp; dependencies</td>
+<td>Only map &amp; reduce functions</td>
+</tr>
+<tr>
+<td>Memory model</td>
+<td><strong>Shared memory</strong> (one machine)</td>
+<td>Distributed nodes</td>
+<td>Distributed, shared-nothing</td>
+</tr>
+<tr>
+<td>Parallelism</td>
+<td>Fine-grained</td>
+<td>Coarse-grained, independent jobs</td>
+<td>Data parallel on huge datasets</td>
+</tr>
+<tr>
+<td>Scheduling</td>
+<td>Programmer/OS</td>
+<td>Runtime scheduler</td>
+<td>Framework (master)</td>
+</tr>
+<tr>
+<td>Fault tolerance</td>
+<td>Manual</td>
+<td>Re-run failed tasks</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Limited by machine</td>
+<td>Good</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>Difficulty</td>
+<td>Hardest</td>
+<td>Moderate</td>
+<td>Easiest</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Concurrency in one node</td>
+<td>Scientific workflows, bag of tasks</td>
+<td>Big-data batch analytics</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Java threads, Aneka threads</td>
+<td>Aneka tasks, Condor</td>
+<td>Hadoop, Aneka MapReduce</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a href="unit_03_virtualization.html"><small>Previous</small>Unit 3 · Cloud Virtualization Technology</a><a href="unit_05_cloud_security.html" style="text-align:right"><small>Next</small>Unit 5 · Cloud Security</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

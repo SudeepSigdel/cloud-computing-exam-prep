@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to score more — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="on">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="01--how-to-score-more-answer-writing-strategy">01 — How to Score
+More (Answer-Writing Strategy)</h1>
+<h2 id="1-know-the-paper">1. Know the paper</h2>
+<ul>
+<li><strong>Section A:</strong> 3 questions → do <strong>2</strong> →
+<strong>10 marks each</strong> (~25 min each).</li>
+<li><strong>Section B:</strong> 9 questions → do <strong>8</strong> →
+<strong>5 marks each</strong> (~9 min each).</li>
+<li>60 marks, 3 hours, pass = 24 — <strong>24/60 is very
+achievable</strong> with U2, U3, U4 alone.</li>
+</ul>
+<h2 id="2-time-plan-180-min">2. Time plan (180 min)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read paper, choose</td>
+<td>5 min</td>
+<td>Mark your 2 + 8 questions</td>
+</tr>
+<tr>
+<td><strong>Section B</strong> (8 × 9)</td>
+<td>72 min</td>
+<td>Easy marks first</td>
+</tr>
+<tr>
+<td><strong>Section A</strong> (2 × 28)</td>
+<td>56 min</td>
+<td>Diagrams + tables + examples</td>
+</tr>
+<tr>
+<td>Spare / finishing</td>
+<td>30 min</td>
+<td>Add diagrams, examples</td>
+</tr>
+<tr>
+<td>Final review</td>
+<td>10 min</td>
+<td>Numbering, all parts answered</td>
+</tr>
+<tr>
+<td>Buffer</td>
+<td>7 min</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Choosing Section A:</strong> pick <strong>service/deployment
+models</strong>, <strong>MapReduce</strong>, and
+<strong>hypervisor/virtualization</strong> if offered; they have fixed
+templates. <strong>Section B:</strong> pick "define + list + example"
+questions (characteristics, benefits/challenges, multi-tenancy, load
+balancing, Aneka, GAE).</p>
+<h2 id="3-answer-templates">3. Answer templates</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Define</strong></td>
+<td>1-line definition → 4–5 bullet points → example</td>
+</tr>
+<tr>
+<td><strong>Explain</strong></td>
+<td>Intro → numbered points (bold keywords) → diagram → example →
+conclusion</td>
+</tr>
+<tr>
+<td><strong>Differentiate</strong></td>
+<td><strong>Table</strong> with ≥ 6 rows (aspect-wise) + 1 example
+row</td>
+</tr>
+<tr>
+<td><strong>Short note</strong></td>
+<td>Definition + 4 points + example/diagram</td>
+</tr>
+<tr>
+<td><strong>Types of X</strong></td>
+<td>Name → one-line meaning → example for <strong>each</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-marks-boosters-specific-to-cloud-computing">4. Marks boosters
+specific to Cloud Computing</h2>
+<ol type="1">
+<li><strong>Always give a real example:</strong> IaaS = EC2, PaaS = App
+Engine, SaaS = Gmail, Hypervisor = ESXi/VirtualBox, Private =
+OpenStack.</li>
+<li><strong>Draw</strong> : service-model stack, Type-1/Type-2
+hypervisor, MapReduce flow, SOA triangle, load balancer, Aneka layers.
+Neat boxes + arrows are enough.</li>
+<li><strong>Use the numbers/words examiners expect:</strong> NIST <em>5
+characteristics</em>; <em>3 service models</em>; <em>4 deployment
+models</em>; <em>CIA triad</em>; <em>Map → Shuffle → Reduce</em>;
+<em>Type 1 = bare-metal, Type 2 = hosted</em>.</li>
+<li><strong>Pros AND cons</strong> whenever asked about a
+model/technology.</li>
+<li><strong>Compare in a table</strong> — tables are scanned quickly and
+score well.</li>
+<li>Tie topics together in the conclusion line ("virtualization is the
+foundation of IaaS").</li>
+</ol>
+<h2 id="5-common-mistakes">5. Common mistakes</h2>
+<ul>
+<li>Mixing IaaS and PaaS (remember: <em>developers → PaaS; admins →
+IaaS; end users → SaaS</em>).</li>
+<li>Calling VirtualBox Type 1 (it's <strong>Type 2</strong>) or Xen/ESXi
+Type 2 (they're <strong>Type 1</strong>).</li>
+<li>Writing MapReduce without the <strong>shuffle/sort</strong> step or
+without an example.</li>
+<li>Forgetting <strong>community cloud</strong> (the fourth model).</li>
+<li>Leaving a sub-part of a multi-part question unanswered.</li>
+</ul>
+<h2 id="6-30-second-memory-hooks">6. 30-second memory hooks</h2>
+<ul>
+<li><strong>SPI</strong>: SaaS · PaaS · IaaS (top → bottom of
+stack).</li>
+<li><strong>PPCH</strong>: Public · Private · Community · Hybrid.</li>
+<li><strong>NIST 5</strong>: <strong>O</strong>n-demand self-service,
+<strong>B</strong>road access, <strong>R</strong>esource pooling, rapid
+<strong>E</strong>lasticity, <strong>M</strong>easured service →
+<em>"OBREM"</em>.</li>
+<li><strong>CIA</strong>: Confidentiality, Integrity, Availability.</li>
+<li><strong>Hypervisor</strong>: <em>1 = Bare metal, 2 =
+Hosted</em>.</li>
+</ul>
+<div class="pager"><a href="03_study_plan.html"><small>Previous</small>Study plan</a><a href="unit_01_intro_cloud.html" style="text-align:right"><small>Next</small>Unit 1 · Introduction to Cloud Computing</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

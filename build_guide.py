@@ -113,6 +113,7 @@ page = f"""<!doctype html>
 <body>
 <nav><h2>☁️ Cloud Computing</h2><div style="color:#667;margin-bottom:6px">Study guide · click to jump</div>
 {''.join(toc)}
+<div class="tg">Site</div><a href="index.html">Back to study site</a><a href="quiz/quiz.html">MCQ quiz</a>
 </nav>
 <main>
 {''.join(body)}

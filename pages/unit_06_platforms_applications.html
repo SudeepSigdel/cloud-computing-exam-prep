@@ -1,0 +1,337 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 6 · Cloud Platforms and Applications — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="on">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1
+id="unit-6--cloud-platforms-and-applications-12-hrs-starstarstar">Unit 6
+— Cloud Platforms and Applications (12 hrs) <span class="pri p3">Must-know</span></h1>
+<blockquote>
+<p>Frequent: <strong>Google App Engine, Windows Azure, Aneka</strong>
+architecture/features, <strong>web services</strong> (SOAP vs REST),
+applications (scientific, business, consumer).</p>
+</blockquote>
+<hr />
+<h2 id="61-web-services-starstarstar">6.1 Web Services <span class="pri p3">Must-know</span></h2>
+<p><strong>Definition:</strong> A <strong>web service</strong> is a
+<strong>software component accessible over the network via standard
+Internet protocols</strong> (HTTP) with machine-readable interface,
+enabling <strong>interoperable machine-to-machine communication</strong>
+regardless of platform/language.</p>
+<p><strong>Core standards (SOAP stack):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XML</strong></td>
+<td>Data format</td>
+</tr>
+<tr>
+<td><strong>SOAP</strong></td>
+<td>Messaging protocol (XML envelope: header + body)</td>
+</tr>
+<tr>
+<td><strong>WSDL</strong></td>
+<td>Describes service interface (operations, messages, endpoint)</td>
+</tr>
+<tr>
+<td><strong>UDDI</strong></td>
+<td>Registry for publishing/discovering services</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">flowchart LR
+    P[&quot;Provider&quot;] -- &quot;publish WSDL&quot; --&gt; U[&quot;UDDI registry&quot;]
+    C[&quot;Consumer&quot;] -- &quot;find&quot; --&gt; U
+    C -- &quot;SOAP request over HTTP&quot; --&gt; P
+    P -- &quot;SOAP response&quot; --&gt; C</pre>
+<p><strong>SOAP vs REST:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>SOAP</th>
+<th>REST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Protocol</td>
+<td>Architectural style</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>XML only</td>
+<td>JSON, XML, text</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>WSDL contract</td>
+<td>URIs + HTTP verbs (GET/POST/PUT/DELETE)</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>Heavy</td>
+<td>Light, fast</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Can be stateful</td>
+<td>Stateless</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Enterprise, security (WS-Security)</td>
+<td>Web/mobile APIs, cloud</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Role in cloud:</strong> cloud services (S3, Azure) exposed as
+web services/REST APIs; basis of SOA &amp; mash-ups.</p>
+<hr />
+<h2 id="62-google-app-engine-gae-starstarstar">6.2 Google App Engine
+(GAE) <span class="pri p3">Must-know</span></h2>
+<p><strong>What:</strong> Google's <strong>PaaS</strong> to build and
+host <strong>scalable web applications</strong> on Google's
+infrastructure; no server management; <strong>auto-scaling</strong>; pay
+for resources used (free quota).</p>
+<ul>
+<li><strong>Languages:</strong> Python, Java, Go, PHP, Node.js, Ruby
+(runtimes).</li>
+<li><strong>Services:</strong> <strong>Datastore</strong> (NoSQL /
+Firestore), <strong>Memcache</strong>, <strong>Task queues</strong>,
+<strong>URL Fetch</strong>, <strong>Mail</strong>,
+<strong>Blobstore</strong>, <strong>Cron</strong>, <strong>Users API /
+authentication</strong>, <strong>Images</strong>.</li>
+<li><strong>Architecture:</strong> requests → <strong>front end / load
+balancer</strong> → <strong>app servers (sandbox instances)</strong> →
+services (datastore, memcache…). Apps run in a <strong>sandbox</strong>
+(restrictions: no file writes, no long-running threads, request
+timeout).</li>
+<li><strong>Features:</strong> automatic scaling &amp; load balancing,
+versioning/traffic splitting, built-in security, integrated monitoring,
+SDK for local testing.</li>
+<li><strong>Pros:</strong> easy, scalable, cheap start.
+<strong>Cons:</strong> <strong>vendor lock-in</strong>, sandbox
+restrictions, limited control.</li>
+</ul>
+<pre class="mermaid">flowchart LR
+    U[&quot;Users&quot;] --&gt; FE[&quot;Google front end / load balancer&quot;] --&gt; A[&quot;App instances (sandbox)&quot;]
+    A --&gt; D[(&quot;Datastore&quot;)] &amp; M[&quot;Memcache&quot;] &amp; Q[&quot;Task queue&quot;]</pre>
+<hr />
+<h2 id="63-microsoft-azure-platform-starstarstar">6.3 Microsoft Azure
+Platform <span class="pri p3">Must-know</span></h2>
+<p><strong>What:</strong> Microsoft's cloud platform providing
+<strong>IaaS + PaaS + SaaS</strong> via global data centres.
+<strong>Core components (classic Windows Azure):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compute</strong></td>
+<td><strong>Web roles</strong> (front-end, IIS), <strong>Worker
+roles</strong> (background processing), <strong>VM role</strong>; Azure
+VMs, App Service, Functions</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td><strong>Blob</strong> (unstructured), <strong>Table</strong>
+(NoSQL), <strong>Queue</strong> (messaging), <strong>File</strong>,
+Disk</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td><strong>Azure SQL Database</strong>, Cosmos DB</td>
+</tr>
+<tr>
+<td><strong>Networking</strong></td>
+<td>Virtual Network, Load balancer, Traffic Manager, CDN</td>
+</tr>
+<tr>
+<td><strong>Fabric Controller</strong></td>
+<td>Brain: manages/ monitors VMs, deploys, fault handling</td>
+</tr>
+<tr>
+<td><strong>Service Bus / Messaging</strong></td>
+<td>Reliable communication between services</td>
+</tr>
+<tr>
+<td><strong>Identity</strong></td>
+<td><strong>Azure Active Directory</strong>, Access Control</td>
+</tr>
+<tr>
+<td><strong>Others</strong></td>
+<td>Azure ML, IoT Hub, DevOps, Monitor</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Features:</strong> supports .NET, Java, Python, Node; hybrid
+(Azure Stack); auto-scale; high availability (SLA); global reach.
+<strong>Role model:</strong> Web role ↔︎ queue ↔︎ Worker role = typical
+decoupled design.</p>
+<hr />
+<h2 id="64-aneka-starstarstar">6.4 Aneka <span class="pri p3">Must-know</span></h2>
+<p><strong>What:</strong> <strong>Aneka</strong> (Manjrasoft, University
+of Melbourne — Buyya) is a <strong>.NET-based PaaS / cloud application
+development framework</strong> that lets you build and deploy
+applications on <strong>private, public or hybrid clouds</strong> using
+multiple programming models.</p>
+<p><strong>Key features:</strong> multiple <strong>programming
+models</strong> (Thread, Task, MapReduce), <strong>dynamic
+provisioning</strong>, <strong>SLA/QoS-based scheduling &amp;
+accounting</strong>, runs on desktops, clusters, data centres and public
+clouds (Amazon, Azure) — <strong>cloud bursting</strong>.</p>
+<p><strong>Architecture (three layers):</strong></p>
+<pre class="mermaid">flowchart TB
+    A[&quot;Application development &amp; management layer — SDK, APIs, Management Studio/Console&quot;]
+    B[&quot;Middleware (PaaS) layer — Container, Scheduling, Execution, Storage, Accounting, Reservation, Security services&quot;]
+    C[&quot;Infrastructure layer — physical/virtual machines (desktop grid, cluster, public cloud)&quot;]
+    A --&gt; B --&gt; C</pre>
+<ul>
+<li><strong>Container</strong> = Aneka's runtime hosted on each node,
+runs services. <strong>Master</strong> (scheduling, management) and
+<strong>Worker</strong> (execution) nodes.</li>
+<li><strong>Fabric services:</strong> resource provisioning, hardware
+profiling. <strong>Foundation services:</strong> storage, accounting,
+resource reservation, billing. <strong>Application services:</strong>
+scheduling &amp; execution per programming model.</li>
+</ul>
+<p><strong>Use:</strong> scientific computing, enterprise batch,
+bioinformatics, finance.</p>
+<hr />
+<h2 id="65-comparison-gae-vs-azure-vs-aneka-starstar">6.5 Comparison:
+GAE vs Azure vs Aneka <span class="pri p2">Important</span></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Google App Engine</strong></th>
+<th><strong>Azure</strong></th>
+<th><strong>Aneka</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>PaaS</td>
+<td>IaaS+PaaS+SaaS</td>
+<td>PaaS framework</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>Python, Java, Go…</td>
+<td>.NET, Java, Python…</td>
+<td>.NET</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Datastore</td>
+<td>Blob/Table/SQL</td>
+<td>pluggable</td>
+</tr>
+<tr>
+<td>Scaling</td>
+<td>Automatic</td>
+<td>Automatic/manual</td>
+<td>Dynamic provisioning</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Google only</td>
+<td>Microsoft cloud + hybrid</td>
+<td>Private/public/hybrid</td>
+</tr>
+<tr>
+<td>Lock-in</td>
+<td>High</td>
+<td>Medium</td>
+<td>Lower</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="66-open-challenges-starstar">6.6 Open Challenges <span class="pri p2">Important</span></h2>
+<ul>
+<li><strong>Cloud interoperability &amp; standards</strong>
+(portability, lock-in)</li>
+<li><strong>Scalability &amp; fault tolerance</strong>;
+<strong>performance unpredictability</strong></li>
+<li><strong>Security, privacy, trust</strong>;
+<strong>legal/regulatory</strong> compliance</li>
+<li><strong>Service Level Agreements</strong> (SLA) management, QoS,
+<strong>energy efficiency / green computing</strong></li>
+<li><strong>Data management</strong> — latency, bandwidth cost, big-data
+movement</li>
+<li><strong>Billing/pricing models</strong>; <strong>resource
+management</strong> and scheduling</li>
+<li><strong>Network dependency</strong>; <strong>skills gap</strong>;
+<strong>migration of legacy apps</strong></li>
+<li>Emerging: <strong>edge/fog computing, serverless, multi-cloud,
+containers</strong>.</li>
+</ul>
+<hr />
+<h2 id="67-scientific-applications-starstar">6.7 Scientific Applications
+<span class="pri p2">Important</span></h2>
+<ul>
+<li><strong>Healthcare/ bioinformatics:</strong> gene sequencing, drug
+discovery, medical imaging (ECG analysis, protein folding).</li>
+<li><strong>Geoscience:</strong> earthquake modelling, satellite image
+processing, weather/climate simulation, GIS.</li>
+<li><strong>Astronomy / physics:</strong> telescope data, CERN LHC data
+analysis.</li>
+<li><strong>Biology:</strong> genome analysis (BLAST), cancer research
+(BLAST on cloud).</li>
+<li><strong>Why cloud:</strong> elastic compute for bursty large
+simulations, cheap storage, <strong>collaboration</strong>,
+reproducibility, workflow engines (Pegasus, Kepler), HTC/MTC
+models.</li>
+</ul>
+<h2 id="68-business-and-consumer-applications-starstar">6.8 Business and
+Consumer Applications <span class="pri p2">Important</span></h2>
+<p><strong>Business:</strong> <strong>CRM</strong> (Salesforce),
+<strong>ERP</strong> (SAP/Oracle Cloud, NetSuite),
+<strong>Productivity</strong> (Office 365, Google Workspace),
+<strong>Accounting</strong> (QuickBooks Online),
+<strong>HR/payroll</strong>, <strong>e-commerce</strong>,
+<strong>business analytics</strong>, <strong>supply chain</strong>,
+<strong>collaboration</strong> (Slack, Teams), video conferencing
+(Zoom), <strong>backup/DR</strong>. <strong>Consumer:</strong>
+<strong>Social networking</strong> (Facebook), <strong>email</strong>
+(Gmail), <strong>file storage</strong> (Dropbox, Google Drive, iCloud),
+<strong>media streaming</strong> (Netflix, Spotify, YouTube),
+<strong>online games</strong>, <strong>photo sharing</strong>,
+<strong>online office</strong> (Google Docs),
+<strong>e-learning</strong>, <strong>mobile apps</strong> back-ends.
+<strong>Benefits:</strong> accessibility, low cost, no installation,
+automatic updates, collaboration.</p>
+<div class="pager"><a href="unit_05_cloud_security.html"><small>Previous</small>Unit 5 · Cloud Security</a><a href="answers_unit_01_intro_cloud.html" style="text-align:right"><small>Next</small>Answers · Unit 1</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

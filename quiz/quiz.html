@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Cloud Computing — MCQ Quiz</title>
+<link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script>
+</head>
+<body>
+
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="on">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+
+<main><div class="qwrap">
+  <h1 style="font-size:2rem;letter-spacing:-.02em;margin:0 0 6px">Multiple-choice quiz</h1>
+  <div class="muted">115 questions covering all six units, with an explanation for every answer. Works offline.</div>
+
+  <div class="panel" id="setup">
+    <div class="rowf">
+      <label>Unit:
+        <select id="unit">
+          <option value="0">All units</option><option value="1">Unit 1 – Introduction</option><option value="2">Unit 2 – Architecture</option><option value="3">Unit 3 – Virtualization</option><option value="4">Unit 4 – Programming Models</option><option value="5">Unit 5 – Cloud Security</option><option value="6">Unit 6 – Platforms and Applications</option></select>
+      </label>
+      <label><input type="checkbox" id="shuf" checked> Shuffle</label>
+      <button class="btn primary" id="start">Start quiz</button>
+    </div>
+    <p class="muted" id="count"></p>
+  </div>
+
+  <div id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="panel">
+      <div class="muted" id="meta"></div>
+      <h3 id="q" style="margin:.4em 0 .6em"></h3>
+      <div id="opts"></div>
+      <div id="exp" class="exp" hidden></div>
+      <div class="rowf" style="margin-top:12px">
+        <button class="btn primary" id="next" disabled>Next</button>
+        <span class="muted" id="live"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="panel" hidden>
+    <div class="score" id="final"></div>
+    <p id="verdict"></p>
+    <h3>Review: questions you missed</h3>
+    <ol class="rev" id="missed"></ol>
+    <button class="btn primary" id="again">Restart</button>
+  </div>
+</div></main>
+
+<script>
+// [unit, question, options[4], correctIndex, explanation]
+const Q = [
+// ---------- UNIT 1 ----------
+[1,"Which of the following is NOT one of the five essential NIST characteristics of cloud computing?",["On-demand self-service","Rapid elasticity","Measured service","Dedicated physical hardware"],3,"The five are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service. Dedicated hardware is the opposite of resource pooling."],
+[1,"Paying only for the resources actually consumed is called:",["Resource pooling","Pay-per-use (measured service)","Multi-tenancy","Load balancing"],1,"Measured service meters usage so customers are billed pay-per-use, like a utility."],
+[1,"Moving from buying servers to renting cloud capacity changes cost from:",["OpEx to CapEx","CapEx to OpEx","Fixed to zero","Variable to fixed"],1,"Capital expenditure (buying hardware) becomes operating expenditure (monthly usage bills)."],
+[1,"Which computing paradigm first sold computing as a metered service like electricity?",["Cluster computing","Utility computing","Edge computing","Peer-to-peer"],1,"Utility computing introduced the metered, pay-per-use billing idea later adopted by cloud."],
+[1,"Which technology is the main technical foundation that made modern cloud possible?",["Virtualization","Floppy disks","Dial-up modems","Punch cards"],0,"Virtualization lets one physical machine host many isolated VMs, enabling pooling and elasticity."],
+[1,"Amazon S3 is an example of which cloud storage type?",["Block storage","Object storage","File storage","Tape storage"],1,"S3 stores data as objects with metadata in a flat namespace accessed over HTTP APIs."],
+[1,"Amazon EBS volumes behave like:",["Raw disks attached to VMs (block storage)","Web pages","Email boxes","Object buckets"],0,"EBS is block storage: raw volumes attached to virtual machines."],
+[1,"A contract that states guaranteed availability and penalties for the cloud provider is a:",["SLA","NDA","EULA","API"],0,"Service Level Agreement: availability (e.g. 99.9%), performance targets and penalties."],
+[1,"Difficulty in moving applications and data from one cloud provider to another is called:",["Elasticity","Vendor lock-in","Multi-tenancy","Federation"],1,"Vendor lock-in arises from proprietary APIs, formats and data-transfer costs."],
+[1,"Which is a challenge, not a benefit, of cloud computing?",["Scalability","Pay-per-use","Data security and privacy concerns","Rapid deployment"],2,"Security/privacy, lock-in, downtime and compliance are the main challenges."],
+[1,"'Rapid elasticity' means:",["Capacity can be scaled out and in quickly, often automatically","Servers are physically fast","Data is encrypted fast","The Internet is always fast"],0,"Resources can be provisioned and released quickly to match demand, appearing unlimited."],
+[1,"Dynamic infrastructure is best described as infrastructure that:",["Never changes","Automatically adapts to workload through virtualization and automation","Is owned by one user","Uses only physical servers"],1,"It is virtualized, pooled and policy-driven, so capacity follows demand."],
+[1,"Which is a typical FIRST workload to move when adopting cloud?",["Highly regulated core banking ledger","Dev/test and backup","Nuclear plant control","Classified military data"],1,"Non-critical workloads such as dev/test, backup, email and web apps are good pilots."],
+[1,"Which migration strategy simply moves an application to the cloud without changes ('lift-and-shift')?",["Refactor","Rehost","Replace","Retire"],1,"Rehosting moves the app as-is to IaaS; refactoring rewrites it for the cloud."],
+[1,"Compared with a cluster, a grid is typically:",["Tightly coupled in one site","Loosely coupled across multiple administrative domains","Always a single machine","Owned by one department"],1,"Grid links geographically distributed, heterogeneous resources across organizations."],
+[1,"Which service is a CONSUMER cloud application?",["Dropbox","A private mainframe","A local LAN printer","BIOS"],0,"Dropbox, Gmail, iCloud and Netflix are consumer cloud applications."],
+// ---------- UNIT 2 ----------
+[2,"Gmail is an example of:",["IaaS","PaaS","SaaS","DaaS only"],2,"Gmail is a complete application delivered over the Internet: SaaS."],
+[2,"Amazon EC2 is an example of:",["IaaS","PaaS","SaaS","None"],0,"EC2 provides virtual machines on demand: Infrastructure as a Service."],
+[2,"Google App Engine is an example of:",["IaaS","PaaS","SaaS","Private cloud"],1,"App Engine lets developers deploy code without managing servers: PaaS."],
+[2,"Which service model gives the CUSTOMER the most control?",["SaaS","PaaS","IaaS","All equal"],2,"IaaS lets the customer manage OS, middleware, runtime and apps."],
+[2,"Which model is aimed mainly at software developers?",["IaaS","PaaS","SaaS","Hybrid"],1,"PaaS provides the platform (runtime, DB, tools) developers need to build and deploy apps."],
+[2,"In SaaS, who manages the application, OS and hardware?",["The customer","The provider","A third-party auditor","Nobody"],1,"In SaaS the provider manages the full stack; the customer only uses the software."],
+[2,"A cloud used by ONE organization only is a:",["Public cloud","Private cloud","Community cloud","Hybrid cloud"],1,"Private cloud is dedicated to a single organization, on or off premises."],
+[2,"A cloud shared by several organizations with common concerns (e.g. compliance) is a:",["Public cloud","Private cloud","Community cloud","Edge cloud"],2,"Community cloud serves a specific group of organizations with shared mission or policy."],
+[2,"Combining a private cloud with public cloud so workloads can move between them is a:",["Hybrid cloud","Community cloud","Local cloud","Mirror cloud"],0,"Hybrid cloud binds two or more distinct clouds with technology enabling portability."],
+[2,"Using public cloud capacity only when private cloud demand peaks is called:",["Cloud bursting","Cloud sharding","Cloud mirroring","Cloud stacking"],0,"Cloud bursting overflows into the public cloud during peak load."],
+[2,"Which is a main DISADVANTAGE of private cloud?",["High cost and in-house management","No security","Cannot use virtualization","Always slower than public"],0,"Private clouds need capital investment and skilled staff, and scale only as far as owned hardware."],
+[2,"In SOA, the component that stores service descriptions for discovery is the:",["Service registry","Service consumer","Firewall","Hypervisor"],0,"Providers publish to a registry (e.g. UDDI); consumers find services there."],
+[2,"Which describes a web service's interface in SOA?",["WSDL","HTML","CSS","SQL"],0,"WSDL (Web Services Description Language) describes operations, messages and endpoints."],
+[2,"SOA services are designed to be:",["Tightly coupled","Loosely coupled and reusable","Monolithic","Platform-specific"],1,"Loose coupling and reuse via standard interfaces are the core SOA principles."],
+[2,"Under the shared responsibility model, the cloud provider is responsible for:",["Customer's data classification","Security OF the cloud (hardware, hypervisor)","Customer passwords","Customer application code"],1,"Provider secures the underlying infrastructure; customer secures what they put in it."],
+[2,"Which of these builds user confidence that a provider will behave as promised?",["Audits and certifications such as ISO 27001","Faster CPUs","Bigger monitors","More ads"],0,"Trust is built through SLAs, audits, certifications and transparency."],
+[2,"Which layer is at the TOP of the cloud service stack?",["IaaS","PaaS","SaaS","Hardware"],2,"SaaS (applications) sits on PaaS, which sits on IaaS, on hardware."],
+// ---------- UNIT 3 ----------
+[3,"A hypervisor is also known as:",["Virtual Machine Monitor (VMM)","Router","Compiler","Load balancer"],0,"The hypervisor (VMM) creates and manages virtual machines."],
+[3,"A Type 1 hypervisor runs:",["On top of a host OS","Directly on the hardware","Inside a browser","Only on mobile phones"],1,"Type 1 (bare-metal) runs directly on hardware, giving better performance and security."],
+[3,"Which is a Type 2 (hosted) hypervisor?",["VMware ESXi","Xen","Oracle VirtualBox","Microsoft Hyper-V"],2,"VirtualBox runs as an application on a host OS. ESXi, Xen and Hyper-V are Type 1."],
+[3,"Which is a Type 1 hypervisor?",["VirtualBox","VMware Workstation","VMware ESXi","Parallels Desktop"],2,"ESXi is installed directly on server hardware (bare-metal)."],
+[3,"Which hypervisor is built into the Linux kernel and uses hardware-assisted virtualization?",["KVM","VirtualBox","WINE","Docker"],0,"KVM turns the Linux kernel into a hypervisor using Intel VT-x / AMD-V."],
+[3,"Para-virtualization differs from full virtualization because the guest OS is:",["Unmodified","Modified to use hypercalls","Deleted","Encrypted"],1,"Para-virtualization modifies the guest OS to call the hypervisor directly (e.g. Xen)."],
+[3,"Which CPU extensions provide hardware support for virtualization?",["Intel VT-x / AMD-V","MMX","SSE","AES-NI"],0,"VT-x and AMD-V let the CPU trap privileged guest instructions efficiently."],
+[3,"Which implementation level uses isolated user-space instances sharing the host kernel?",["ISA level","OS level (containers)","Application level","Library level"],1,"OS-level virtualization (Docker, LXC) shares one kernel across containers."],
+[3,"The JVM is an example of virtualization at the:",["Hardware level","ISA level","Application (process) level","Network level"],2,"The JVM/.NET CLR are process VMs executing bytecode: application-level virtualization."],
+[3,"WINE running Windows applications on Linux is an example of:",["Library (API) level virtualization","Hardware virtualization","Storage virtualization","ISA emulation of a CPU"],0,"WINE intercepts Windows API calls: library-level virtualization."],
+[3,"Which implementation level is typically the SLOWEST because it interprets instructions?",["ISA level","OS level","Hardware level","Container level"],0,"ISA emulation translates every guest instruction in software (QEMU, Bochs)."],
+[3,"Which is a BENEFIT of virtualization?",["Better hardware utilization","Higher power usage","More physical servers needed","No isolation"],0,"Consolidation raises utilization of otherwise idle servers and cuts cost."],
+[3,"A drawback of virtualization is:",["Performance overhead and host as a single point of failure","Cannot run multiple OS","No snapshots","No isolation"],0,"Virtualization adds overhead, and one host failure affects all its VMs."],
+[3,"Combining many disks into one logical pool is:",["Storage virtualization","Network virtualization","Desktop virtualization","Memory ballooning"],0,"Storage virtualization presents multiple physical devices as a single logical store."],
+[3,"VLAN and SDN are examples of:",["Network virtualization","Storage virtualization","Application virtualization","Server virtualization"],0,"They create virtual networks over physical network hardware."],
+[3,"VDI (Virtual Desktop Infrastructure) is:",["Desktop virtualization","Storage tiering","A hypervisor type","A load-balancing algorithm"],0,"Desktops run on central servers and are streamed to users."],
+[3,"Moving a running VM from one physical host to another without downtime is:",["Live migration","Cold boot","Snapshotting","Cloning"],0,"Live migration relocates a running VM, enabling load balancing and maintenance."],
+[3,"Which load-balancing algorithm sends each new request to the next server in sequence?",["Round robin","Least connections","IP hash","Random weighted"],0,"Round robin cycles through the server list in order."],
+[3,"Which algorithm sends traffic to the server with the fewest active connections?",["Round robin","Least connections","IP hash","First fit"],1,"Least connections adapts to uneven request durations."],
+[3,"A single load balancer can itself become:",["A single point of failure","A hypervisor","A tenant","A container"],0,"Use redundant load balancers (active-passive/active-active) to avoid this."],
+[3,"Compared with VMs, containers are generally:",["Heavier and slower to start","Lighter and faster to start","Fully isolated with own kernel","Unable to run apps"],1,"Containers share the host kernel so they are small and start in seconds."],
+[3,"Which is an infrastructure requirement for VM live migration?",["Shared storage (SAN/NAS)","A floppy drive","A single CPU","No network"],0,"Hosts need shared storage and a fast network so VMs can move between them."],
+// ---------- UNIT 4 ----------
+[4,"In MapReduce, the map function produces:",["Final output only","Intermediate key–value pairs","Sorted files only","Network packets"],1,"map(k1,v1) emits a list of intermediate (k2,v2) pairs."],
+[4,"Between the map and reduce phases, intermediate data is:",["Deleted","Shuffled and sorted by key","Encrypted only","Sent to the client"],1,"The shuffle/sort phase groups all values for the same key together."],
+[4,"In word count, the reduce function:",["Splits text into words","Sums the counts for each word","Reads the file from disk","Deletes duplicates"],1,"reduce(word, [1,1,1,…]) outputs (word, total count)."],
+[4,"A combiner in MapReduce is used to:",["Reduce data volume locally before the shuffle","Combine output files at the end","Start the job","Schedule tasks"],0,"A combiner is a local mini-reduce on map output, cutting network traffic."],
+[4,"Which component in classic Hadoop MapReduce schedules tasks and tracks job status?",["JobTracker (master)","DataNode","Combiner","NameNode only"],0,"The JobTracker (YARN ResourceManager in v2) schedules map and reduce tasks on workers."],
+[4,"MapReduce achieves fault tolerance mainly by:",["Never failing","Re-executing failed tasks on other nodes","Ignoring failures","Using one big server"],1,"Failed tasks are rescheduled elsewhere; slow ones may be speculatively duplicated."],
+[4,"Speculative execution is used to deal with:",["Stragglers (slow tasks)","Security attacks","Compilation errors","Low disk space"],0,"A backup copy of a slow task is run; whichever finishes first is used."],
+[4,"Data locality in MapReduce means:",["Running computation near where data is stored","Storing data on one disk","Encrypting data locally","Using local variables"],0,"Moving computation to the data avoids heavy network transfer."],
+[4,"Parallel efficiency is defined as:",["Speedup divided by number of processors","T₁ + Tₚ","p × T₁","Tₚ / T₁"],0,"E = S/p = T₁ / (p·Tₚ); ideal value is 1 (100%)."],
+[4,"If a job takes 100 min on 1 node and 20 min on 10 nodes, parallel efficiency is:",["50%","20%","100%","10%"],0,"Speedup = 5, efficiency = 5/10 = 50%."],
+[4,"Amdahl's law shows that speedup is limited by:",["The serial fraction of the program","Network color","Disk brand","Number of users"],0,"S = 1/(f + (1−f)/p); the serial part f caps maximum speedup."],
+[4,"Which is NOT a cause of reduced MapReduce efficiency?",["Shuffle communication overhead","Data skew / stragglers","Task start-up overhead","Perfectly balanced equal tasks"],3,"Balanced tasks improve efficiency; skew, shuffle cost and start-up overheads reduce it."],
+[4,"Threads of the same process share:",["Memory (heap and code)","Nothing","Only registers","Only stack"],0,"Threads share the process address space but have separate stacks and registers."],
+[4,"A situation where two threads wait forever for each other's locks is:",["Deadlock","Speculation","Shuffling","Migration"],0,"Deadlock: circular waiting on resources; avoided by lock ordering/timeouts."],
+[4,"Task computing for long-running loosely coupled independent jobs over long periods is:",["High-Throughput Computing (HTC)","High-Performance Computing (HPC)","Many-Task Computing (MTC)","Edge computing"],0,"HTC focuses on completing many independent tasks over a long time; MTC uses many short tasks."],
+[4,"Which model offers the HIGHEST level of abstraction for programmers?",["Threads","Tasks","MapReduce","Assembly"],2,"MapReduce hides distribution, scheduling and fault tolerance behind map and reduce."],
+[4,"Which model is bounded by a single machine's shared memory?",["Thread programming","MapReduce","Distributed task farming","Hadoop"],0,"Plain threads share memory in one node; Aneka extends them to distributed threads."],
+[4,"Enterprise batch processing means:",["Non-interactive bulk processing of large data on a schedule","Real-time chat","Gaming","Typing documents"],0,"Examples: nightly billing, ETL, log analysis and report generation."],
+[4,"Hadoop's distributed file system is:",["HDFS","NTFS","FAT32","EXT4 only"],0,"HDFS stores big files as replicated blocks across DataNodes, with a NameNode for metadata."],
+[4,"MapReduce is LEAST suitable for:",["Interactive low-latency queries","Log analysis","Inverted index","Large batch ETL"],0,"It is batch-oriented with disk I/O between phases; not for real-time/iterative workloads."],
+[4,"Aneka supports which programming models?",["Thread, Task, MapReduce","Only SQL","Only HTML","Only COBOL"],0,"Aneka offers Thread, Task and MapReduce programming models."],
+// ---------- UNIT 5 ----------
+[5,"The CIA triad stands for:",["Confidentiality, Integrity, Availability","Control, Identity, Access","Cloud, Internet, Application","Cost, Impact, Audit"],0,"The three core security goals."],
+[5,"Ensuring only authorized parties can read data relates to:",["Confidentiality","Integrity","Availability","Elasticity"],0,"Confidentiality = preventing unauthorized disclosure."],
+[5,"A DDoS attack mainly threatens:",["Availability","Confidentiality","Authorship","Licensing"],0,"Flooding a service with traffic makes it unavailable to legitimate users."],
+[5,"Multi-tenancy means:",["One infrastructure serves multiple isolated customers","One customer uses many clouds","Servers have many CPUs","Data has many copies"],0,"Tenants share infrastructure with logical isolation."],
+[5,"A 'noisy neighbour' is:",["A tenant that consumes shared resources and degrades others","A firewall","A backup","A hypervisor"],0,"It is a performance-isolation problem in multi-tenant environments."],
+[5,"A co-residency attack happens when:",["A malicious VM shares a physical host with the victim and uses side channels","Two clouds merge","A database is renamed","Disks are formatted"],0,"Attacker VM co-located with the victim extracts information via shared hardware."],
+[5,"VM escape means:",["A guest VM breaks isolation and reaches the hypervisor or host","A VM is deleted","A VM is cloned","A VM moves to another host"],0,"It is one of the most serious virtualization-specific attacks."],
+[5,"Taking control of the hypervisor itself is called:",["Hyperjacking","Phishing","Spoofing","Cloning"],0,"Compromising the hypervisor exposes every VM running on it."],
+[5,"VM sprawl is:",["Uncontrolled growth of unmanaged, often unpatched VMs","Fast VM boot","A load balancing method","A backup technique"],0,"Forgotten VMs enlarge the attack surface and waste resources."],
+[5,"Which tool collects and correlates logs for security monitoring?",["SIEM","BIOS","DNS","DHCP"],0,"Security Information and Event Management."],
+[5,"Encrypting data stored on disk protects data:",["At rest","In transit only","In use only","Nowhere"],0,"Encryption at rest (e.g. AES); TLS protects data in transit."],
+[5,"TLS/SSL primarily protects data:",["In transit","At rest","In RAM","On paper"],0,"TLS encrypts communication between client and server."],
+[5,"Granting users only the minimum permissions needed is the principle of:",["Least privilege","Defense in width","Open access","Role stacking"],0,"Least privilege limits damage from compromised accounts."],
+[5,"Using multiple layers of security controls is called:",["Defense in depth","Single sign-on","Shadow IT","Cloud bursting"],0,"If one layer fails, others still protect the asset."],
+[5,"SQL injection and XSS are listed among the:",["OWASP Top 10 web vulnerabilities","SLA clauses","Hypervisor types","Storage classes"],0,"They are common application-layer vulnerabilities relevant to SaaS security."],
+[5,"SAML and OAuth are used for:",["Federated identity / single sign-on","Disk encryption","VM migration","Load balancing"],0,"They let users authenticate once across several services."],
+[5,"Data remanence refers to:",["Residual data remaining after deletion","Fast data transfer","Data compression","Tape backup"],0,"Deleted data may remain recoverable on shared media unless securely erased."],
+[5,"A major LEGAL concern when using foreign cloud data centres is:",["Data jurisdiction and foreign access laws","Screen size","Keyboard layout","Font choice"],0,"Data is subject to the laws of the country where it is stored."],
+[5,"GDPR is a regulation concerning:",["Personal data protection","Cloud pricing","Hypervisor design","Network cabling"],0,"The EU General Data Protection Regulation governs personal data."],
+[5,"Which multi-tenancy database model provides the STRONGEST isolation?",["Separate database per tenant","Shared database, shared schema","Shared table with tenant-ID column","No isolation"],0,"Separate databases isolate best but cost the most."],
+[5,"Which is a countermeasure to VM-related threats?",["Harden/patch the hypervisor and isolate VMs","Disable all updates","Share admin passwords","Expose management console publicly"],0,"Also encrypt snapshots, sign images and restrict console access."],
+// ---------- UNIT 6 ----------
+[6,"SOAP messages are formatted in:",["XML","JSON only","PDF","Binary only"],0,"SOAP uses an XML envelope with header and body."],
+[6,"REST web services typically use:",["HTTP verbs and URIs, often with JSON","Only SOAP envelopes","Only FTP","Only SMTP"],0,"REST is a lightweight, stateless architectural style using GET/POST/PUT/DELETE."],
+[6,"UDDI is used for:",["Publishing and discovering web services","Encrypting messages","Routing packets","Storing blobs"],0,"UDDI is the registry in the SOAP/WSDL/UDDI stack."],
+[6,"Which is a feature of Google App Engine?",["Automatic scaling of applications","Requires managing physical servers","Only supports COBOL","No storage service"],0,"App Engine automatically scales instances according to traffic."],
+[6,"Applications on classic App Engine run in a:",["Sandbox with restrictions","Bare-metal environment","Customer-owned datacentre","Root shell"],0,"The sandbox limits file writes, long-running threads and request duration."],
+[6,"Which is a GAE service for fast in-memory caching?",["Memcache","Blobstore","Cron","Mail"],0,"Memcache stores frequently used data in memory to reduce Datastore calls."],
+[6,"In Windows Azure, which role hosts front-end web applications?",["Web role","Worker role","Fabric role","Queue role"],0,"Web roles run IIS-hosted web apps; worker roles handle background processing."],
+[6,"Azure Worker roles are used for:",["Background processing","Serving web pages only","Billing","DNS"],0,"They process queue messages and long-running jobs."],
+[6,"Which Azure storage service is for unstructured data like images and videos?",["Blob storage","Table storage","Queue storage","SQL Database"],0,"Blobs hold large unstructured objects."],
+[6,"The Azure component that manages and monitors VMs and deployments is the:",["Fabric Controller","Service Bus","CDN","Traffic Manager"],0,"The Fabric Controller allocates, deploys and heals role instances."],
+[6,"Aneka is a:",[".NET-based PaaS framework","Hypervisor","Database","Mobile OS"],0,"Aneka, by Manjrasoft, builds and deploys applications on private/public/hybrid clouds."],
+[6,"Which runtime hosts services on each Aneka node?",["Aneka Container","Hypervisor","JobTracker","App Server Pool"],0,"The Container hosts fabric, foundation and execution services."],
+[6,"Aneka's ability to lease extra resources from Amazon or Azure when local capacity is insufficient is:",["Cloud bursting / dynamic provisioning","Sharding","Mirroring","Snapshotting"],0,"Aneka supports dynamic provisioning from public clouds."],
+[6,"How many layers are described in the Aneka architecture in these notes?",["3","1","7","9"],0,"Application layer, middleware (container/services) layer and infrastructure layer."],
+[6,"Which is an open CHALLENGE of cloud computing?",["Interoperability and standards","Having too many standards","Free unlimited bandwidth","Zero latency"],0,"Interoperability, SLA/QoS, security, energy efficiency and data movement remain open."],
+[6,"Genome analysis and earthquake simulation are examples of:",["Scientific cloud applications","Consumer apps","Operating systems","Hypervisors"],0,"Scientific workloads exploit elastic compute and storage."],
+[6,"Salesforce is an example of:",["Business SaaS (CRM)","IaaS","Hypervisor","Container engine"],0,"Salesforce provides CRM as a service."],
+[6,"Which pairing is correct?",["Azure Queue – messaging","Azure Blob – relational tables","Azure SQL – images","Azure CDN – hypervisor"],0,"Queues decouple web and worker roles by passing messages."]
+];
+
+// ---------- engine ----------
+const $ = id => document.getElementById(id);
+let pool = [], idx = 0, score = 0, missed = [], answered = false;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function updateCount(){
+  const u = +$("unit").value;
+  const n = Q.filter(q => u===0 || q[0]===u).length;
+  $("count").textContent = n + " questions available";
+}
+$("unit").addEventListener("change", updateCount); updateCount();
+
+$("start").onclick = () => {
+  const u = +$("unit").value;
+  pool = Q.filter(q => u===0 || q[0]===u).map(q => q.slice());
+  // shuffle options too, keep track of correct
+  pool = pool.map(q => {
+    const correct = q[2][q[3]];
+    const opts = $("shuf").checked ? shuffle(q[2].slice()) : q[2].slice();
+    return [q[0], q[1], opts, opts.indexOf(correct), q[4]];
+  });
+  if ($("shuf").checked) shuffle(pool);
+  idx = 0; score = 0; missed = [];
+  $("setup").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
+  show();
+};
+
+function show(){
+  answered = false;
+  const q = pool[idx];
+  $("meta").innerHTML = '<span class="tag">Unit '+q[0]+'</span>Question '+(idx+1)+' of '+pool.length;
+  $("q").textContent = q[1];
+  $("prog").style.width = (idx/pool.length*100)+"%";
+  $("exp").hidden = true; $("next").disabled = true;
+  $("next").textContent = idx === pool.length-1 ? "Finish" : "Next";
+  $("live").textContent = "Score: "+score+" / "+idx;
+  const box = $("opts"); box.innerHTML = "";
+  q[2].forEach((t,i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = String.fromCharCode(65+i)+".  "+t;
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+}
+function choose(i){
+  if (answered) return; answered = true;
+  const q = pool[idx], btns = $("opts").children;
+  [...btns].forEach((b,k) => { b.disabled = true; if (k===q[3]) b.classList.add("ok"); });
+  if (i === q[3]) score++; else { btns[i].classList.add("bad"); missed.push(q); }
+  $("exp").hidden = false;
+  $("exp").innerHTML = (i===q[3] ? "✅ <b>Correct.</b> " : "❌ <b>Wrong.</b> Correct answer: <b>"+String.fromCharCode(65+q[3])+"</b>. ") + q[4];
+  $("next").disabled = false;
+  $("live").textContent = "Score: "+score+" / "+(idx+1);
+}
+$("next").onclick = () => { idx++; idx < pool.length ? show() : finish(); };
+
+function finish(){
+  $("quiz").hidden = true; $("result").hidden = false;
+  const pct = Math.round(score/pool.length*100);
+  $("final").textContent = score+" / "+pool.length+"  ("+pct+"%)";
+  $("verdict").textContent = pct>=80 ? "Excellent — exam ready for this set." : pct>=60 ? "Good — review the missed items below." : "Revise the notes for this unit, then retry.";
+  const ol = $("missed"); ol.innerHTML = "";
+  if (!missed.length) ol.innerHTML = "<li>None — perfect!</li>";
+  missed.forEach(q => {
+    const li = document.createElement("li");
+    li.innerHTML = "<b>[Unit "+q[0]+"]</b> "+q[1].replace(/</g,"&lt;")+"<br><span class='muted'>Answer: "+q[2][q[3]].replace(/</g,"&lt;")+" — "+q[4].replace(/</g,"&lt;")+"</span>";
+    ol.appendChild(li);
+  });
+}
+$("again").onclick = () => { $("result").hidden = true; $("setup").hidden = false; updateCount(); };
+</script>
+</body>
+</html>

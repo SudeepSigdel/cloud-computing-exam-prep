@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Cloud Computing — MCQ Quiz</title>
+<link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script>
+</head>
+<body>
+{{CHROME}}
+<main><div class="qwrap">
+  <h1 style="font-size:2rem;letter-spacing:-.02em;margin:0 0 6px">Multiple-choice quiz</h1>
+  <div class="muted">{{COUNT}} questions covering all six units, with an explanation for every answer. Works offline.</div>
+
+  <div class="panel" id="setup">
+    <div class="rowf">
+      <label>Unit:
+        <select id="unit">
+          <option value="0">All units</option>{{UNITS}}</select>
+      </label>
+      <label><input type="checkbox" id="shuf" checked> Shuffle</label>
+      <button class="btn primary" id="start">Start quiz</button>
+    </div>
+    <p class="muted" id="count"></p>
+  </div>
+
+  <div id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="panel">
+      <div class="muted" id="meta"></div>
+      <h3 id="q" style="margin:.4em 0 .6em"></h3>
+      <div id="opts"></div>
+      <div id="exp" class="exp" hidden></div>
+      <div class="rowf" style="margin-top:12px">
+        <button class="btn primary" id="next" disabled>Next</button>
+        <span class="muted" id="live"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="panel" hidden>
+    <div class="score" id="final"></div>
+    <p id="verdict"></p>
+    <h3>Review: questions you missed</h3>
+    <ol class="rev" id="missed"></ol>
+    <button class="btn primary" id="again">Restart</button>
+  </div>
+</div></main>
+
+<script>
+// [unit, question, options[4], correctIndex, explanation]
+const Q = [
+{{QUESTIONS}}
+];
+
+// ---------- engine ----------
+const $ = id => document.getElementById(id);
+let pool = [], idx = 0, score = 0, missed = [], answered = false;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function updateCount(){
+  const u = +$("unit").value;
+  const n = Q.filter(q => u===0 || q[0]===u).length;
+  $("count").textContent = n + " questions available";
+}
+$("unit").addEventListener("change", updateCount); updateCount();
+
+$("start").onclick = () => {
+  const u = +$("unit").value;
+  pool = Q.filter(q => u===0 || q[0]===u).map(q => q.slice());
+  // shuffle options too, keep track of correct
+  pool = pool.map(q => {
+    const correct = q[2][q[3]];
+    const opts = $("shuf").checked ? shuffle(q[2].slice()) : q[2].slice();
+    return [q[0], q[1], opts, opts.indexOf(correct), q[4]];
+  });
+  if ($("shuf").checked) shuffle(pool);
+  idx = 0; score = 0; missed = [];
+  $("setup").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
+  show();
+};
+
+function show(){
+  answered = false;
+  const q = pool[idx];
+  $("meta").innerHTML = '<span class="tag">Unit '+q[0]+'</span>Question '+(idx+1)+' of '+pool.length;
+  $("q").textContent = q[1];
+  $("prog").style.width = (idx/pool.length*100)+"%";
+  $("exp").hidden = true; $("next").disabled = true;
+  $("next").textContent = idx === pool.length-1 ? "Finish" : "Next";
+  $("live").textContent = "Score: "+score+" / "+idx;
+  const box = $("opts"); box.innerHTML = "";
+  q[2].forEach((t,i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = String.fromCharCode(65+i)+".  "+t;
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+}
+function choose(i){
+  if (answered) return; answered = true;
+  const q = pool[idx], btns = $("opts").children;
+  [...btns].forEach((b,k) => { b.disabled = true; if (k===q[3]) b.classList.add("ok"); });
+  if (i === q[3]) score++; else { btns[i].classList.add("bad"); missed.push(q); }
+  $("exp").hidden = false;
+  $("exp").innerHTML = (i===q[3] ? "✅ <b>Correct.</b> " : "❌ <b>Wrong.</b> Correct answer: <b>"+String.fromCharCode(65+q[3])+"</b>. ") + q[4];
+  $("next").disabled = false;
+  $("live").textContent = "Score: "+score+" / "+(idx+1);
+}
+$("next").onclick = () => { idx++; idx < pool.length ? show() : finish(); };
+
+function finish(){
+  $("quiz").hidden = true; $("result").hidden = false;
+  const pct = Math.round(score/pool.length*100);
+  $("final").textContent = score+" / "+pool.length+"  ("+pct+"%)";
+  $("verdict").textContent = pct>=80 ? "Excellent — exam ready for this set." : pct>=60 ? "Good — review the missed items below." : "Revise the notes for this unit, then retry.";
+  const ol = $("missed"); ol.innerHTML = "";
+  if (!missed.length) ol.innerHTML = "<li>None — perfect!</li>";
+  missed.forEach(q => {
+    const li = document.createElement("li");
+    li.innerHTML = "<b>[Unit "+q[0]+"]</b> "+q[1].replace(/</g,"&lt;")+"<br><span class='muted'>Answer: "+q[2][q[3]].replace(/</g,"&lt;")+" — "+q[4].replace(/</g,"&lt;")+"</span>";
+    ol.appendChild(li);
+  });
+}
+$("again").onclick = () => { $("result").hidden = true; $("setup").hidden = false; updateCount(); };
+</script>
+</body>
+</html>

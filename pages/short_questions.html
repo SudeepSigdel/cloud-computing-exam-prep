@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short questions — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="on">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="rapid-fire-short-questions-click-to-reveal">Rapid-Fire Short
+Questions (click to reveal)</h1>
+<p>Answer aloud or in writing <strong>before</strong> opening.</p>
+<h2 id="unit-1">Unit 1</h2>
+<details><summary>1. List the five NIST characteristics of cloud.</summary>
+
+<p>On-demand self-service, broad network access, resource pooling, rapid
+elasticity, measured service.</p>
+</details>
+
+<details><summary>2. What is utility computing?</summary>
+
+<p>Providing computing resources as a metered service, paying per use
+like electricity.</p>
+</details>
+
+<details><summary>3. Name three benefits and three challenges of cloud.</summary>
+
+<p>Benefits: cost saving, scalability, accessibility. Challenges:
+security, vendor lock-in, downtime/compliance.</p>
+</details>
+
+<details><summary>4. Name three types of cloud storage.</summary>
+
+<p>Object (S3), block (EBS), file (EFS).</p>
+</details>
+
+<h2 id="unit-2">Unit 2</h2>
+<details><summary>5. Which model targets developers? admins? end users?</summary>
+
+<p>PaaS; IaaS; SaaS.</p>
+</details>
+
+<details><summary>6. Give one example each of IaaS, PaaS, SaaS.</summary>
+
+<p>EC2 (IaaS), Google App Engine (PaaS), Gmail (SaaS).</p>
+</details>
+
+<details><summary>7. What is a hybrid cloud? What is cloud bursting?</summary>
+
+<p>Two or more clouds (private + public) linked for portability;
+bursting = overflowing to public cloud during peak load.</p>
+</details>
+
+<details><summary>8. What is a community cloud?</summary>
+
+<p>Cloud shared by several organizations with common concerns (policy,
+compliance, mission).</p>
+</details>
+
+<details><summary>9. Give the three roles of SOA.</summary>
+
+<p>Service provider, service registry (broker), service consumer.</p>
+</details>
+
+<h2 id="unit-3">Unit 3</h2>
+<details><summary>10. Difference between Type 1 and Type 2 hypervisor?</summary>
+
+<p>Type 1 runs directly on hardware (ESXi, Xen); Type 2 runs on a host
+OS (VirtualBox).</p>
+</details>
+
+<details><summary>11. Full vs para-virtualization?</summary>
+
+<p>Full: unmodified guest, hypervisor traps instructions. Para: guest
+modified to use hypercalls; faster (Xen).</p>
+</details>
+
+<details><summary>12. List the implementation levels of virtualization.</summary>
+
+<p>ISA, hardware abstraction, OS, library (user-API), application.</p>
+</details>
+
+<details><summary>13. Name four load-balancing algorithms.</summary>
+
+<p>Round robin, weighted round robin, least connections, IP hash (also
+least response time).</p>
+</details>
+
+<details><summary>14. Why is virtualization the foundation of cloud?</summary>
+
+<p>It enables resource pooling, multi-tenancy, isolation, rapid
+provisioning and elasticity.</p>
+</details>
+
+<h2 id="unit-4">Unit 4</h2>
+<details><summary>15. What do the map and reduce functions do?</summary>
+
+<p>Map emits intermediate (key,value) pairs from input; reduce merges
+all values of each key.</p>
+</details>
+
+<details><summary>16. What is the role of the combiner?</summary>
+
+<p>Local aggregation on map output to reduce shuffle traffic.</p>
+</details>
+
+<details><summary>17. Compute parallel efficiency: T₁ = 120 min, T₈ = 20 min.</summary>
+
+<p>Speedup = 6; efficiency = 6/8 = 75 %.</p>
+</details>
+
+<details><summary>18. What are HPC, HTC and MTC?</summary>
+
+<p>HPC = tightly coupled short jobs; HTC = long-running bag of
+independent tasks; MTC = many small, possibly dependent tasks.</p>
+</details>
+
+<details><summary>19. How does MapReduce handle failures?</summary>
+
+<p>Heartbeats; failed tasks re-executed on other nodes; speculative
+execution for stragglers.</p>
+</details>
+
+<h2 id="unit-5">Unit 5</h2>
+<details><summary>20. What is the CIA triad?</summary>
+
+<p>Confidentiality, Integrity, Availability.</p>
+</details>
+
+<details><summary>21. Define multi-tenancy and one risk.</summary>
+
+<p>One infrastructure/app serves multiple isolated customers; risk: data
+leakage or co-residency attack.</p>
+</details>
+
+<details><summary>22. What is VM escape?</summary>
+
+<p>An attacker in a guest VM breaks isolation and gains access to the
+hypervisor/host or other VMs.</p>
+</details>
+
+<details><summary>23. Give two legal issues of cloud.</summary>
+
+<p>Data location/jurisdiction and data-protection compliance (also
+ownership, SLA liability, e-discovery).</p>
+</details>
+
+<h2 id="unit-6">Unit 6</h2>
+<details><summary>24. Expand and explain SOAP, WSDL, UDDI.</summary>
+
+<p>Simple Object Access Protocol (XML messaging); Web Services
+Description Language (interface); Universal Description, Discovery and
+Integration (registry).</p>
+</details>
+
+<details><summary>25. Name services offered by Google App Engine.</summary>
+
+<p>Datastore, Memcache, Task queues, URL Fetch, Mail, Blobstore, Cron,
+Users API.</p>
+</details>
+
+<details><summary>26. What are Azure web role and worker role?</summary>
+
+<p>Web role hosts front-end web apps (IIS); worker role runs background
+processing.</p>
+</details>
+
+<details><summary>27. Name the layers of Aneka.</summary>
+
+<p>Application development &amp; management layer, middleware (container
+&amp; services) layer, infrastructure layer.</p>
+</details>
+
+<details><summary>28. Name the three programming models Aneka supports.</summary>
+
+<p>Thread, Task, MapReduce.</p>
+</details>
+<div class="pager"><a href="02_cheat_sheet.html"><small>Previous</small>Cheat sheet</a><a href="flashcards.html" style="text-align:right"><small>Next</small>Flashcards</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

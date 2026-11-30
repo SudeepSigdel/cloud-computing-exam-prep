@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 · Cloud Computing Architecture — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="on">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1 id="unit-2--cloud-computing-architecture-6-hrs-starstarstar">Unit 2
+— Cloud Computing Architecture (6 hrs) <span class="pri p3">Must-know</span></h1>
+<blockquote>
+<p><strong>IaaS / PaaS / SaaS</strong> and <strong>public / private /
+community / hybrid</strong> are the most repeated topics in the whole
+subject. Know definitions, examples, advantages, disadvantages and the
+comparison table.</p>
+</blockquote>
+<hr />
+<h2 id="21-cloud-reference-architecture-starstar">2.1 Cloud Reference
+Architecture <span class="pri p2">Important</span></h2>
+<pre class="mermaid">flowchart TB
+    U[&quot;Cloud consumers (browser / app)&quot;] --&gt; SaaS
+    subgraph Cloud
+      SaaS[&quot;SaaS — Applications (Gmail, Salesforce)&quot;] --&gt; PaaS[&quot;PaaS — Runtime, DB, middleware (App Engine, Azure)&quot;]
+      PaaS --&gt; IaaS[&quot;IaaS — VMs, storage, network (EC2, S3)&quot;]
+      IaaS --&gt; HW[&quot;Physical hardware / Data centre + virtualization layer&quot;]
+    end</pre>
+<ul>
+<li><strong>Front end:</strong> client devices, browser, interface.
+<strong>Back end:</strong> servers, storage, VMs, management, security.
+Connected through the <strong>Internet</strong>.</li>
+<li><strong>NIST actors:</strong> Cloud <strong>consumer</strong>,
+<strong>provider</strong>, <strong>auditor</strong>,
+<strong>broker</strong>, <strong>carrier</strong>.</li>
+</ul>
+<hr />
+<h2 id="22-service-models-starstarstar">2.2 Service Models <span class="pri p3">Must-know</span></h2>
+<h3 id="infrastructure-as-a-service-iaas">Infrastructure as a Service
+(IaaS)</h3>
+<ul>
+<li>Provider offers <strong>virtualized compute, storage,
+networking</strong> on demand. User installs OS, middleware, apps.</li>
+<li><strong>Examples:</strong> Amazon EC2/S3, Azure Virtual Machines,
+Google Compute Engine, Rackspace.</li>
+<li><strong>+</strong> full control, no hardware cost, scale fast.
+<strong>−</strong> user must manage OS/patching, needs expertise,
+security shared.</li>
+<li><strong>Use:</strong> hosting websites, test/dev, storage/backup,
+high-performance computing.</li>
+</ul>
+<h3 id="platform-as-a-service-paas">Platform as a Service (PaaS)</h3>
+<ul>
+<li>Provider offers a <strong>development &amp; deployment
+platform</strong> (OS, runtime, database, web server) — developer writes
+only code.</li>
+<li><strong>Examples:</strong> Google App Engine, Microsoft Azure App
+Service, Heroku, AWS Elastic Beanstalk.</li>
+<li><strong>+</strong> faster development, no server management,
+auto-scaling. <strong>−</strong> less control, <strong>vendor
+lock-in</strong>, language/runtime limits.</li>
+</ul>
+<h3 id="software-as-a-service-saas">Software as a Service (SaaS)</h3>
+<ul>
+<li>Provider hosts a <strong>complete application</strong> accessed
+through browser/thin client; subscription based.</li>
+<li><strong>Examples:</strong> Gmail, Google Docs, Office 365,
+Salesforce, Dropbox, Zoom.</li>
+<li><strong>+</strong> no install/maintenance, accessible anywhere,
+auto-updates. <strong>−</strong> little customization, data
+security/privacy, depends on Internet.</li>
+</ul>
+<h3 id="comparison-starstarstar">Comparison <span class="pri p3">Must-know</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>IaaS</strong></th>
+<th><strong>PaaS</strong></th>
+<th><strong>SaaS</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provides</td>
+<td>Infrastructure (VM, storage, net)</td>
+<td>Platform for developing apps</td>
+<td>Finished application</td>
+</tr>
+<tr>
+<td>Target user</td>
+<td>Sys-admin / IT</td>
+<td><strong>Developers</strong></td>
+<td><strong>End users</strong></td>
+</tr>
+<tr>
+<td>User manages</td>
+<td>OS, middleware, runtime, app, data</td>
+<td>App &amp; data</td>
+<td>Nothing (only usage)</td>
+</tr>
+<tr>
+<td>Provider manages</td>
+<td>Hardware, virtualization</td>
+<td>+ OS, runtime, middleware</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Highest</td>
+<td>Medium</td>
+<td>Lowest</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>AWS EC2</td>
+<td>Google App Engine</td>
+<td>Gmail</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pizza analogy:</strong> IaaS = bring your own dough &amp;
+toppings (kitchen provided); PaaS = pizza base provided, add toppings;
+SaaS = eat ready pizza at restaurant.</p>
+<p><em>Others:</em> <strong>XaaS</strong> — DaaS (Desktop), StaaS
+(Storage), <strong>FaaS / Serverless</strong> (Lambda), DBaaS,
+Security-as-a-Service.</p>
+<hr />
+<h2 id="23-deployment-models-starstarstar">2.3 Deployment Models
+<span class="pri p3">Must-know</span></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Definition</th>
+<th>Examples</th>
+<th>+</th>
+<th>−</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Public cloud</strong></td>
+<td>Infrastructure owned by a provider and offered to <strong>general
+public</strong> over Internet; shared by many tenants</td>
+<td>AWS, Azure, GCP</td>
+<td>Cheap, scalable, no maintenance</td>
+<td>Less control, security/compliance concerns</td>
+</tr>
+<tr>
+<td><strong>Private cloud</strong></td>
+<td>Dedicated to <strong>one organization</strong>; on-premises or
+hosted</td>
+<td>VMware vSphere, OpenStack, bank's own cloud</td>
+<td>Max security, control, customization</td>
+<td>Costly, needs in-house staff, limited scale</td>
+</tr>
+<tr>
+<td><strong>Community cloud</strong></td>
+<td>Shared by <strong>several organizations with common
+concerns</strong> (mission, security, compliance); managed by them or a
+third party</td>
+<td>Government cloud, healthcare/university consortium</td>
+<td>Cost shared, compliance-oriented</td>
+<td>Limited users; shared bandwidth, costly vs public</td>
+</tr>
+<tr>
+<td><strong>Hybrid cloud</strong></td>
+<td><strong>Composition of two or more</strong> (private+public) bound
+by technology enabling data/app portability</td>
+<td>Sensitive data in private, peak load bursts to public (<strong>cloud
+bursting</strong>)</td>
+<td>Flexibility, cost-optimal, security + scale</td>
+<td>Complex to manage, integration &amp; security issues</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">flowchart LR
+    P[&quot;Private cloud&lt;br/&gt;(sensitive data)&quot;] &lt;--&gt; H((&quot;Hybrid&lt;br/&gt;link&quot;)) &lt;--&gt; PU[&quot;Public cloud&lt;br/&gt;(burst / web)&quot;]</pre>
+<hr />
+<h2 id="24-cloud-design-and-implementation-using-soa-starstar">2.4 Cloud
+Design and Implementation using SOA <span class="pri p2">Important</span></h2>
+<p><strong>SOA (Service-Oriented Architecture):</strong> design style in
+which software is built as <strong>loosely coupled, reusable
+services</strong> that communicate via standard protocols (SOAP/REST,
+WSDL, UDDI, HTTP/XML).</p>
+<p><strong>SOA roles:</strong> <strong>Service provider</strong>
+(publishes) · <strong>Service registry/broker</strong> (UDDI) ·
+<strong>Service consumer</strong> (finds &amp; binds).</p>
+<pre class="mermaid">flowchart LR
+    SP[&quot;Service Provider&quot;] -- &quot;1 publish (WSDL)&quot; --&gt; R[&quot;Service Registry&quot;]
+    SC[&quot;Service Consumer&quot;] -- &quot;2 find&quot; --&gt; R
+    SC -- &quot;3 bind / invoke (SOAP/REST)&quot; --&gt; SP</pre>
+<p><strong>Relation to cloud:</strong> cloud =
+<strong>delivery/infrastructure</strong>, SOA =
+<strong>design/architecture</strong>. Cloud services (SaaS/PaaS) are
+exposed as web services; SOA gives <strong>loose coupling, reusability,
+interoperability, composition (orchestration)</strong>; cloud gives
+elasticity &amp; pay-per-use. <em>Cloud + SOA</em> → "everything as a
+service".</p>
+<p><strong>Implementation steps:</strong> identify business services →
+define interfaces (WSDL/REST API) → implement as stateless services →
+deploy on cloud (IaaS/PaaS) → register in registry → compose/orchestrate
+(BPEL) → secure, monitor, bill.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>SOA</th>
+<th>Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture/design approach</td>
+<td>Computing delivery model</td>
+</tr>
+<tr>
+<td>Focus: reuse &amp; integration of services</td>
+<td>Focus: scalable on-demand resources</td>
+</tr>
+<tr>
+<td>Not necessarily Internet-based</td>
+<td>Internet-based</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="25-security-trust-and-privacy-starstar">2.5 Security, Trust and
+Privacy <span class="pri p2">Important</span></h2>
+<ul>
+<li><strong>Security:</strong> protect confidentiality, integrity,
+availability (CIA) — authentication, authorization, encryption (at rest
+&amp; in transit), firewalls, IDS, isolation of VMs, backups.</li>
+<li><strong>Trust:</strong> confidence that provider will behave as
+promised — built through <strong>SLAs, audits/certifications (ISO 27001,
+SOC 2), transparency, reputation, third-party assessment</strong>.</li>
+<li><strong>Privacy:</strong> control over personal data — where stored,
+who accesses, retention, <strong>legal jurisdiction</strong>,
+data-protection laws (GDPR); risks: data breaches, insider access, data
+remanence, cross-border storage.</li>
+<li><strong>Shared responsibility model:</strong> provider secures
+<em>the cloud</em> (hardware, hypervisor); customer secures <em>what's
+in the cloud</em> (data, access, config).</li>
+<li>Measures: encryption, IAM + MFA, data masking, audit logs,
+compliance, contract terms.</li>
+</ul>
+<hr />
+<h2 id="26-cloud-architecture-layers-quick-view-star">2.6 Cloud
+Architecture Layers (quick view) <span class="pri p1">Good to know</span></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>End-user apps (SaaS)</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Dev/runtime (PaaS)</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>VM, storage, network (IaaS)</td>
+</tr>
+<tr>
+<td>Virtualization</td>
+<td>Hypervisor abstracts hardware</td>
+</tr>
+<tr>
+<td>Hardware / Data centre</td>
+<td>Servers, power, cooling</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pager"><a href="unit_01_intro_cloud.html"><small>Previous</small>Unit 1 · Introduction to Cloud Computing</a><a href="unit_03_virtualization.html" style="text-align:right"><small>Next</small>Unit 3 · Cloud Virtualization Technology</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>

@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answers · Unit 6 — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
+function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+addEventListener('DOMContentLoaded',lab)})();</script></head><body>
+<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
+<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
+<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="on">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
+<main class="has-toc"><div class="doc"><article><h1
+id="model-answers--unit-6-cloud-platforms-and-applications-starstarstar">Model
+Answers — Unit 6: Cloud Platforms and Applications <span class="pri p3">Must-know</span></h1>
+<hr />
+<h2
+id="a61-510-what-are-web-services-explain-soap-wsdl-uddi-and-compare-soap-with-rest">A6.1
+[5–10] What are web services? Explain SOAP, WSDL, UDDI and compare SOAP
+with REST.</h2>
+<p><strong>Web service</strong> = software component accessible over
+network via standard Internet protocols with a machine-readable
+interface, enabling platform-independent communication.</p>
+<ul>
+<li><strong>XML</strong> — data format. <strong>SOAP</strong> — XML
+messaging protocol (envelope: header + body). <strong>WSDL</strong> —
+describes operations, messages and endpoints. <strong>UDDI</strong> —
+registry to publish/discover services. <strong>Flow:</strong> provider
+publishes WSDL to UDDI → consumer finds → sends SOAP request over HTTP →
+gets SOAP response. <em>(Diagram: notes §6.1.)</em></li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>SOAP</th>
+<th>REST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature</td>
+<td>Protocol</td>
+<td>Architectural style</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>XML</td>
+<td>JSON/XML/text</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>WSDL</td>
+<td>URI + HTTP verbs</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>Heavy</td>
+<td>Light</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Enterprise, WS-Security</td>
+<td>Web/mobile/cloud APIs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Role in cloud:</strong> cloud services are exposed as web
+services; foundation of SOA.</p>
+<hr />
+<h2
+id="a62-10-explain-google-app-engine--architecture-and-features">A6.2
+[10] Explain Google App Engine — architecture and features.</h2>
+<p><strong>GAE</strong> = Google's <strong>PaaS</strong> for building
+and hosting scalable web apps on Google infrastructure with automatic
+scaling. <strong>Supported languages:</strong> Python, Java, Go, PHP,
+Node.js, Ruby. <strong>Architecture:</strong> user request → Google
+front end/load balancer → app instance in a <strong>sandbox</strong> →
+services: <strong>Datastore (NoSQL)</strong>, <strong>Memcache</strong>,
+<strong>Task queues</strong>, URL Fetch, Mail, Blobstore, Cron, Users
+API. <em>(Diagram: notes §6.2.)</em> <strong>Features:</strong> auto
+scaling &amp; load balancing, versioning &amp; traffic splitting,
+integrated monitoring, local SDK, free quota then pay-per-use, built-in
+security. <strong>Limitations:</strong> sandbox restrictions (no file
+write, request time limits), <strong>vendor lock-in</strong>.</p>
+<hr />
+<h2 id="a63-10-explain-the-microsoft-azure-platform">A6.3 [10] Explain
+the Microsoft Azure platform.</h2>
+<p><strong>Azure</strong> = Microsoft's cloud platform offering IaaS,
+PaaS and SaaS. <strong>Components:</strong> <strong>Compute</strong>
+(web roles, worker roles, VMs, App Service, Functions) ·
+<strong>Storage</strong> (Blob, Table, Queue, File) ·
+<strong>Database</strong> (SQL Database, Cosmos DB) ·
+<strong>Networking</strong> (Virtual Network, Load balancer, CDN) ·
+<strong>Fabric Controller</strong> (deploys and monitors VMs, handles
+faults) · <strong>Service Bus</strong> (messaging) · <strong>Azure
+AD</strong> (identity) · AI/IoT/DevOps. <strong>Typical design:</strong>
+Web role → Queue → Worker role (decoupled). <strong>Features:</strong>
+multi-language, hybrid cloud, auto-scaling, SLA, global data
+centres.</p>
+<hr />
+<h2 id="a64-10-explain-aneka-and-its-architecture">A6.4 [10] Explain
+Aneka and its architecture.</h2>
+<p><strong>Aneka</strong> = .NET-based <strong>PaaS framework</strong>
+(Manjrasoft) for developing and deploying applications on private,
+public or hybrid clouds. <strong>Features:</strong> supports
+<strong>Thread, Task, MapReduce</strong> programming models;
+<strong>dynamic provisioning</strong> and <strong>cloud
+bursting</strong> to Amazon/Azure; <strong>QoS/SLA-based
+scheduling</strong>, accounting and billing. <strong>Architecture (3
+layers):</strong></p>
+<ol type="1">
+<li><strong>Application development &amp; management layer</strong> —
+SDK, APIs, management console.</li>
+<li><strong>Middleware layer</strong> — Aneka <strong>Container</strong>
+hosting services: scheduling, execution, storage, accounting,
+reservation, security; <strong>master &amp; worker</strong> nodes.</li>
+<li><strong>Infrastructure layer</strong> — desktops, clusters, data
+centres, public clouds. <em>(Diagram: notes §6.4.)</em>
+<strong>Uses:</strong> scientific, enterprise, bioinformatics,
+finance.</li>
+</ol>
+<hr />
+<h2
+id="a65-5-compare-google-app-engine-azure-and-aneka--see-table-in-notes-65">A6.5
+[5] Compare Google App Engine, Azure and Aneka. → see table in notes
+§6.5.</h2>
+<hr />
+<h2 id="a66-510-discuss-open-challenges-in-cloud-computing">A6.6 [5–10]
+Discuss open challenges in cloud computing.</h2>
+<p>Interoperability &amp; standards (lock-in) · scalability, fault
+tolerance &amp; performance unpredictability · security, privacy &amp;
+trust · legal/regulatory compliance · SLA &amp; QoS management · energy
+efficiency · data management &amp; bandwidth/latency · pricing/billing
+models · resource scheduling · legacy migration · skills; emerging:
+edge/fog, serverless, multi-cloud.</p>
+<hr />
+<h2
+id="a67-510-describe-cloud-applications-in-science-business-and-consumer-areas">A6.7
+[5–10] Describe cloud applications in science, business and consumer
+areas.</h2>
+<p><strong>Scientific:</strong> healthcare/bioinformatics (genome
+analysis, drug discovery, imaging), geoscience (earthquake, satellite
+imagery, climate), astronomy/physics (CERN) — need elastic compute,
+storage, collaboration, workflows (Pegasus). <strong>Business:</strong>
+CRM (Salesforce), ERP, productivity (Office 365/Workspace), accounting,
+HR, e-commerce, analytics, collaboration (Teams/Slack), video
+conferencing, backup/DR. <strong>Consumer:</strong> social networks,
+Gmail, Dropbox/Google Drive/iCloud, streaming (Netflix, YouTube), games,
+online office, e-learning.</p>
+<div class="pager"><a href="answers_unit_05_cloud_security.html"><small>Previous</small>Answers · Unit 5</a><a href="02_cheat_sheet.html" style="text-align:right"><small>Next</small>Cheat sheet</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
+(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
+for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
+document.body.setAttribute('data-done','1')})();
+(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
+if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
+box.innerHTML='<b>On this page</b>';
+hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
+const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
+const links=[...box.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
+hs.forEach(h=>io.observe(h));
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+})();
+</script></body></html>
