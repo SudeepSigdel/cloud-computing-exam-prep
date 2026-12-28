@@ -1,30 +1,53 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unit 4 · Cloud Programming Models — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="on">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1 id="unit-4--cloud-programming-models-12-hrs-starstarstar">Unit 4 —
-Cloud Programming Models (12 hrs) <span class="pri p3">Must-know</span></h1>
-<blockquote>
+<title>Unit 4 Programming Models · Cloud Computing</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u4" data-page="unit_04_programming_models" data-root="../" data-title="Unit 4 Programming Models">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../learn/index.html" class="">Start learning (short lessons)</a><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_intro_cloud.html" class=""><i class="dot">1</i>Introduction</a><a href="../pages/unit_02_architecture.html" class=""><i class="dot">2</i>Architecture</a><a href="../pages/unit_03_virtualization.html" class=""><i class="dot">3</i>Virtualization</a><a href="../pages/unit_04_programming_models.html" class="on"><i class="dot">4</i>Programming Models</a><a href="../pages/unit_05_cloud_security.html" class=""><i class="dot">5</i>Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class=""><i class="dot">6</i>Platforms &amp; Applications</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Exam analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_04_programming_models.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_04_programming_models.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 4 · 12 hours</span><h1>Cloud Programming Models</h1>
+<p>Focus on: MapReduce with word count, parallel efficiency, thread vs task.</p>
+<div class="modes"><div class="seg" role="group" aria-label="Reading mode">
+<button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
+<label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
+</div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><blockquote>
 <p>Heaviest unit (12 hrs). <strong>MapReduce</strong> is near-certain;
 know the word-count example with all phases, parallel efficiency, and
 the Thread vs Task vs MapReduce comparison. Source: Buyya et al.,
 <em>Mastering Cloud Computing</em>.</p>
 </blockquote>
-<hr />
-<h2 id="41-why-parallel-programming-in-the-cloud-star">4.1 Why Parallel
-Programming in the Cloud? <span class="pri p1">Good to know</span></h2>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#4-1-why-parallel-programming-in-the-cloud">4.1 Why Parallel Programming in the Cloud?</a></td><td>Many machines only help if the work is split into pieces.</td><td>Basics</td></tr><tr><td><a href="#4-2-thread-programming">4.2 Thread Programming</a></td><td>You manage the workers yourself: create them, coordinate them, stop them.</td><td>Must know</td></tr><tr><td><a href="#4-3-task-programming">4.3 Task Programming</a></td><td>You describe jobs; the system decides who runs them and when.</td><td>Must know</td></tr><tr><td><a href="#4-4-mapreduce-programming">4.4 MapReduce Programming</a></td><td>Many workers each count their own part, then results are added up by key.</td><td>Must know</td></tr><tr><td><a href="#4-5-parallel-efficiency-of-mapreduce">4.5 Parallel Efficiency of MapReduce</a></td><td>Ten machines are rarely ten times faster. This measures how close you get.</td><td>Must know</td></tr><tr><td><a href="#4-6-enterprise-batch-processing-using-mapreduce">4.6 Enterprise Batch Processing Using MapReduce</a></td><td>Large jobs run in bulk on a schedule, like nightly reports.</td><td>Important</td></tr><tr><td><a href="#4-7-comparison-thread-vs-task-vs-mapreduce">4.7 Comparison: Thread vs Task vs MapReduce</a></td><td>The three programming models side by side.</td><td>Must know</td></tr></tbody></table></div></details><section class="topic basic" id="4-1-why-parallel-programming-in-the-cloud" data-sec="4-1-why-parallel-programming-in-the-cloud"><div class="tags"><span class="pri p1">Basics</span></div><h2>4.1 Why Parallel Programming in the Cloud?</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Many machines only help if the work is split into pieces.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Three ways to split work, low to high level: <mark>threads, tasks,
+MapReduce</mark>.</p>
+</div>
+
 <p>Cloud offers <strong>many processors/VMs</strong>. To exploit them,
 applications must be split into <strong>concurrent units of
 work</strong>. Three abstractions, from low- to high-level:
 <strong>Threads → Tasks → MapReduce</strong>.</p>
-<hr />
-<h2 id="42-thread-programming-starstarstar">4.2 Thread Programming
-<span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="4-2-thread-programming" data-sec="4-2-thread-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.2 Thread Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>You manage the workers yourself: create them, coordinate them, stop
+them.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>A thread is the <mark>smallest unit of execution in a process and
+shares its memory</mark>; the programmer handles synchronization.</p>
+</div>
+
 <p><strong>Thread</strong> = smallest unit of execution inside a
 <strong>process</strong>; threads of a process <strong>share
 memory</strong> (heap, code, data) but have own stack/registers.</p>
@@ -42,9 +65,17 @@ shared-memory bound (one machine).</p>
 <p><strong>Pros:</strong> fine-grained control, efficient in shared
 memory. <strong>Cons:</strong> hard to write/debug, programmer handles
 all synchronization, does not scale naturally across machines.</p>
-<hr />
-<h2 id="43-task-programming-starstarstar">4.3 Task Programming
-<span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="4-3-task-programming" data-sec="4-3-task-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.3 Task Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>You describe jobs; the system decides who runs them and when.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>A task is an <mark>independent unit of work placed by a
+scheduler</mark>: HPC, HTC or MTC.</p>
+</div>
+
 <p><strong>Task</strong> = a <strong>unit of work</strong> (a piece of
 code/program with input and output) that can be <strong>scheduled
 independently</strong>. The programmer defines the tasks; a
@@ -80,9 +111,18 @@ time</td>
 Globus, Pegasus. <strong>Characteristics:</strong> independent
 execution, scheduling by middleware, fault tolerance (re-run failed
 task), coarse-grained.</p>
-<hr />
-<h2 id="44-mapreduce-programming-starstarstar">4.4 MapReduce Programming
-<span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="4-4-mapreduce-programming" data-sec="4-4-mapreduce-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.4 MapReduce Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Many workers each count their own part, then results are added up by
+key.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>MapReduce processes large data in parallel with <mark>map(k1,v1) →
+list(k2,v2)</mark> and <mark>reduce(k2,list(v2)) → list(v3)</mark>.</p>
+</div>
+
 <p><strong>Definition:</strong> A <strong>programming model + runtime
 (Google, 2004)</strong> for processing <strong>very large data sets in
 parallel</strong> on a cluster of commodity machines. The programmer
@@ -97,11 +137,8 @@ emits intermediate key–value pairs.</li>
 with same key.</li>
 </ul>
 <p><strong>Execution flow:</strong></p>
-<pre class="mermaid">flowchart LR
-    I[&quot;Input data&lt;br/&gt;(split into blocks)&quot;] --&gt; M1[&quot;Map 1&quot;] &amp; M2[&quot;Map 2&quot;] &amp; M3[&quot;Map 3&quot;]
-    M1 &amp; M2 &amp; M3 --&gt; SH[&quot;Shuffle &amp; Sort&lt;br/&gt;(group by key)&quot;]
-    SH --&gt; R1[&quot;Reduce 1&quot;] &amp; R2[&quot;Reduce 2&quot;]
-    R1 &amp; R2 --&gt; O[&quot;Output files&quot;]</pre>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;    I["Input data&lt;br/&gt;(split into blocks)"] --&gt; M1["Map 1"] &amp; M2["Map 2"] &amp; M3["Map 3"]&#10;    M1 &amp; M2 &amp; M3 --&gt; SH["Shuffle &amp; Sort&lt;br/&gt;(group by key)"]&#10;    SH --&gt; R1["Reduce 1"] &amp; R2["Reduce 2"]&#10;    R1 &amp; R2 --&gt; O["Output files"]</pre></figure>
+
 <p><strong>Phases:</strong> 1) <strong>Input split</strong> 2)
 <strong>Map</strong> 3) (optional <strong>Combiner</strong> — local
 mini-reduce) 4) <strong>Partition + Shuffle + Sort</strong> 5)
@@ -148,9 +185,17 @@ MapReduce, Aneka MapReduce, Amazon EMR, Azure HDInsight.
 <strong>Limitations:</strong> batch-oriented, not suitable for
 iterative/interactive/low-latency jobs, disk I/O heavy (Spark
 improves).</p>
-<hr />
-<h2 id="45-parallel-efficiency-of-mapreduce-starstarstar">4.5 Parallel
-Efficiency of MapReduce <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="4-5-parallel-efficiency-of-mapreduce" data-sec="4-5-parallel-efficiency-of-mapreduce"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.5 Parallel Efficiency of MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Ten machines are rarely ten times faster. This measures how close you
+get.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Speedup S = T₁ / Tₚ; efficiency E = S / p.</mark></p>
+</div>
+
 <p>Measures how well adding nodes speeds up a job.</p>
 <ul>
 <li><strong>Speedup</strong> S(p) = T₁ / Tₚ (time on 1 processor ÷ time
@@ -172,9 +217,17 @@ recovery</strong> re-execution (7) Too many/few tasks vs slots.
 <strong>Improvements:</strong> combiners, good partitioner, data
 locality, speculative execution, right number of map/reduce tasks,
 compress intermediate data, large input splits.</p>
-<hr />
-<h2 id="46-enterprise-batch-processing-using-mapreduce-starstar">4.6
-Enterprise Batch Processing Using MapReduce <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="4-6-enterprise-batch-processing-using-mapreduce" data-sec="4-6-enterprise-batch-processing-using-mapreduce"><div class="tags"><span class="pri p2">Important</span></div><h2>4.6 Enterprise Batch Processing Using MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Large jobs run in bulk on a schedule, like nightly reports.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Batch processing is <mark>non-interactive bulk processing</mark>;
+MapReduce fits because it is scalable and fault tolerant.</p>
+</div>
+
 <p><strong>Batch processing:</strong> running large volumes of data
 <strong>non-interactively, in bulk, on schedule</strong> (nightly) —
 payroll, billing, ETL, log analysis, reports, data warehouse
@@ -190,9 +243,18 @@ jobs (chained) → aggregate → load to DW/BI → report.
 <strong>Tools:</strong> Hadoop, Hive/Pig (SQL-like over MR), Oozie (job
 workflow), Sqoop (import RDBMS), Amazon EMR. <strong>Limits:</strong>
 latency (not real-time), complexity for multi-step jobs.</p>
-<hr />
-<h2 id="47-comparison-thread-vs-task-vs-mapreduce-starstarstar">4.7
-Comparison: Thread vs Task vs MapReduce <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="4-7-comparison-thread-vs-task-vs-mapreduce" data-sec="4-7-comparison-thread-vs-task-vs-mapreduce"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.7 Comparison: Thread vs Task vs MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The three programming models side by side.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Thread is <mark>low level, shared memory</mark>; task is
+<mark>independent jobs</mark>; MapReduce is <mark>data parallel and
+automatic</mark>.</p>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -265,19 +327,54 @@ Comparison: Thread vs Task vs MapReduce <span class="pri p3">Must-know</span></h
 </tr>
 </tbody>
 </table></div>
-<div class="pager"><a href="unit_03_virtualization.html"><small>Previous</small>Unit 3 · Cloud Virtualization Technology</a><a href="unit_05_cloud_security.html" style="text-align:right"><small>Next</small>Unit 5 · Cloud Security</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thread</strong> / <strong>Task</strong></td>
+<td>You manage execution</td>
+<td>A scheduler manages it</td>
+<td>Who decides where it runs?</td>
+</tr>
+<tr>
+<td><strong>HPC</strong> / <strong>HTC</strong> /
+<strong>MTC</strong></td>
+<td>HPC: tightly coupled, short</td>
+<td>HTC: long bag of tasks; MTC: many small linked tasks</td>
+<td>Coupled, long or many?</td>
+</tr>
+<tr>
+<td><strong>Map</strong> / <strong>Reduce</strong></td>
+<td>Emits key-value pairs</td>
+<td>Combines all values of one key</td>
+<td>Splitting or summing?</td>
+</tr>
+<tr>
+<td><strong>Combiner</strong> / <strong>Reducer</strong></td>
+<td>Local mini-sum on one mapper</td>
+<td>Final sum across all mappers</td>
+<td>Before or after shuffle?</td>
+</tr>
+<tr>
+<td><strong>Speedup</strong> / <strong>Efficiency</strong></td>
+<td>How many times faster</td>
+<td>Speedup divided by processors</td>
+<td>Did you divide by p?</td>
+</tr>
+</tbody>
+</table></div>
+</section><div class="pager"><a href="unit_03_virtualization.html"><small>Previous</small>Unit 3 · Virtualization</a><a class="r" href="answers_unit_04_programming_models.html"><small>Next</small>Unit 4 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

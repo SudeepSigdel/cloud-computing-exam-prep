@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Introduction to Cloud Computing — MCQ Quiz</title>
-<link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+<link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.dataset.theme=t;
 window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
 function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
 addEventListener('DOMContentLoaded',lab)})();</script>
 </head>
-<body>
+<body class="app" data-page="quiz" data-root="../" data-title="Quiz">
 {{CHROME}}
 <main><div class="qwrap">
   <h1 style="font-size:2rem;letter-spacing:-.02em;margin:0 0 6px">Multiple-choice quiz</h1>
@@ -31,7 +31,7 @@ addEventListener('DOMContentLoaded',lab)})();</script>
     <div class="bar"><i id="prog"></i></div>
     <div class="panel">
       <div class="muted" id="meta"></div>
-      <h3 id="q" style="margin:.4em 0 .6em"></h3>
+      <h3 id="qtext" style="margin:.4em 0 .6em"></h3>
       <div id="opts"></div>
       <div id="exp" class="exp" hidden></div>
       <div class="rowf" style="margin-top:12px">
@@ -87,7 +87,7 @@ function show(){
   answered = false;
   const q = pool[idx];
   $("meta").innerHTML = '<span class="tag">Unit '+q[0]+'</span>Question '+(idx+1)+' of '+pool.length;
-  $("q").textContent = q[1];
+  $("qtext").textContent = q[1];
   $("prog").style.width = (idx/pool.length*100)+"%";
   $("exp").hidden = true; $("next").disabled = true;
   $("next").textContent = idx === pool.length-1 ? "Finish" : "Next";
@@ -127,5 +127,6 @@ function finish(){
 }
 $("again").onclick = () => { $("result").hidden = true; $("setup").hidden = false; updateCount(); };
 </script>
+<script src="../assets/search.js"></script><script src="../assets/app.js"></script>
 </body>
 </html>

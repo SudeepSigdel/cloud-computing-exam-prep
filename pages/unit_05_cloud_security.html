@@ -1,22 +1,36 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unit 5 · Cloud Security — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="on">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1 id="unit-5--cloud-security-6-hrs-starstarstar">Unit 5 — Cloud
-Security (6 hrs) <span class="pri p3">Must-know</span></h1>
-<blockquote>
+<title>Unit 5 Cloud Security · Cloud Computing</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u5" data-page="unit_05_cloud_security" data-root="../" data-title="Unit 5 Cloud Security">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../learn/index.html" class="">Start learning (short lessons)</a><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_intro_cloud.html" class=""><i class="dot">1</i>Introduction</a><a href="../pages/unit_02_architecture.html" class=""><i class="dot">2</i>Architecture</a><a href="../pages/unit_03_virtualization.html" class=""><i class="dot">3</i>Virtualization</a><a href="../pages/unit_04_programming_models.html" class=""><i class="dot">4</i>Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="on"><i class="dot">5</i>Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class=""><i class="dot">6</i>Platforms &amp; Applications</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Exam analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_05_cloud_security.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_05_cloud_security.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 5 · 6 hours</span><h1>Cloud Security</h1>
+<p>Focus on: Risks, SaaS security, VM security, multi-tenancy, legal issues.</p>
+<div class="modes"><div class="seg" role="group" aria-label="Reading mode">
+<button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
+<label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
+</div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><blockquote>
 <p>Typical questions: security issues/challenges/risks, SaaS security,
 VM security, multi-tenancy, legal issues. Use CIA triad + numbered
 lists.</p>
 </blockquote>
-<hr />
-<h2 id="51-security-issues-challenges-and-risks-starstarstar">5.1
-Security Issues, Challenges and Risks <span class="pri p3">Must-know</span></h2>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#5-1-security-issues-challenges-and-risks">5.1 Security Issues, Challenges and Risks</a></td><td>What can go wrong with your data on someone else's machines.</td><td>Must know</td></tr><tr><td><a href="#5-2-software-as-a-service-saas-security">5.2 Software-as-a-Service (SaaS) Security</a></td><td>The provider runs the app, so what must the customer still check?</td><td>Must know</td></tr><tr><td><a href="#5-3-security-monitoring">5.3 Security Monitoring</a></td><td>Watching logs and traffic all the time to catch trouble early.</td><td>Important</td></tr><tr><td><a href="#5-4-security-architecture-design">5.4 Security Architecture Design</a></td><td>Several layers of defence, so one failure does not expose everything.</td><td>Important</td></tr><tr><td><a href="#5-5-data-and-application-security">5.5 Data and Application Security</a></td><td>Protecting the information itself and the program that handles it.</td><td>Must know</td></tr><tr><td><a href="#5-6-virtual-machine-security">5.6 Virtual Machine Security</a></td><td>Keeping virtual machines from being attacked or attacking each other.</td><td>Must know</td></tr><tr><td><a href="#5-7-legal-issues-and-aspects">5.7 Legal Issues and Aspects</a></td><td>Whose laws apply to your data, and who is responsible when something fails.</td><td>Important</td></tr><tr><td><a href="#5-8-multi-tenancy-issues">5.8 Multi-tenancy Issues</a></td><td>Many customers share the same system, like tenants in one building.</td><td>Must know</td></tr></tbody></table></div></details><section class="topic must" id="5-1-security-issues-challenges-and-risks" data-sec="5-1-security-issues-challenges-and-risks"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.1 Security Issues, Challenges and Risks</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>What can go wrong with your data on someone else's machines.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Organise risks around <mark>CIA: confidentiality, integrity,
+availability</mark>.</p>
+</div>
+
 <p><strong>CIA triad:</strong> <strong>Confidentiality</strong> (only
 authorized see data) · <strong>Integrity</strong> (data not altered) ·
 <strong>Availability</strong> (data/service accessible).</p>
@@ -50,9 +64,17 @@ at scale.</p>
 <p><strong>Risk types:</strong> technical (attacks) · operational
 (outage) · legal/compliance · organizational (lock-in, provider
 bankruptcy).</p>
-<hr />
-<h2 id="52-software-as-a-service-saas-security-starstarstar">5.2
-Software-as-a-Service (SaaS) Security <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="5-2-software-as-a-service-saas-security" data-sec="5-2-software-as-a-service-saas-security"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.2 Software-as-a-Service (SaaS) Security</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The provider runs the app, so what must the customer still check?</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>SaaS security covers <mark>data, application, identity, availability,
+privacy and network</mark>.</p>
+</div>
+
 <p>Provider controls the app, so customer must <strong>trust and
 verify</strong>. Key concerns:</p>
 <ul>
@@ -74,9 +96,17 @@ data classification, config. <strong>Measures:</strong> vet provider
 (certifications), contract/SLA, encryption with customer-held keys,
 monitoring, exit plan.</li>
 </ul>
-<hr />
-<h2 id="53-security-monitoring-starstar">5.3 Security Monitoring
-<span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="5-3-security-monitoring" data-sec="5-3-security-monitoring"><div class="tags"><span class="pri p2">Important</span></div><h2>5.3 Security Monitoring</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Watching logs and traffic all the time to catch trouble early.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Security monitoring is <mark>continuous collection, analysis and
+alerting of security events</mark> (SIEM, IDS/IPS).</p>
+</div>
+
 <p>Continuous <strong>collection, analysis and alerting</strong> of
 security events to detect threats early.</p>
 <ul>
@@ -92,17 +122,21 @@ response/forensics, SLA verification.</li>
 <li><strong>Challenge:</strong> multi-tenant visibility — customers
 cannot see provider's layers; need provider-supplied logs/APIs.</li>
 </ul>
-<hr />
-<h2 id="54-security-architecture-design-starstar">5.4 Security
-Architecture Design <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="5-4-security-architecture-design" data-sec="5-4-security-architecture-design"><div class="tags"><span class="pri p2">Important</span></div><h2>5.4 Security Architecture Design</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Several layers of defence, so one failure does not expose
+everything.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Defence in depth: governance, identity, application, data,
+virtualization, network, physical.</mark></p>
+</div>
+
 <p>Layered ("defence in depth") design:</p>
-<pre class="mermaid">flowchart TB
-    A[&quot;Governance, risk, compliance, policies&quot;] --&gt; B[&quot;Identity &amp; access management (IAM)&quot;]
-    B --&gt; C[&quot;Application security&quot;]
-    C --&gt; D[&quot;Data security (encryption, key mgmt, DLP)&quot;]
-    D --&gt; E[&quot;Virtualization / VM &amp; hypervisor security&quot;]
-    E --&gt; F[&quot;Network security (firewall, IDS/IPS, VPN, segmentation)&quot;]
-    F --&gt; G[&quot;Physical security (data centre)&quot;]</pre>
+<figure class="fig"><pre class="mermaid">flowchart TB&#10;    A["Governance, risk, compliance, policies"] --&gt; B["Identity &amp; access management (IAM)"]&#10;    B --&gt; C["Application security"]&#10;    C --&gt; D["Data security (encryption, key mgmt, DLP)"]&#10;    D --&gt; E["Virtualization / VM &amp; hypervisor security"]&#10;    E --&gt; F["Network security (firewall, IDS/IPS, VPN, segmentation)"]&#10;    F --&gt; G["Physical security (data centre)"]</pre></figure>
+
 <p><strong>Principles:</strong> least privilege · defence in depth ·
 separation of duties · secure by default · zero trust · fail-safe
 defaults · audit everything. <strong>Components:</strong> IAM,
@@ -111,9 +145,18 @@ backup/DR, secure APIs, VM isolation, compliance management.
 <strong>Trust boundaries:</strong> provider vs consumer responsibilities
 per service model (IaaS: customer secures OS &amp; up; SaaS: provider
 secures nearly all).</p>
-<hr />
-<h2 id="55-data-and-application-security-starstarstar">5.5 Data and
-Application Security <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="5-5-data-and-application-security" data-sec="5-5-data-and-application-security"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.5 Data and Application Security</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Protecting the information itself and the program that handles
+it.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Data: encryption, access control, DLP, backup. Application:
+secure coding, input validation, WAF.</mark></p>
+</div>
+
 <p><strong>Data security (lifecycle: create → store → use → share →
 archive → destroy):</strong></p>
 <ul>
@@ -131,9 +174,18 @@ validation</strong>.</li>
 <li><strong>WAF</strong>, API gateways, rate limiting, secrets
 management, DevSecOps.</li>
 </ul>
-<hr />
-<h2 id="56-virtual-machine-security-starstarstar">5.6 Virtual Machine
-Security <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="5-6-virtual-machine-security" data-sec="5-6-virtual-machine-security"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.6 Virtual Machine Security</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Keeping virtual machines from being attacked or attacking each
+other.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Key threats: <mark>VM escape, VM sprawl, hyperjacking, side-channel
+attacks</mark>.</p>
+</div>
+
 <p><strong>Threats:</strong> <strong>VM escape</strong> (guest breaks
 into hypervisor/host), <strong>VM sprawl</strong> (forgotten insecure
 VMs), <strong>hypervisor compromise (hyperjacking)</strong>,
@@ -148,9 +200,18 @@ hypervisor, minimize its attack surface; <strong>isolate</strong> VMs
 management console; monitor VMs (introspection, IDS); anti-malware;
 resource limits; delete unused VMs; separate trust levels onto different
 hosts.</p>
-<hr />
-<h2 id="57-legal-issues-and-aspects-starstar">5.7 Legal Issues and
-Aspects <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="5-7-legal-issues-and-aspects" data-sec="5-7-legal-issues-and-aspects"><div class="tags"><span class="pri p2">Important</span></div><h2>5.7 Legal Issues and Aspects</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Whose laws apply to your data, and who is responsible when something
+fails.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Main legal issues: <mark>data location, privacy law, ownership,
+contracts/SLA, compliance and liability</mark>.</p>
+</div>
+
 <ul>
 <li><strong>Data location / jurisdiction</strong> — data stored abroad
 falls under foreign laws (e.g., US PATRIOT Act).</li>
@@ -166,9 +227,18 @@ notification, termination &amp; data return/deletion,
 / sub-contractor</strong> liability.</li>
 <li><strong>Cybercrime laws</strong>; copyright/licensing.</li>
 </ul>
-<hr />
-<h2 id="58-multi-tenancy-issues-starstarstar">5.8 Multi-tenancy Issues
-<span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="5-8-multi-tenancy-issues" data-sec="5-8-multi-tenancy-issues"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.8 Multi-tenancy Issues</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Many customers share the same system, like tenants in one
+building.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Multi-tenancy is <mark>one shared instance serving many customers
+with logical isolation</mark>.</p>
+</div>
+
 <p><strong>Multi-tenancy:</strong> one instance/infrastructure
 <strong>serves multiple customers (tenants)</strong> with logical
 isolation of their data and config.</p>
@@ -216,19 +286,56 @@ isolation) → shared DB + separate schema → separate DB per tenant
 isolation (hypervisor/containers), encryption per tenant, quotas/QoS,
 RBAC, tenant-aware monitoring, dedicated hosts for sensitive
 tenants.</p>
-<div class="pager"><a href="unit_04_programming_models.html"><small>Previous</small>Unit 4 · Cloud Programming Models</a><a href="unit_06_platforms_applications.html" style="text-align:right"><small>Next</small>Unit 6 · Cloud Platforms and Applications</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confidentiality</strong> / <strong>Integrity</strong> /
+<strong>Availability</strong></td>
+<td>Confidentiality: no one unauthorised sees it</td>
+<td>Integrity: not altered; Availability: reachable</td>
+<td>Seen, changed or unreachable?</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong> /
+<strong>Authorization</strong></td>
+<td>Who are you?</td>
+<td>What may you do?</td>
+<td>Login or permission?</td>
+</tr>
+<tr>
+<td><strong>IDS</strong> / <strong>IPS</strong></td>
+<td>Detects and alerts</td>
+<td>Detects and blocks</td>
+<td>Does it stop traffic?</td>
+</tr>
+<tr>
+<td><strong>Encryption at rest</strong> / <strong>in
+transit</strong></td>
+<td>Stored data</td>
+<td>Data moving on the network</td>
+<td>Disk or wire?</td>
+</tr>
+<tr>
+<td><strong>VM escape</strong> / <strong>VM sprawl</strong></td>
+<td>Guest breaks out to the host</td>
+<td>Too many forgotten VMs</td>
+<td>Attack or neglect?</td>
+</tr>
+</tbody>
+</table></div>
+</section><div class="pager"><a href="unit_04_programming_models.html"><small>Previous</small>Unit 4 · Programming Models</a><a class="r" href="answers_unit_05_cloud_security.html"><small>Next</small>Unit 5 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

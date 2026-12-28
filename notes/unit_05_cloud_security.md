@@ -1,10 +1,11 @@
-# Unit 5 — Cloud Security (6 hrs) ⭐⭐⭐
-
 > Typical questions: security issues/challenges/risks, SaaS security, VM security, multi-tenancy, legal issues. Use CIA triad + numbered lists.
 
----
+## 5.1 Security Issues, Challenges and Risks | must
 
-## 5.1 Security Issues, Challenges and Risks ⭐⭐⭐
+> [!PLAIN] What can go wrong with your data on someone else's machines.
+
+> [!KEY] Organise risks around ==CIA: confidentiality, integrity, availability==.
+
 **CIA triad:** **Confidentiality** (only authorized see data) · **Integrity** (data not altered) · **Availability** (data/service accessible).
 
 **Security issues / risks:**
@@ -25,9 +26,12 @@
 
 **Risk types:** technical (attacks) · operational (outage) · legal/compliance · organizational (lock-in, provider bankruptcy).
 
----
+## 5.2 Software-as-a-Service (SaaS) Security | must
 
-## 5.2 Software-as-a-Service (SaaS) Security ⭐⭐⭐
+> [!PLAIN] The provider runs the app, so what must the customer still check?
+
+> [!KEY] SaaS security covers ==data, application, identity, availability, privacy and network==.
+
 Provider controls the app, so customer must **trust and verify**. Key concerns:
 - **Data security** — encryption at rest/in transit, data segregation between tenants, backup, **data remanence/deletion**.
 - **Application security** — web vulns (**OWASP Top 10**: SQL injection, XSS, CSRF), secure SDLC, patching, **API security**.
@@ -38,18 +42,24 @@ Provider controls the app, so customer must **trust and verify**. Key concerns:
 - **Customer responsibility:** user accounts, passwords, data classification, config.
 **Measures:** vet provider (certifications), contract/SLA, encryption with customer-held keys, monitoring, exit plan.
 
----
+## 5.3 Security Monitoring | imp
 
-## 5.3 Security Monitoring ⭐⭐
+> [!PLAIN] Watching logs and traffic all the time to catch trouble early.
+
+> [!KEY] Security monitoring is ==continuous collection, analysis and alerting of security events== (SIEM, IDS/IPS).
+
 Continuous **collection, analysis and alerting** of security events to detect threats early.
 - **What:** logs (system, network, application, access), traffic flows, VM activity, configuration changes, user behavior.
 - **Tools/techniques:** **SIEM** (log correlation), **IDS/IPS**, vulnerability scanning, file-integrity monitoring, **audit trails**, anomaly detection, security dashboards (e.g., AWS CloudTrail/GuardDuty, Azure Monitor).
 - **Goals:** detect breaches, ensure compliance, incident response/forensics, SLA verification.
 - **Challenge:** multi-tenant visibility — customers cannot see provider's layers; need provider-supplied logs/APIs.
 
----
+## 5.4 Security Architecture Design | imp
 
-## 5.4 Security Architecture Design ⭐⭐
+> [!PLAIN] Several layers of defence, so one failure does not expose everything.
+
+> [!KEY] ==Defence in depth: governance, identity, application, data, virtualization, network, physical.==
+
 Layered ("defence in depth") design:
 ```mermaid
 flowchart TB
@@ -64,9 +74,12 @@ flowchart TB
 **Components:** IAM, encryption & key management, firewalls/WAF, IDS/IPS, SIEM, backup/DR, secure APIs, VM isolation, compliance management.
 **Trust boundaries:** provider vs consumer responsibilities per service model (IaaS: customer secures OS & up; SaaS: provider secures nearly all).
 
----
+## 5.5 Data and Application Security | must
 
-## 5.5 Data and Application Security ⭐⭐⭐
+> [!PLAIN] Protecting the information itself and the program that handles it.
+
+> [!KEY] ==Data: encryption, access control, DLP, backup. Application: secure coding, input validation, WAF.==
+
 **Data security (lifecycle: create → store → use → share → archive → destroy):**
 - **Encryption** at rest (AES), in transit (TLS/SSL), key management (HSM, customer-managed keys).
 - **Access control** (RBAC), authentication/MFA.
@@ -77,15 +90,21 @@ flowchart TB
 - Protect against injection, XSS, CSRF, broken authentication.
 - **WAF**, API gateways, rate limiting, secrets management, DevSecOps.
 
----
+## 5.6 Virtual Machine Security | must
 
-## 5.6 Virtual Machine Security ⭐⭐⭐
+> [!PLAIN] Keeping virtual machines from being attacked or attacking each other.
+
+> [!KEY] Key threats: ==VM escape, VM sprawl, hyperjacking, side-channel attacks==.
+
 **Threats:** **VM escape** (guest breaks into hypervisor/host), **VM sprawl** (forgotten insecure VMs), **hypervisor compromise (hyperjacking)**, **co-resident / side-channel attacks**, **VM image tampering/ vulnerable templates**, **snapshot/ migration exposure** (memory in transit), **inter-VM traffic invisible** to physical firewalls, **DoS** by resource hogging.
 **Countermeasures:** harden & patch hypervisor, minimize its attack surface; **isolate** VMs (VLAN, virtual firewalls); secure/sign VM images; encrypt snapshots & live-migration traffic; **access control** on management console; monitor VMs (introspection, IDS); anti-malware; resource limits; delete unused VMs; separate trust levels onto different hosts.
 
----
+## 5.7 Legal Issues and Aspects | imp
 
-## 5.7 Legal Issues and Aspects ⭐⭐
+> [!PLAIN] Whose laws apply to your data, and who is responsible when something fails.
+
+> [!KEY] Main legal issues: ==data location, privacy law, ownership, contracts/SLA, compliance and liability==.
+
 - **Data location / jurisdiction** — data stored abroad falls under foreign laws (e.g., US PATRIOT Act).
 - **Data protection & privacy laws** — **GDPR**, HIPAA, PCI-DSS; Nepal's **Electronic Transactions Act 2063 / Privacy Act 2075**.
 - **Ownership of data & IP**; **e-discovery**, subpoenas, law-enforcement access.
@@ -93,9 +112,12 @@ flowchart TB
 - **Compliance & audit** rights; **third-party / sub-contractor** liability.
 - **Cybercrime laws**; copyright/licensing.
 
----
+## 5.8 Multi-tenancy Issues | must
 
-## 5.8 Multi-tenancy Issues ⭐⭐⭐
+> [!PLAIN] Many customers share the same system, like tenants in one building.
+
+> [!KEY] Multi-tenancy is ==one shared instance serving many customers with logical isolation==.
+
 **Multi-tenancy:** one instance/infrastructure **serves multiple customers (tenants)** with logical isolation of their data and config.
 | Issue | Description |
 |---|---|
@@ -108,3 +130,15 @@ flowchart TB
 | **Security of shared stack** | One flaw impacts everyone |
 **Models:** shared DB+shared schema (cheap, weakest isolation) → shared DB + separate schema → separate DB per tenant (strong isolation, costly).
 **Mitigation:** strong isolation (hypervisor/containers), encryption per tenant, quotas/QoS, RBAC, tenant-aware monitoring, dedicated hosts for sensitive tenants.
+
+## Which is which | must
+
+> [!PLAIN] The pairs in this unit that are easiest to swap by mistake. Cover the middle columns and test yourself.
+
+| Don't mix up | First one is | Second one is | Quick test |
+|---|---|---|---|
+| **Confidentiality** / **Integrity** / **Availability** | Confidentiality: no one unauthorised sees it | Integrity: not altered; Availability: reachable | Seen, changed or unreachable? |
+| **Authentication** / **Authorization** | Who are you? | What may you do? | Login or permission? |
+| **IDS** / **IPS** | Detects and alerts | Detects and blocks | Does it stop traffic? |
+| **Encryption at rest** / **in transit** | Stored data | Data moving on the network | Disk or wire? |
+| **VM escape** / **VM sprawl** | Guest breaks out to the host | Too many forgotten VMs | Attack or neglect? |

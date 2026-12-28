@@ -1,10 +1,11 @@
-# Unit 6 — Cloud Platforms and Applications (12 hrs) ⭐⭐⭐
-
 > Frequent: **Google App Engine, Windows Azure, Aneka** architecture/features, **web services** (SOAP vs REST), applications (scientific, business, consumer).
 
----
+## 6.1 Web Services | must
 
-## 6.1 Web Services ⭐⭐⭐
+> [!PLAIN] Programs talking to other programs over the web in an agreed format.
+
+> [!KEY] A web service is ==software reached over standard Internet protocols with a machine-readable interface== (SOAP, WSDL, UDDI, or REST).
+
 **Definition:** A **web service** is a **software component accessible over the network via standard Internet protocols** (HTTP) with machine-readable interface, enabling **interoperable machine-to-machine communication** regardless of platform/language.
 
 **Core standards (SOAP stack):**
@@ -33,9 +34,12 @@ flowchart LR
 
 **Role in cloud:** cloud services (S3, Azure) exposed as web services/REST APIs; basis of SOA & mash-ups.
 
----
+## 6.2 Google App Engine | must
 
-## 6.2 Google App Engine (GAE) ⭐⭐⭐
+> [!PLAIN] Google runs your web app and scales it; you only write the code.
+
+> [!KEY] App Engine is Google's ==PaaS for scalable web applications==, running them in a sandbox.
+
 **What:** Google's **PaaS** to build and host **scalable web applications** on Google's infrastructure; no server management; **auto-scaling**; pay for resources used (free quota).
 - **Languages:** Python, Java, Go, PHP, Node.js, Ruby (runtimes).
 - **Services:** **Datastore** (NoSQL / Firestore), **Memcache**, **Task queues**, **URL Fetch**, **Mail**, **Blobstore**, **Cron**, **Users API / authentication**, **Images**.
@@ -49,9 +53,12 @@ flowchart LR
     A --> D[("Datastore")] & M["Memcache"] & Q["Task queue"]
 ```
 
----
+## 6.3 Microsoft Azure Platform | must
 
-## 6.3 Microsoft Azure Platform ⭐⭐⭐
+> [!PLAIN] Microsoft's cloud: machines, platforms and software in one place.
+
+> [!KEY] Azure offers ==IaaS, PaaS and SaaS==; classic core: compute roles, storage, SQL database, Fabric Controller.
+
 **What:** Microsoft's cloud platform providing **IaaS + PaaS + SaaS** via global data centres.
 **Core components (classic Windows Azure):**
 | Component | Function |
@@ -67,9 +74,12 @@ flowchart LR
 **Features:** supports .NET, Java, Python, Node; hybrid (Azure Stack); auto-scale; high availability (SLA); global reach.
 **Role model:** Web role ↔ queue ↔ Worker role = typical decoupled design.
 
----
+## 6.4 Aneka | must
 
-## 6.4 Aneka ⭐⭐⭐
+> [!PLAIN] A .NET toolkit that turns your own or rented machines into a cloud platform.
+
+> [!KEY] Aneka is a ==.NET PaaS framework== supporting ==thread, task and MapReduce== models on private, public or hybrid clouds.
+
 **What:** **Aneka** (Manjrasoft, University of Melbourne — Buyya) is a **.NET-based PaaS / cloud application development framework** that lets you build and deploy applications on **private, public or hybrid clouds** using multiple programming models.
 
 **Key features:** multiple **programming models** (Thread, Task, MapReduce), **dynamic provisioning**, **SLA/QoS-based scheduling & accounting**, runs on desktops, clusters, data centres and public clouds (Amazon, Azure) — **cloud bursting**.
@@ -87,9 +97,12 @@ flowchart TB
 
 **Use:** scientific computing, enterprise batch, bioinformatics, finance.
 
----
+## 6.5 Comparison: GAE vs Azure vs Aneka | imp
 
-## 6.5 Comparison: GAE vs Azure vs Aneka ⭐⭐
+> [!PLAIN] The three platforms side by side.
+
+> [!KEY] ==App Engine is pure PaaS, Azure does all three, Aneka is a framework you can run on your own machines.==
+
 | | **Google App Engine** | **Azure** | **Aneka** |
 |---|---|---|---|
 | Model | PaaS | IaaS+PaaS+SaaS | PaaS framework |
@@ -99,9 +112,12 @@ flowchart TB
 | Deployment | Google only | Microsoft cloud + hybrid | Private/public/hybrid |
 | Lock-in | High | Medium | Lower |
 
----
+## 6.6 Open Challenges | imp
 
-## 6.6 Open Challenges ⭐⭐
+> [!PLAIN] Problems the cloud has not fully solved yet.
+
+> [!KEY] ==Interoperability, security, SLAs, performance, energy, data movement and billing.==
+
 - **Cloud interoperability & standards** (portability, lock-in)
 - **Scalability & fault tolerance**; **performance unpredictability**
 - **Security, privacy, trust**; **legal/regulatory** compliance
@@ -111,16 +127,36 @@ flowchart TB
 - **Network dependency**; **skills gap**; **migration of legacy apps**
 - Emerging: **edge/fog computing, serverless, multi-cloud, containers**.
 
----
+## 6.7 Scientific Applications | imp
 
-## 6.7 Scientific Applications ⭐⭐
+> [!PLAIN] How researchers use rented computing power.
+
+> [!KEY] Used in ==bioinformatics, healthcare, geoscience and astronomy== for large, bursty computations.
+
 - **Healthcare/ bioinformatics:** gene sequencing, drug discovery, medical imaging (ECG analysis, protein folding).
 - **Geoscience:** earthquake modelling, satellite image processing, weather/climate simulation, GIS.
 - **Astronomy / physics:** telescope data, CERN LHC data analysis.
 - **Biology:** genome analysis (BLAST), cancer research (BLAST on cloud).
 - **Why cloud:** elastic compute for bursty large simulations, cheap storage, **collaboration**, reproducibility, workflow engines (Pegasus, Kepler), HTC/MTC models.
 
-## 6.8 Business and Consumer Applications ⭐⭐
+## 6.8 Business and Consumer Applications | imp
+
+> [!PLAIN] Cloud services used by companies and by ordinary people.
+
+> [!KEY] Business: ==CRM, ERP, productivity==. Consumer: ==social media, email, storage, streaming==.
+
 **Business:** **CRM** (Salesforce), **ERP** (SAP/Oracle Cloud, NetSuite), **Productivity** (Office 365, Google Workspace), **Accounting** (QuickBooks Online), **HR/payroll**, **e-commerce**, **business analytics**, **supply chain**, **collaboration** (Slack, Teams), video conferencing (Zoom), **backup/DR**.
 **Consumer:** **Social networking** (Facebook), **email** (Gmail), **file storage** (Dropbox, Google Drive, iCloud), **media streaming** (Netflix, Spotify, YouTube), **online games**, **photo sharing**, **online office** (Google Docs), **e-learning**, **mobile apps** back-ends.
 **Benefits:** accessibility, low cost, no installation, automatic updates, collaboration.
+
+## Which is which | must
+
+> [!PLAIN] The pairs in this unit that are easiest to swap by mistake. Cover the middle columns and test yourself.
+
+| Don't mix up | First one is | Second one is | Quick test |
+|---|---|---|---|
+| **SOAP** / **REST** | Protocol, XML only, WSDL | Style, usually JSON, HTTP verbs | Heavy contract or light URLs? |
+| **WSDL** / **UDDI** | Describes a service | Registry to find services | Manual or phone book? |
+| **Web role** / **Worker role** | Front end, handles requests | Background processing | Does a user talk to it? |
+| **Blob** / **Table** / **Queue** | Blob: files | Table: NoSQL rows; Queue: messages | File, record or message? |
+| **App Engine** / **Aneka** | Google hosts it | You deploy it where you like | Whose machines? |

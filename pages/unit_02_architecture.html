@@ -1,30 +1,40 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unit 2 · Cloud Computing Architecture — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="on">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1 id="unit-2--cloud-computing-architecture-6-hrs-starstarstar">Unit 2
-— Cloud Computing Architecture (6 hrs) <span class="pri p3">Must-know</span></h1>
-<blockquote>
+<title>Unit 2 Architecture · Cloud Computing</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u2" data-page="unit_02_architecture" data-root="../" data-title="Unit 2 Architecture">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../learn/index.html" class="">Start learning (short lessons)</a><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_intro_cloud.html" class=""><i class="dot">1</i>Introduction</a><a href="../pages/unit_02_architecture.html" class="on"><i class="dot">2</i>Architecture</a><a href="../pages/unit_03_virtualization.html" class=""><i class="dot">3</i>Virtualization</a><a href="../pages/unit_04_programming_models.html" class=""><i class="dot">4</i>Programming Models</a><a href="../pages/unit_05_cloud_security.html" class=""><i class="dot">5</i>Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class=""><i class="dot">6</i>Platforms &amp; Applications</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Exam analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_02_architecture.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_02_architecture.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 2 · 6 hours</span><h1>Cloud Computing Architecture</h1>
+<p>Focus on: IaaS, PaaS, SaaS, deployment models, SOA, trust and privacy.</p>
+<div class="modes"><div class="seg" role="group" aria-label="Reading mode">
+<button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
+<label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
+</div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><blockquote>
 <p><strong>IaaS / PaaS / SaaS</strong> and <strong>public / private /
 community / hybrid</strong> are the most repeated topics in the whole
 subject. Know definitions, examples, advantages, disadvantages and the
 comparison table.</p>
 </blockquote>
-<hr />
-<h2 id="21-cloud-reference-architecture-starstar">2.1 Cloud Reference
-Architecture <span class="pri p2">Important</span></h2>
-<pre class="mermaid">flowchart TB
-    U[&quot;Cloud consumers (browser / app)&quot;] --&gt; SaaS
-    subgraph Cloud
-      SaaS[&quot;SaaS — Applications (Gmail, Salesforce)&quot;] --&gt; PaaS[&quot;PaaS — Runtime, DB, middleware (App Engine, Azure)&quot;]
-      PaaS --&gt; IaaS[&quot;IaaS — VMs, storage, network (EC2, S3)&quot;]
-      IaaS --&gt; HW[&quot;Physical hardware / Data centre + virtualization layer&quot;]
-    end</pre>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#2-1-cloud-reference-architecture">2.1 Cloud Reference Architecture</a></td><td>The big picture: your device on one side, the provider's layers on the other.</td><td>Important</td></tr><tr><td><a href="#2-2-service-models">2.2 Service Models</a></td><td>How much the provider does for you: a little, more, or everything.</td><td>Must know</td></tr><tr><td><a href="#2-3-deployment-models">2.3 Deployment Models</a></td><td>Who is allowed to use the cloud: anyone, one organisation, a group, or a mix.</td><td>Must know</td></tr><tr><td><a href="#2-4-cloud-design-and-implementation-using-soa">2.4 Cloud Design and Implementation using SOA</a></td><td>Build software as small services that find and call each other, then run them on the cloud.</td><td>Important</td></tr><tr><td><a href="#2-5-security-trust-and-privacy">2.5 Security, Trust and Privacy</a></td><td>Is it protected, can you rely on the provider, and who sees your personal data?</td><td>Important</td></tr><tr><td><a href="#2-6-cloud-architecture-layers">2.6 Cloud Architecture Layers</a></td><td>The stack from the machines at the bottom to the app you see at the top.</td><td>Basics</td></tr></tbody></table></div></details><section class="topic imp" id="2-1-cloud-reference-architecture" data-sec="2-1-cloud-reference-architecture"><div class="tags"><span class="pri p2">Important</span></div><h2>2.1 Cloud Reference Architecture</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The big picture: your device on one side, the provider's layers on
+the other.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>A <mark>front end</mark> (client) connects over the Internet to a
+<mark>back end</mark> built as SaaS on PaaS on IaaS on hardware.</p>
+</div>
+
+<figure class="fig"><pre class="mermaid">flowchart TB&#10;    U["Cloud consumers (browser / app)"] --&gt; SaaS&#10;    subgraph Cloud&#10;      SaaS["SaaS — Applications (Gmail, Salesforce)"] --&gt; PaaS["PaaS — Runtime, DB, middleware (App Engine, Azure)"]&#10;      PaaS --&gt; IaaS["IaaS — VMs, storage, network (EC2, S3)"]&#10;      IaaS --&gt; HW["Physical hardware / Data centre + virtualization layer"]&#10;    end</pre></figure>
+
 <ul>
 <li><strong>Front end:</strong> client devices, browser, interface.
 <strong>Back end:</strong> servers, storage, VMs, management, security.
@@ -33,8 +43,18 @@ Connected through the <strong>Internet</strong>.</li>
 <strong>provider</strong>, <strong>auditor</strong>,
 <strong>broker</strong>, <strong>carrier</strong>.</li>
 </ul>
-<hr />
-<h2 id="22-service-models-starstarstar">2.2 Service Models <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="2-2-service-models" data-sec="2-2-service-models"><div class="tags"><span class="pri p3">Must know</span></div><h2>2.2 Service Models</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How much the provider does for you: a little, more, or
+everything.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>IaaS gives infrastructure, PaaS gives a development platform,
+SaaS gives finished software.</mark></p>
+</div>
+
 <h3 id="infrastructure-as-a-service-iaas">Infrastructure as a Service
 (IaaS)</h3>
 <ul>
@@ -69,7 +89,7 @@ Salesforce, Dropbox, Zoom.</li>
 auto-updates. <strong>−</strong> little customization, data
 security/privacy, depends on Internet.</li>
 </ul>
-<h3 id="comparison-starstarstar">Comparison <span class="pri p3">Must-know</span></h3>
+<h3 id="comparison-starstarstar">Comparison ⭐⭐⭐</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -124,9 +144,18 @@ SaaS = eat ready pizza at restaurant.</p>
 <p><em>Others:</em> <strong>XaaS</strong> — DaaS (Desktop), StaaS
 (Storage), <strong>FaaS / Serverless</strong> (Lambda), DBaaS,
 Security-as-a-Service.</p>
-<hr />
-<h2 id="23-deployment-models-starstarstar">2.3 Deployment Models
-<span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="2-3-deployment-models" data-sec="2-3-deployment-models"><div class="tags"><span class="pri p3">Must know</span></div><h2>2.3 Deployment Models</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Who is allowed to use the cloud: anyone, one organisation, a group,
+or a mix.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Public is shared by all, private by one organisation, community
+by similar organisations, hybrid combines two or more.</mark></p>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -174,11 +203,20 @@ bursting</strong>)</td>
 </tr>
 </tbody>
 </table></div>
-<pre class="mermaid">flowchart LR
-    P[&quot;Private cloud&lt;br/&gt;(sensitive data)&quot;] &lt;--&gt; H((&quot;Hybrid&lt;br/&gt;link&quot;)) &lt;--&gt; PU[&quot;Public cloud&lt;br/&gt;(burst / web)&quot;]</pre>
-<hr />
-<h2 id="24-cloud-design-and-implementation-using-soa-starstar">2.4 Cloud
-Design and Implementation using SOA <span class="pri p2">Important</span></h2>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;    P["Private cloud&lt;br/&gt;(sensitive data)"] &lt;--&gt; H(("Hybrid&lt;br/&gt;link")) &lt;--&gt; PU["Public cloud&lt;br/&gt;(burst / web)"]</pre></figure>
+</section><section class="topic imp" id="2-4-cloud-design-and-implementation-using-soa" data-sec="2-4-cloud-design-and-implementation-using-soa"><div class="tags"><span class="pri p2">Important</span></div><h2>2.4 Cloud Design and Implementation using SOA</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Build software as small services that find and call each other, then
+run them on the cloud.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>SOA is <mark>loosely coupled, reusable services</mark> with three
+roles: <mark>provider, registry, consumer</mark> (publish, find,
+bind).</p>
+</div>
+
 <p><strong>SOA (Service-Oriented Architecture):</strong> design style in
 which software is built as <strong>loosely coupled, reusable
 services</strong> that communicate via standard protocols (SOAP/REST,
@@ -186,10 +224,8 @@ WSDL, UDDI, HTTP/XML).</p>
 <p><strong>SOA roles:</strong> <strong>Service provider</strong>
 (publishes) · <strong>Service registry/broker</strong> (UDDI) ·
 <strong>Service consumer</strong> (finds &amp; binds).</p>
-<pre class="mermaid">flowchart LR
-    SP[&quot;Service Provider&quot;] -- &quot;1 publish (WSDL)&quot; --&gt; R[&quot;Service Registry&quot;]
-    SC[&quot;Service Consumer&quot;] -- &quot;2 find&quot; --&gt; R
-    SC -- &quot;3 bind / invoke (SOAP/REST)&quot; --&gt; SP</pre>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;    SP["Service Provider"] -- "1 publish (WSDL)" --&gt; R["Service Registry"]&#10;    SC["Service Consumer"] -- "2 find" --&gt; R&#10;    SC -- "3 bind / invoke (SOAP/REST)" --&gt; SP</pre></figure>
+
 <p><strong>Relation to cloud:</strong> cloud =
 <strong>delivery/infrastructure</strong>, SOA =
 <strong>design/architecture</strong>. Cloud services (SaaS/PaaS) are
@@ -223,9 +259,18 @@ deploy on cloud (IaaS/PaaS) → register in registry → compose/orchestrate
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2 id="25-security-trust-and-privacy-starstar">2.5 Security, Trust and
-Privacy <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="2-5-security-trust-and-privacy" data-sec="2-5-security-trust-and-privacy"><div class="tags"><span class="pri p2">Important</span></div><h2>2.5 Security, Trust and Privacy</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Is it protected, can you rely on the provider, and who sees your
+personal data?</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Security protects data, trust is confidence in the provider,
+privacy is control over personal data.</mark></p>
+</div>
+
 <ul>
 <li><strong>Security:</strong> protect confidentiality, integrity,
 availability (CIA) — authentication, authorization, encryption (at rest
@@ -243,9 +288,18 @@ in the cloud</em> (data, access, config).</li>
 <li>Measures: encryption, IAM + MFA, data masking, audit logs,
 compliance, contract terms.</li>
 </ul>
-<hr />
-<h2 id="26-cloud-architecture-layers-quick-view-star">2.6 Cloud
-Architecture Layers (quick view) <span class="pri p1">Good to know</span></h2>
+</section><section class="topic basic" id="2-6-cloud-architecture-layers" data-sec="2-6-cloud-architecture-layers"><div class="tags"><span class="pri p1">Basics</span></div><h2>2.6 Cloud Architecture Layers</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The stack from the machines at the bottom to the app you see at the
+top.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Hardware → virtualization → infrastructure → platform →
+application.</mark></p>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -276,19 +330,59 @@ Architecture Layers (quick view) <span class="pri p1">Good to know</span></h2>
 </tr>
 </tbody>
 </table></div>
-<div class="pager"><a href="unit_01_intro_cloud.html"><small>Previous</small>Unit 1 · Introduction to Cloud Computing</a><a href="unit_03_virtualization.html" style="text-align:right"><small>Next</small>Unit 3 · Cloud Virtualization Technology</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IaaS</strong> / <strong>PaaS</strong></td>
+<td>You manage the operating system</td>
+<td>You manage only app and data</td>
+<td>Do you patch the OS?</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong> / <strong>SaaS</strong></td>
+<td>You write the application</td>
+<td>You just use it</td>
+<td>Developer or end user?</td>
+</tr>
+<tr>
+<td><strong>Private</strong> / <strong>Community cloud</strong></td>
+<td>One organisation</td>
+<td>Several with shared concerns</td>
+<td>How many organisations?</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong> / <strong>Community cloud</strong></td>
+<td>Mix of cloud types</td>
+<td>One cloud shared by a group</td>
+<td>Two clouds joined?</td>
+</tr>
+<tr>
+<td><strong>SOA</strong> / <strong>Cloud</strong></td>
+<td>How software is designed</td>
+<td>How computing is delivered</td>
+<td>Design or delivery?</td>
+</tr>
+<tr>
+<td><strong>Security</strong> / <strong>Privacy</strong></td>
+<td>Stopping attacks and loss</td>
+<td>Who may see personal data</td>
+<td>Protection or permission?</td>
+</tr>
+</tbody>
+</table></div>
+</section><div class="pager"><a href="unit_01_intro_cloud.html"><small>Previous</small>Unit 1 · Introduction</a><a class="r" href="answers_unit_02_architecture.html"><small>Next</small>Unit 2 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

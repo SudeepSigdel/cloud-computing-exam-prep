@@ -1,8 +1,6 @@
-# Model Answers — Unit 4: Cloud Programming Models ⭐⭐⭐
+## Explain MapReduce programming model with an example. | 10 | predicted
+Keywords: map; reduce; key-value pairs; shuffle and sort; combiner; fault tolerance; data locality
 
----
-
-## A4.1 [10] Explain MapReduce programming model with an example.
 **Intro:** MapReduce (Google) is a programming model and runtime for **processing huge datasets in parallel on clusters of commodity machines**. The programmer writes only **map** and **reduce**; the framework handles splitting, scheduling, communication and failures.
 
 **Functions:**
@@ -24,34 +22,34 @@ Map → (cat,1)(dog,1)(cat,1)(dog,1)(cat,1); Shuffle → cat:[1,1,1], dog:[1,1];
 **Applications:** word count, inverted index, log analysis, distributed grep, PageRank.
 **Limitation:** batch only, poor for iterative/real-time.
 
----
+## Explain parallel efficiency of MapReduce. | 5–10 | predicted
+Keywords: speedup; efficiency; Amdahl's law; shuffle overhead; stragglers; data skew
 
-## A4.2 [5–10] Explain parallel efficiency of MapReduce.
 **Speedup** S(p) = T₁/Tₚ; **Parallel efficiency** E = S(p)/p = T₁/(p·Tₚ). Ideal E = 100 %.
 *Example:* T₁ = 100 min, T₁₀ = 12.5 min → S = 8, E = 80 %.
 **Amdahl's law:** S = 1/(f + (1−f)/p) — serial fraction f limits speedup.
 **Losses:** shuffle/network cost, stragglers & data skew, serial setup/merge, task start-up overhead, disk I/O, re-execution of failures.
 **Improve:** combiner, good partitioner, data locality, speculative execution, correct number of tasks, compression, large splits.
 
----
+## Explain thread programming. Mention its issues. | 5–10 | predicted
+Keywords: thread; shared memory; synchronization; deadlock; race condition; Aneka thread model
 
-## A4.3 [5–10] Explain thread programming. Mention its issues.
 **Thread** = lightweight unit of execution within a process sharing memory. **Thread programming** = programmer explicitly creates, starts, synchronizes and joins threads to run code concurrently (Java Thread, pthreads, Aneka thread model for distributed threads).
 **Life cycle:** New → Runnable → Running → Blocked/Waiting → Terminated.
 **Issues:** race conditions, **deadlock**, starvation, need for synchronization (locks, semaphores, monitors), context-switch overhead, hard debugging; bounded by single machine's memory.
 **Aneka Thread Model:** local thread API extended so threads run on remote nodes transparently.
 
----
+## Explain task programming and task computing categories. | 5–10 | predicted
+Keywords: unit of work; scheduler; HPC; HTC; MTC; bag-of-tasks; workflow DAG
 
-## A4.4 [5–10] Explain task programming and task computing categories.
 **Task** = independent unit of work with defined input/output, scheduled by runtime onto available resources; programmer does not manage threads.
 **Categories:** **HPC** (tightly coupled, short), **HTC** (long-running bag-of-tasks), **MTC** (many small, possibly dependent tasks).
 **Models:** bag-of-tasks, workflows (DAG), parameter sweep. **Tools:** Aneka Task model, Condor, Globus, Pegasus.
 **Features:** independent, coarse-grained, scheduler-driven, fault tolerant by re-running.
 
----
+## Compare Thread, Task and MapReduce programming models. | 10 | predicted
+Keywords: abstraction level; memory model; granularity; fault tolerance; scalability
 
-## A4.5 [10] Compare Thread, Task and MapReduce programming models.
 | | Thread | Task | MapReduce |
 |---|---|---|---|
 | Level | Low | Medium | High |
@@ -64,9 +62,9 @@ Map → (cat,1)(dog,1)(cat,1)(dog,1)(cat,1); Shuffle → cat:[1,1,1], dog:[1,1];
 | Best for | Concurrency within a node | Scientific workflows | Big-data batch |
 | Example | Java/Aneka threads | Condor/Aneka tasks | Hadoop |
 
----
+## Explain enterprise batch processing using MapReduce. | 5–10 | predicted
+Keywords: batch; ETL; commodity cluster; HDFS; chained jobs; fault tolerance; latency
 
-## A4.6 [5–10] Explain enterprise batch processing using MapReduce.
 **Batch processing** = non-interactive processing of large data volumes on schedule (billing, payroll, ETL, log/sales reports).
 **Why MapReduce:** linear scalability on commodity clusters, fault tolerance, handles unstructured data, simple model, low cost, high throughput.
 **Pipeline:** ingest to HDFS → chained MR jobs (clean → join → aggregate) → load to warehouse/BI → reports.
@@ -74,13 +72,13 @@ Map → (cat,1)(dog,1)(cat,1)(dog,1)(cat,1); Shuffle → cat:[1,1,1], dog:[1,1];
 **Examples:** web-log analysis, ETL, fraud detection, recommendation, indexing.
 **Limitations:** latency; not for real-time (use streaming engines).
 
----
+## Short notes: Hadoop / HDFS. | 5 | predicted
+Keywords: HDFS; NameNode; DataNode; blocks; replication 3; MapReduce; YARN
 
-## A4.7 [5] Short notes: Hadoop / HDFS.
 **Hadoop** = open-source framework for distributed storage (**HDFS**) and processing (**MapReduce**) of big data on commodity clusters. **HDFS:** NameNode (metadata) + DataNodes (blocks, default 128 MB, replicated ×3). **MapReduce:** JobTracker/TaskTracker (YARN in v2). Ecosystem: Hive, Pig, HBase, Sqoop, Oozie, Spark.
 
----
+## Write a MapReduce solution for another problem (inverted index / max temperature). | 5 | predicted
+Keywords: map emits key-value; shuffle groups by key; reduce aggregates; combiner
 
-## A4.8 [5] Write a MapReduce solution for another problem (inverted index / max temperature).
 **Max temperature per year:** Map: for each record emit (year, temp). Reduce: for each year take max(temps). Combiner can also take max locally.
 **Inverted index:** Map emits (word, docID); Reduce collects list of docIDs per word.

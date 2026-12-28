@@ -1,19 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Answers · Unit 4 — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="on">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1
-id="model-answers--unit-4-cloud-programming-models-starstarstar">Model
-Answers — Unit 4: Cloud Programming Models <span class="pri p3">Must-know</span></h1>
-<hr />
-<h2 id="a41-10-explain-mapreduce-programming-model-with-an-example">A4.1
-[10] Explain MapReduce programming model with an example.</h2>
-<p><strong>Intro:</strong> MapReduce (Google) is a programming model and
+<title>Unit 4 questions · Cloud Computing</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u4" data-page="answers_unit_04_programming_models" data-root="../" data-title="Unit 4 questions">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../learn/index.html" class="">Start learning (short lessons)</a><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_intro_cloud.html" class=""><i class="dot">1</i>Introduction</a><a href="../pages/unit_02_architecture.html" class=""><i class="dot">2</i>Architecture</a><a href="../pages/unit_03_virtualization.html" class=""><i class="dot">3</i>Virtualization</a><a href="../pages/unit_04_programming_models.html" class="on"><i class="dot">4</i>Programming Models</a><a href="../pages/unit_05_cloud_security.html" class=""><i class="dot">5</i>Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class=""><i class="dot">6</i>Platforms &amp; Applications</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Exam analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class=""><div class="doc"><article><nav class="tabs"><a href="unit_04_programming_models.html" class="">1. Notes<small>Understand it</small></a><a href="answers_unit_04_programming_models.html" class="on">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 4 · 8 questions with full answers</span><h1>Programming Models: important questions</h1>
+<p>Answer each one aloud or on paper first, then open it and check your keywords.</p>
+<div class="modes"><button class="btn primary" data-act="openall">Open all answers</button><button class="btn" data-act="closeall">Close all</button>
+</div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<section class="qa" id="q4-1" data-sec="q4-1" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Explain MapReduce programming model with an example.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>map</li><li>reduce</li><li>key-value pairs</li><li>shuffle and sort</li><li>combiner</li><li>fault tolerance</li><li>data locality</li></ul></div><p><strong>Intro:</strong> MapReduce (Google) is a programming model and
 runtime for <strong>processing huge datasets in parallel on clusters of
 commodity machines</strong>. The programmer writes only
 <strong>map</strong> and <strong>reduce</strong>; the framework handles
@@ -25,10 +27,8 @@ pairs.</li>
 <li><code>reduce(k2, list(v2)) → list(v3)</code> — aggregates values of
 each key.</li>
 </ul>
-<pre class="mermaid">flowchart LR
-    I[&quot;Input split&quot;] --&gt; M1[&quot;Map&quot;] &amp; M2[&quot;Map&quot;] &amp; M3[&quot;Map&quot;]
-    M1 &amp; M2 &amp; M3 --&gt; S[&quot;Shuffle &amp; sort&quot;]
-    S --&gt; R1[&quot;Reduce&quot;] &amp; R2[&quot;Reduce&quot;] --&gt; O[&quot;Output&quot;]</pre>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;    I["Input split"] --&gt; M1["Map"] &amp; M2["Map"] &amp; M3["Map"]&#10;    M1 &amp; M2 &amp; M3 --&gt; S["Shuffle &amp; sort"]&#10;    S --&gt; R1["Reduce"] &amp; R2["Reduce"] --&gt; O["Output"]</pre></figure>
+
 <p><strong>Steps:</strong> input split → map → (combiner) →
 partition/shuffle/sort → reduce → output to distributed FS.</p>
 <p><strong>Example — word count</strong> (input "cat dog cat", "dog
@@ -40,10 +40,9 @@ tolerance</strong> by re-executing failed tasks, speculative execution.
 <strong>Applications:</strong> word count, inverted index, log analysis,
 distributed grep, PageRank. <strong>Limitation:</strong> batch only,
 poor for iterative/real-time.</p>
-<hr />
-<h2 id="a42-510-explain-parallel-efficiency-of-mapreduce">A4.2 [5–10]
-Explain parallel efficiency of MapReduce.</h2>
-<p><strong>Speedup</strong> S(p) = T₁/Tₚ; <strong>Parallel
+</div></section><section class="qa" id="q4-2" data-sec="q4-2" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5–10<small>marks</small></span><span class="qt">Explain parallel efficiency of MapReduce.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>speedup</li><li>efficiency</li><li>Amdahl's law</li><li>shuffle overhead</li><li>stragglers</li><li>data skew</li></ul></div><p><strong>Speedup</strong> S(p) = T₁/Tₚ; <strong>Parallel
 efficiency</strong> E = S(p)/p = T₁/(p·Tₚ). Ideal E = 100 %.
 <em>Example:</em> T₁ = 100 min, T₁₀ = 12.5 min → S = 8, E = 80 %.
 <strong>Amdahl's law:</strong> S = 1/(f + (1−f)/p) — serial fraction f
@@ -52,10 +51,9 @@ stragglers &amp; data skew, serial setup/merge, task start-up overhead,
 disk I/O, re-execution of failures. <strong>Improve:</strong> combiner,
 good partitioner, data locality, speculative execution, correct number
 of tasks, compression, large splits.</p>
-<hr />
-<h2 id="a43-510-explain-thread-programming-mention-its-issues">A4.3
-[5–10] Explain thread programming. Mention its issues.</h2>
-<p><strong>Thread</strong> = lightweight unit of execution within a
+</div></section><section class="qa" id="q4-3" data-sec="q4-3" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5–10<small>marks</small></span><span class="qt">Explain thread programming. Mention its issues.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>thread</li><li>shared memory</li><li>synchronization</li><li>deadlock</li><li>race condition</li><li>Aneka thread model</li></ul></div><p><strong>Thread</strong> = lightweight unit of execution within a
 process sharing memory. <strong>Thread programming</strong> = programmer
 explicitly creates, starts, synchronizes and joins threads to run code
 concurrently (Java Thread, pthreads, Aneka thread model for distributed
@@ -65,11 +63,9 @@ Blocked/Waiting → Terminated. <strong>Issues:</strong> race conditions,
 semaphores, monitors), context-switch overhead, hard debugging; bounded
 by single machine's memory. <strong>Aneka Thread Model:</strong> local
 thread API extended so threads run on remote nodes transparently.</p>
-<hr />
-<h2
-id="a44-510-explain-task-programming-and-task-computing-categories">A4.4
-[5–10] Explain task programming and task computing categories.</h2>
-<p><strong>Task</strong> = independent unit of work with defined
+</div></section><section class="qa" id="q4-4" data-sec="q4-4" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5–10<small>marks</small></span><span class="qt">Explain task programming and task computing categories.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>unit of work</li><li>scheduler</li><li>HPC</li><li>HTC</li><li>MTC</li><li>bag-of-tasks</li><li>workflow DAG</li></ul></div><p><strong>Task</strong> = independent unit of work with defined
 input/output, scheduled by runtime onto available resources; programmer
 does not manage threads. <strong>Categories:</strong>
 <strong>HPC</strong> (tightly coupled, short), <strong>HTC</strong>
@@ -78,11 +74,9 @@ dependent tasks). <strong>Models:</strong> bag-of-tasks, workflows
 (DAG), parameter sweep. <strong>Tools:</strong> Aneka Task model,
 Condor, Globus, Pegasus. <strong>Features:</strong> independent,
 coarse-grained, scheduler-driven, fault tolerant by re-running.</p>
-<hr />
-<h2
-id="a45-10-compare-thread-task-and-mapreduce-programming-models">A4.5
-[10] Compare Thread, Task and MapReduce programming models.</h2>
-<div class="tw"><table>
+</div></section><section class="qa" id="q4-5" data-sec="q4-5" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">10<small>marks</small></span><span class="qt">Compare Thread, Task and MapReduce programming models.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>abstraction level</li><li>memory model</li><li>granularity</li><li>fault tolerance</li><li>scalability</li></ul></div><div class="tw"><table>
 <thead>
 <tr>
 <th></th>
@@ -148,11 +142,9 @@ id="a45-10-compare-thread-task-and-mapreduce-programming-models">A4.5
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2
-id="a46-510-explain-enterprise-batch-processing-using-mapreduce">A4.6
-[5–10] Explain enterprise batch processing using MapReduce.</h2>
-<p><strong>Batch processing</strong> = non-interactive processing of
+</div></section><section class="qa" id="q4-6" data-sec="q4-6" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5–10<small>marks</small></span><span class="qt">Explain enterprise batch processing using MapReduce.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>batch</li><li>ETL</li><li>commodity cluster</li><li>HDFS</li><li>chained jobs</li><li>fault tolerance</li><li>latency</li></ul></div><p><strong>Batch processing</strong> = non-interactive processing of
 large data volumes on schedule (billing, payroll, ETL, log/sales
 reports). <strong>Why MapReduce:</strong> linear scalability on
 commodity clusters, fault tolerance, handles unstructured data, simple
@@ -163,38 +155,20 @@ Amazon EMR, Aneka MapReduce. <strong>Examples:</strong> web-log
 analysis, ETL, fraud detection, recommendation, indexing.
 <strong>Limitations:</strong> latency; not for real-time (use streaming
 engines).</p>
-<hr />
-<h2 id="a47-5-short-notes-hadoop--hdfs">A4.7 [5] Short notes: Hadoop /
-HDFS.</h2>
-<p><strong>Hadoop</strong> = open-source framework for distributed
+</div></section><section class="qa" id="q4-7" data-sec="q4-7" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Short notes: Hadoop / HDFS.</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>HDFS</li><li>NameNode</li><li>DataNode</li><li>blocks</li><li>replication 3</li><li>MapReduce</li><li>YARN</li></ul></div><p><strong>Hadoop</strong> = open-source framework for distributed
 storage (<strong>HDFS</strong>) and processing
 (<strong>MapReduce</strong>) of big data on commodity clusters.
 <strong>HDFS:</strong> NameNode (metadata) + DataNodes (blocks, default
 128 MB, replicated ×3). <strong>MapReduce:</strong>
 JobTracker/TaskTracker (YARN in v2). Ecosystem: Hive, Pig, HBase, Sqoop,
 Oozie, Spark.</p>
-<hr />
-<h2
-id="a48-5-write-a-mapreduce-solution-for-another-problem-inverted-index--max-temperature">A4.8
-[5] Write a MapReduce solution for another problem (inverted index / max
-temperature).</h2>
-<p><strong>Max temperature per year:</strong> Map: for each record emit
+</div></section><section class="qa" id="q4-8" data-sec="q4-8" data-rep="0"><button class="qh" aria-expanded="false">
+<span class="mk">5<small>marks</small></span><span class="qt">Write a MapReduce solution for another problem (inverted index / max temperature).</span></button><div class="tags"><span class="yr pred">Predicted</span></div>
+<div class="ans"><div class="kw"><span class="cl">Keywords the answer must contain</span><ul><li>map emits key-value</li><li>shuffle groups by key</li><li>reduce aggregates</li><li>combiner</li></ul></div><p><strong>Max temperature per year:</strong> Map: for each record emit
 (year, temp). Reduce: for each year take max(temps). Combiner can also
 take max locally. <strong>Inverted index:</strong> Map emits (word,
 docID); Reduce collects list of docIDs per word.</p>
-<div class="pager"><a href="answers_unit_03_virtualization.html"><small>Previous</small>Answers · Unit 3</a><a href="answers_unit_05_cloud_security.html" style="text-align:right"><small>Next</small>Answers · Unit 5</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+</div></section><div class="pager"><a href="unit_04_programming_models.html"><small>Previous</small>Unit 4 notes</a><a class="r" href="unit_05_cloud_security.html"><small>Next</small>Unit 5 · Cloud Security</a></div></article></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

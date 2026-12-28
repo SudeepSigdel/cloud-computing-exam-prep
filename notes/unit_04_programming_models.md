@@ -1,15 +1,19 @@
-# Unit 4 — Cloud Programming Models (12 hrs) ⭐⭐⭐
-
 > Heaviest unit (12 hrs). **MapReduce** is near-certain; know the word-count example with all phases, parallel efficiency, and the Thread vs Task vs MapReduce comparison. Source: Buyya et al., *Mastering Cloud Computing*.
 
----
+## 4.1 Why Parallel Programming in the Cloud? | basic
 
-## 4.1 Why Parallel Programming in the Cloud? ⭐
+> [!PLAIN] Many machines only help if the work is split into pieces.
+
+> [!KEY] Three ways to split work, low to high level: ==threads, tasks, MapReduce==.
+
 Cloud offers **many processors/VMs**. To exploit them, applications must be split into **concurrent units of work**. Three abstractions, from low- to high-level: **Threads → Tasks → MapReduce**.
 
----
+## 4.2 Thread Programming | must
 
-## 4.2 Thread Programming ⭐⭐⭐
+> [!PLAIN] You manage the workers yourself: create them, coordinate them, stop them.
+
+> [!KEY] A thread is the ==smallest unit of execution in a process and shares its memory==; the programmer handles synchronization.
+
 **Thread** = smallest unit of execution inside a **process**; threads of a process **share memory** (heap, code, data) but have own stack/registers.
 
 **Thread programming:** the programmer **explicitly creates, starts, synchronizes and terminates threads** to achieve concurrency (Java `Thread`, POSIX pthreads, .NET `Thread`). In cloud (Aneka): *Aneka Thread Model* runs "distributed threads" on remote nodes.
@@ -20,9 +24,12 @@ Cloud offers **many processors/VMs**. To exploit them, applications must be spli
 
 **Pros:** fine-grained control, efficient in shared memory. **Cons:** hard to write/debug, programmer handles all synchronization, does not scale naturally across machines.
 
----
+## 4.3 Task Programming | must
 
-## 4.3 Task Programming ⭐⭐⭐
+> [!PLAIN] You describe jobs; the system decides who runs them and when.
+
+> [!KEY] A task is an ==independent unit of work placed by a scheduler==: HPC, HTC or MTC.
+
 **Task** = a **unit of work** (a piece of code/program with input and output) that can be **scheduled independently**. The programmer defines the tasks; a **runtime/scheduler** decides where and when to execute them (no explicit thread management).
 
 **Task computing categories:**
@@ -36,9 +43,12 @@ Cloud offers **many processors/VMs**. To exploit them, applications must be spli
 **Frameworks:** Aneka Task Programming Model, Condor, Globus, Pegasus.
 **Characteristics:** independent execution, scheduling by middleware, fault tolerance (re-run failed task), coarse-grained.
 
----
+## 4.4 MapReduce Programming | must
 
-## 4.4 MapReduce Programming ⭐⭐⭐
+> [!PLAIN] Many workers each count their own part, then results are added up by key.
+
+> [!KEY] MapReduce processes large data in parallel with ==map(k1,v1) → list(k2,v2)== and ==reduce(k2,list(v2)) → list(v3)==.
+
 **Definition:** A **programming model + runtime (Google, 2004)** for processing **very large data sets in parallel** on a cluster of commodity machines. The programmer writes only two functions — **Map** and **Reduce**; the framework handles partitioning, scheduling, fault tolerance and communication.
 
 **Functions:**
@@ -73,9 +83,12 @@ map(String key, String value):          reduce(String word, Iterator counts):
 **Implementations:** **Hadoop**, Google MapReduce, Aneka MapReduce, Amazon EMR, Azure HDInsight.
 **Limitations:** batch-oriented, not suitable for iterative/interactive/low-latency jobs, disk I/O heavy (Spark improves).
 
----
+## 4.5 Parallel Efficiency of MapReduce | must
 
-## 4.5 Parallel Efficiency of MapReduce ⭐⭐⭐
+> [!PLAIN] Ten machines are rarely ten times faster. This measures how close you get.
+
+> [!KEY] ==Speedup S = T₁ / Tₚ; efficiency E = S / p.==
+
 Measures how well adding nodes speeds up a job.
 
 - **Speedup** S(p) = T₁ / Tₚ (time on 1 processor ÷ time on p processors)
@@ -87,9 +100,12 @@ Measures how well adding nodes speeds up a job.
 **Factors reducing efficiency in MapReduce:** (1) **Shuffle/communication overhead** (network) (2) **Stragglers / load imbalance / data skew** (3) **Serial parts** — job setup, final merge, single reducer (4) **Task start-up / scheduling overhead** for small tasks (5) **Disk I/O** between phases (6) **Fault recovery** re-execution (7) Too many/few tasks vs slots.
 **Improvements:** combiners, good partitioner, data locality, speculative execution, right number of map/reduce tasks, compress intermediate data, large input splits.
 
----
+## 4.6 Enterprise Batch Processing Using MapReduce | imp
 
-## 4.6 Enterprise Batch Processing Using MapReduce ⭐⭐
+> [!PLAIN] Large jobs run in bulk on a schedule, like nightly reports.
+
+> [!KEY] Batch processing is ==non-interactive bulk processing==; MapReduce fits because it is scalable and fault tolerant.
+
 **Batch processing:** running large volumes of data **non-interactively, in bulk, on schedule** (nightly) — payroll, billing, ETL, log analysis, reports, data warehouse loading.
 
 **Why MapReduce fits:** scales on commodity clusters, fault tolerant, handles huge **unstructured/semi-structured** data, simple model, low cost, high throughput.
@@ -98,9 +114,12 @@ Measures how well adding nodes speeds up a job.
 **Tools:** Hadoop, Hive/Pig (SQL-like over MR), Oozie (job workflow), Sqoop (import RDBMS), Amazon EMR.
 **Limits:** latency (not real-time), complexity for multi-step jobs.
 
----
+## 4.7 Comparison: Thread vs Task vs MapReduce | must
 
-## 4.7 Comparison: Thread vs Task vs MapReduce ⭐⭐⭐
+> [!PLAIN] The three programming models side by side.
+
+> [!KEY] Thread is ==low level, shared memory==; task is ==independent jobs==; MapReduce is ==data parallel and automatic==.
+
 | Aspect | **Thread** | **Task** | **MapReduce** |
 |---|---|---|---|
 | Abstraction level | Low (execution unit) | Medium (unit of work) | High (data-parallel model) |
@@ -113,3 +132,15 @@ Measures how well adding nodes speeds up a job.
 | Difficulty | Hardest | Moderate | Easiest |
 | Best for | Concurrency in one node | Scientific workflows, bag of tasks | Big-data batch analytics |
 | Examples | Java threads, Aneka threads | Aneka tasks, Condor | Hadoop, Aneka MapReduce |
+
+## Which is which | must
+
+> [!PLAIN] The pairs in this unit that are easiest to swap by mistake. Cover the middle columns and test yourself.
+
+| Don't mix up | First one is | Second one is | Quick test |
+|---|---|---|---|
+| **Thread** / **Task** | You manage execution | A scheduler manages it | Who decides where it runs? |
+| **HPC** / **HTC** / **MTC** | HPC: tightly coupled, short | HTC: long bag of tasks; MTC: many small linked tasks | Coupled, long or many? |
+| **Map** / **Reduce** | Emits key-value pairs | Combines all values of one key | Splitting or summing? |
+| **Combiner** / **Reducer** | Local mini-sum on one mapper | Final sum across all mappers | Before or after shuffle? |
+| **Speedup** / **Efficiency** | How many times faster | Speedup divided by processors | Did you divide by p? |

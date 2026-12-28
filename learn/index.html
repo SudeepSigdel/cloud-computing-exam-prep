@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start learning · Cloud Computing</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/learn.css"></head>
+<body class="app u0" data-page="learn" data-root="../" data-title="Start learning">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../learn/index.html" class="on">Start learning (short lessons)</a><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_intro_cloud.html" class=""><i class="dot">1</i>Introduction</a><a href="../pages/unit_02_architecture.html" class=""><i class="dot">2</i>Architecture</a><a href="../pages/unit_03_virtualization.html" class=""><i class="dot">3</i>Virtualization</a><a href="../pages/unit_04_programming_models.html" class=""><i class="dot">4</i>Programming Models</a><a href="../pages/unit_05_cloud_security.html" class=""><i class="dot">5</i>Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class=""><i class="dot">6</i>Platforms &amp; Applications</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Exam analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class=""><div class="doc"><article><div class="lrn">
+<section id="start">
+<h1>Start learning</h1>
+<p class="lede">Fifteen short lessons in a sensible order. Each one gives you the big idea, a real-life comparison, a figure to remember, a memory hook and two quick checks. Do one, and the next one makes sense.</p>
+
+<button class="go main" id="resume" hidden style="width:100%;margin-bottom:12px"><b id="resumeT"></b><span id="resumeS"></span></button>
+
+<div class="startbox"><h3>What do you want to learn?</h3><p class="hint">Type a topic (for example hypervisor, MapReduce, SaaS, security, Azure) and press Enter to jump straight to it.</p>
+<div class="finder"><input id="find" type="text" placeholder="Type a topic..." autocomplete="off" aria-label="Topic"><div class="sugg" id="sugg"></div></div></div>
+
+<div class="goes">
+<button class="go main" id="beginAll"><b>Start from the beginning</b><span>Recommended. All 15 lessons, about 1.5 hours.</span></button>
+<button class="go" id="beginFast"><b>Fast track: must-know only</b><span>7 lessons that cover the most likely exam questions.</span></button>
+</div>
+
+<h3 style="margin:26px 0 0">Or pick any lesson <small style="color:var(--faint);font-weight:400" id="statline"></small></h3>
+<div class="map" id="map"></div>
+<p style="margin-top:18px"><button class="ibtn" id="reset">Reset my progress</button></p>
+</section>
+
+<section id="lesson" hidden>
+<div class="prog"><div class="row2"><button class="ibtn" id="home">All lessons</button><div class="bar2"><i id="pbar"></i></div><span id="ptxt"></span></div><div class="dots" id="dots"></div></div>
+<div id="body">
+<div class="ltop" id="ltop"></div><h2 class="lt" id="ltitle"></h2>
+<div class="blk"><div class="lab">The big idea</div><div class="big" id="big"></div></div>
+<div class="blk"><div class="analogy" id="analogy"></div></div>
+<div class="blk"><div class="lab">Figure to remember</div><div class="figure" id="visual"></div></div>
+<div class="blk remember"><div class="lab">Lock it in</div><div id="remember"></div></div>
+<div class="blk chk"><div class="lab">Check yourself</div><div id="checks"></div><div class="done-banner" id="banner">Lesson learned. Move on when you are ready.</div></div>
+<div class="blk"><div class="exam" id="exam"></div></div>
+<div class="nav2"><button class="btn" id="prev">← Previous</button><a class="btn" id="deep" href="#">Full notes for this topic</a><span class="sp"></span><button class="btn primary" id="next">Next lesson →</button></div>
+</div>
+<div id="finish" class="finish" hidden><h2>Nicely done</h2><p id="finMsg"></p>
+<p><a class="btn primary" href="../quiz/quiz.html">Take the full quiz</a> <a class="btn" href="../pages/02_cheat_sheet.html">Open the cheat sheet</a> <button class="btn" id="home2">Back to all lessons</button></p></div>
+</section></div></article></div></main>
+<script src="../assets/search.js"></script><script src="lessons.js"></script><script src="../assets/learn.js"></script><script src="../assets/app.js"></script></body></html>

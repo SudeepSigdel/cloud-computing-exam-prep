@@ -1,22 +1,38 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unit 6 · Cloud Platforms and Applications — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="on">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1
-id="unit-6--cloud-platforms-and-applications-12-hrs-starstarstar">Unit 6
-— Cloud Platforms and Applications (12 hrs) <span class="pri p3">Must-know</span></h1>
-<blockquote>
+<title>Unit 6 Platforms &amp; Applications · Cloud Computing</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u6" data-page="unit_06_platforms_applications" data-root="../" data-title="Unit 6 Platforms &amp; Applications">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../learn/index.html" class="">Start learning (short lessons)</a><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_intro_cloud.html" class=""><i class="dot">1</i>Introduction</a><a href="../pages/unit_02_architecture.html" class=""><i class="dot">2</i>Architecture</a><a href="../pages/unit_03_virtualization.html" class=""><i class="dot">3</i>Virtualization</a><a href="../pages/unit_04_programming_models.html" class=""><i class="dot">4</i>Programming Models</a><a href="../pages/unit_05_cloud_security.html" class=""><i class="dot">5</i>Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="on"><i class="dot">6</i>Platforms &amp; Applications</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Exam analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_06_platforms_applications.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_06_platforms_applications.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 6 · 12 hours</span><h1>Cloud Platforms and Applications</h1>
+<p>Focus on: Web services, App Engine, Azure, Aneka, applications.</p>
+<div class="modes"><div class="seg" role="group" aria-label="Reading mode">
+<button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
+<label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
+</div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><blockquote>
 <p>Frequent: <strong>Google App Engine, Windows Azure, Aneka</strong>
 architecture/features, <strong>web services</strong> (SOAP vs REST),
 applications (scientific, business, consumer).</p>
 </blockquote>
-<hr />
-<h2 id="61-web-services-starstarstar">6.1 Web Services <span class="pri p3">Must-know</span></h2>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#6-1-web-services">6.1 Web Services</a></td><td>Programs talking to other programs over the web in an agreed format.</td><td>Must know</td></tr><tr><td><a href="#6-2-google-app-engine">6.2 Google App Engine</a></td><td>Google runs your web app and scales it; you only write the code.</td><td>Must know</td></tr><tr><td><a href="#6-3-microsoft-azure-platform">6.3 Microsoft Azure Platform</a></td><td>Microsoft's cloud: machines, platforms and software in one place.</td><td>Must know</td></tr><tr><td><a href="#6-4-aneka">6.4 Aneka</a></td><td>A .NET toolkit that turns your own or rented machines into a cloud platform.</td><td>Must know</td></tr><tr><td><a href="#6-5-comparison-gae-vs-azure-vs-aneka">6.5 Comparison: GAE vs Azure vs Aneka</a></td><td>The three platforms side by side.</td><td>Important</td></tr><tr><td><a href="#6-6-open-challenges">6.6 Open Challenges</a></td><td>Problems the cloud has not fully solved yet.</td><td>Important</td></tr><tr><td><a href="#6-7-scientific-applications">6.7 Scientific Applications</a></td><td>How researchers use rented computing power.</td><td>Important</td></tr><tr><td><a href="#6-8-business-and-consumer-applications">6.8 Business and Consumer Applications</a></td><td>Cloud services used by companies and by ordinary people.</td><td>Important</td></tr></tbody></table></div></details><section class="topic must" id="6-1-web-services" data-sec="6-1-web-services"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.1 Web Services</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Programs talking to other programs over the web in an agreed
+format.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>A web service is <mark>software reached over standard Internet
+protocols with a machine-readable interface</mark> (SOAP, WSDL, UDDI, or
+REST).</p>
+</div>
+
 <p><strong>Definition:</strong> A <strong>web service</strong> is a
 <strong>software component accessible over the network via standard
 Internet protocols</strong> (HTTP) with machine-readable interface,
@@ -49,11 +65,8 @@ regardless of platform/language.</p>
 </tr>
 </tbody>
 </table></div>
-<pre class="mermaid">flowchart LR
-    P[&quot;Provider&quot;] -- &quot;publish WSDL&quot; --&gt; U[&quot;UDDI registry&quot;]
-    C[&quot;Consumer&quot;] -- &quot;find&quot; --&gt; U
-    C -- &quot;SOAP request over HTTP&quot; --&gt; P
-    P -- &quot;SOAP response&quot; --&gt; C</pre>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;    P["Provider"] -- "publish WSDL" --&gt; U["UDDI registry"]&#10;    C["Consumer"] -- "find" --&gt; U&#10;    C -- "SOAP request over HTTP" --&gt; P&#10;    P -- "SOAP response" --&gt; C</pre></figure>
+
 <p><strong>SOAP vs REST:</strong></p>
 <div class="tw"><table>
 <thead>
@@ -98,9 +111,17 @@ regardless of platform/language.</p>
 </table></div>
 <p><strong>Role in cloud:</strong> cloud services (S3, Azure) exposed as
 web services/REST APIs; basis of SOA &amp; mash-ups.</p>
-<hr />
-<h2 id="62-google-app-engine-gae-starstarstar">6.2 Google App Engine
-(GAE) <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="6-2-google-app-engine" data-sec="6-2-google-app-engine"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.2 Google App Engine</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Google runs your web app and scales it; you only write the code.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>App Engine is Google's <mark>PaaS for scalable web
+applications</mark>, running them in a sandbox.</p>
+</div>
+
 <p><strong>What:</strong> Google's <strong>PaaS</strong> to build and
 host <strong>scalable web applications</strong> on Google's
 infrastructure; no server management; <strong>auto-scaling</strong>; pay
@@ -125,12 +146,18 @@ SDK for local testing.</li>
 <strong>Cons:</strong> <strong>vendor lock-in</strong>, sandbox
 restrictions, limited control.</li>
 </ul>
-<pre class="mermaid">flowchart LR
-    U[&quot;Users&quot;] --&gt; FE[&quot;Google front end / load balancer&quot;] --&gt; A[&quot;App instances (sandbox)&quot;]
-    A --&gt; D[(&quot;Datastore&quot;)] &amp; M[&quot;Memcache&quot;] &amp; Q[&quot;Task queue&quot;]</pre>
-<hr />
-<h2 id="63-microsoft-azure-platform-starstarstar">6.3 Microsoft Azure
-Platform <span class="pri p3">Must-know</span></h2>
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;    U["Users"] --&gt; FE["Google front end / load balancer"] --&gt; A["App instances (sandbox)"]&#10;    A --&gt; D[("Datastore")] &amp; M["Memcache"] &amp; Q["Task queue"]</pre></figure>
+</section><section class="topic must" id="6-3-microsoft-azure-platform" data-sec="6-3-microsoft-azure-platform"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.3 Microsoft Azure Platform</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Microsoft's cloud: machines, platforms and software in one place.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Azure offers <mark>IaaS, PaaS and SaaS</mark>; classic core: compute
+roles, storage, SQL database, Fabric Controller.</p>
+</div>
+
 <p><strong>What:</strong> Microsoft's cloud platform providing
 <strong>IaaS + PaaS + SaaS</strong> via global data centres.
 <strong>Core components (classic Windows Azure):</strong></p>
@@ -184,8 +211,19 @@ Disk</td>
 (Azure Stack); auto-scale; high availability (SLA); global reach.
 <strong>Role model:</strong> Web role ↔︎ queue ↔︎ Worker role = typical
 decoupled design.</p>
-<hr />
-<h2 id="64-aneka-starstarstar">6.4 Aneka <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="6-4-aneka" data-sec="6-4-aneka"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.4 Aneka</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>A .NET toolkit that turns your own or rented machines into a cloud
+platform.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Aneka is a <mark>.NET PaaS framework</mark> supporting <mark>thread,
+task and MapReduce</mark> models on private, public or hybrid
+clouds.</p>
+</div>
+
 <p><strong>What:</strong> <strong>Aneka</strong> (Manjrasoft, University
 of Melbourne — Buyya) is a <strong>.NET-based PaaS / cloud application
 development framework</strong> that lets you build and deploy
@@ -197,11 +235,8 @@ provisioning</strong>, <strong>SLA/QoS-based scheduling &amp;
 accounting</strong>, runs on desktops, clusters, data centres and public
 clouds (Amazon, Azure) — <strong>cloud bursting</strong>.</p>
 <p><strong>Architecture (three layers):</strong></p>
-<pre class="mermaid">flowchart TB
-    A[&quot;Application development &amp; management layer — SDK, APIs, Management Studio/Console&quot;]
-    B[&quot;Middleware (PaaS) layer — Container, Scheduling, Execution, Storage, Accounting, Reservation, Security services&quot;]
-    C[&quot;Infrastructure layer — physical/virtual machines (desktop grid, cluster, public cloud)&quot;]
-    A --&gt; B --&gt; C</pre>
+<figure class="fig"><pre class="mermaid">flowchart TB&#10;    A["Application development &amp; management layer — SDK, APIs, Management Studio/Console"]&#10;    B["Middleware (PaaS) layer — Container, Scheduling, Execution, Storage, Accounting, Reservation, Security services"]&#10;    C["Infrastructure layer — physical/virtual machines (desktop grid, cluster, public cloud)"]&#10;    A --&gt; B --&gt; C</pre></figure>
+
 <ul>
 <li><strong>Container</strong> = Aneka's runtime hosted on each node,
 runs services. <strong>Master</strong> (scheduling, management) and
@@ -213,9 +248,17 @@ scheduling &amp; execution per programming model.</li>
 </ul>
 <p><strong>Use:</strong> scientific computing, enterprise batch,
 bioinformatics, finance.</p>
-<hr />
-<h2 id="65-comparison-gae-vs-azure-vs-aneka-starstar">6.5 Comparison:
-GAE vs Azure vs Aneka <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="6-5-comparison-gae-vs-azure-vs-aneka" data-sec="6-5-comparison-gae-vs-azure-vs-aneka"><div class="tags"><span class="pri p2">Important</span></div><h2>6.5 Comparison: GAE vs Azure vs Aneka</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The three platforms side by side.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>App Engine is pure PaaS, Azure does all three, Aneka is a
+framework you can run on your own machines.</mark></p>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -264,8 +307,17 @@ GAE vs Azure vs Aneka <span class="pri p2">Important</span></h2>
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2 id="66-open-challenges-starstar">6.6 Open Challenges <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="6-6-open-challenges" data-sec="6-6-open-challenges"><div class="tags"><span class="pri p2">Important</span></div><h2>6.6 Open Challenges</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Problems the cloud has not fully solved yet.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Interoperability, security, SLAs, performance, energy, data
+movement and billing.</mark></p>
+</div>
+
 <ul>
 <li><strong>Cloud interoperability &amp; standards</strong>
 (portability, lock-in)</li>
@@ -284,9 +336,17 @@ management</strong> and scheduling</li>
 <li>Emerging: <strong>edge/fog computing, serverless, multi-cloud,
 containers</strong>.</li>
 </ul>
-<hr />
-<h2 id="67-scientific-applications-starstar">6.7 Scientific Applications
-<span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="6-7-scientific-applications" data-sec="6-7-scientific-applications"><div class="tags"><span class="pri p2">Important</span></div><h2>6.7 Scientific Applications</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How researchers use rented computing power.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Used in <mark>bioinformatics, healthcare, geoscience and
+astronomy</mark> for large, bursty computations.</p>
+</div>
+
 <ul>
 <li><strong>Healthcare/ bioinformatics:</strong> gene sequencing, drug
 discovery, medical imaging (ECG analysis, protein folding).</li>
@@ -301,8 +361,17 @@ simulations, cheap storage, <strong>collaboration</strong>,
 reproducibility, workflow engines (Pegasus, Kepler), HTC/MTC
 models.</li>
 </ul>
-<h2 id="68-business-and-consumer-applications-starstar">6.8 Business and
-Consumer Applications <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="6-8-business-and-consumer-applications" data-sec="6-8-business-and-consumer-applications"><div class="tags"><span class="pri p2">Important</span></div><h2>6.8 Business and Consumer Applications</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Cloud services used by companies and by ordinary people.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Business: <mark>CRM, ERP, productivity</mark>. Consumer: <mark>social
+media, email, storage, streaming</mark>.</p>
+</div>
+
 <p><strong>Business:</strong> <strong>CRM</strong> (Salesforce),
 <strong>ERP</strong> (SAP/Oracle Cloud, NetSuite),
 <strong>Productivity</strong> (Office 365, Google Workspace),
@@ -319,19 +388,54 @@ Consumer Applications <span class="pri p2">Important</span></h2>
 <strong>e-learning</strong>, <strong>mobile apps</strong> back-ends.
 <strong>Benefits:</strong> accessibility, low cost, no installation,
 automatic updates, collaboration.</p>
-<div class="pager"><a href="unit_05_cloud_security.html"><small>Previous</small>Unit 5 · Cloud Security</a><a href="answers_unit_01_intro_cloud.html" style="text-align:right"><small>Next</small>Answers · Unit 1</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SOAP</strong> / <strong>REST</strong></td>
+<td>Protocol, XML only, WSDL</td>
+<td>Style, usually JSON, HTTP verbs</td>
+<td>Heavy contract or light URLs?</td>
+</tr>
+<tr>
+<td><strong>WSDL</strong> / <strong>UDDI</strong></td>
+<td>Describes a service</td>
+<td>Registry to find services</td>
+<td>Manual or phone book?</td>
+</tr>
+<tr>
+<td><strong>Web role</strong> / <strong>Worker role</strong></td>
+<td>Front end, handles requests</td>
+<td>Background processing</td>
+<td>Does a user talk to it?</td>
+</tr>
+<tr>
+<td><strong>Blob</strong> / <strong>Table</strong> /
+<strong>Queue</strong></td>
+<td>Blob: files</td>
+<td>Table: NoSQL rows; Queue: messages</td>
+<td>File, record or message?</td>
+</tr>
+<tr>
+<td><strong>App Engine</strong> / <strong>Aneka</strong></td>
+<td>Google hosts it</td>
+<td>You deploy it where you like</td>
+<td>Whose machines?</td>
+</tr>
+</tbody>
+</table></div>
+</section><div class="pager"><a href="unit_05_cloud_security.html"><small>Previous</small>Unit 5 · Cloud Security</a><a class="r" href="answers_unit_06_platforms_applications.html"><small>Next</small>Unit 6 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>

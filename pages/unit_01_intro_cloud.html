@@ -1,22 +1,38 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unit 1 · Introduction to Cloud Computing — Introduction to Cloud Computing</title><link rel="stylesheet" href="../assets/site.css"><script>(function(){var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
-window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab()};
-function lab(){var b=document.getElementById('tbtn');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-addEventListener('DOMContentLoaded',lab)})();</script></head><body>
-<header class="top"><button class="ibtn menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · Exam preparation</small></a><span class="sp"></span>
-<button class="ibtn" id="tbtn" onclick="toggleTheme()">Dark mode</button></header>
-<nav class="side"><a href="../index.html" class="">Overview</a><h4>Start here</h4><a href="../pages/00_analysis.html" class="">Analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><h4>Study notes</h4><a href="../pages/unit_01_intro_cloud.html" class="on">Unit 1 · Introduction to Cloud Computing</a><a href="../pages/unit_02_architecture.html" class="">Unit 2 · Cloud Computing Architecture</a><a href="../pages/unit_03_virtualization.html" class="">Unit 3 · Cloud Virtualization Technology</a><a href="../pages/unit_04_programming_models.html" class="">Unit 4 · Cloud Programming Models</a><a href="../pages/unit_05_cloud_security.html" class="">Unit 5 · Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class="">Unit 6 · Cloud Platforms and Applications</a><h4>Model answers</h4><a href="../pages/answers_unit_01_intro_cloud.html" class="">Answers · Unit 1</a><a href="../pages/answers_unit_02_architecture.html" class="">Answers · Unit 2</a><a href="../pages/answers_unit_03_virtualization.html" class="">Answers · Unit 3</a><a href="../pages/answers_unit_04_programming_models.html" class="">Answers · Unit 4</a><a href="../pages/answers_unit_05_cloud_security.html" class="">Answers · Unit 5</a><a href="../pages/answers_unit_06_platforms_applications.html" class="">Answers · Unit 6</a><h4>Revision</h4><a href="../pages/02_cheat_sheet.html" class="">Cheat sheet</a><a href="../pages/short_questions.html" class="">Short questions</a><a href="../pages/flashcards.html" class="">Flashcards</a><h4>Practice</h4><a href="../quiz/quiz.html" class="">Multiple-choice quiz</a><a href="../STUDY_GUIDE.html">Complete guide (single page)</a><a href="../STUDY_GUIDE.pdf">Complete guide (PDF)</a></nav>
-<main class="has-toc"><div class="doc"><article><h1 id="unit-1--introduction-to-cloud-computing-6-hrs-starstarstar">Unit
-1 — Introduction to Cloud Computing (6 hrs) <span class="pri p3">Must-know</span></h1>
-<blockquote>
+<title>Unit 1 Introduction · Cloud Computing</title><script>(function(){var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';
+d.style.setProperty('--fs',(localStorage.getItem('adb:fs')||17)+'px');})();</script><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="app u1" data-page="unit_01_intro_cloud" data-root="../" data-title="Unit 1 Introduction">
+<header class="top"><button class="ibtn menu" data-act="menu">Menu</button>
+<a class="brand" href="../index.html">Cloud Computing<small>CSC481 · TU CSIT VIII</small></a><span class="sp"></span>
+<div class="search"><input id="q" type="search" placeholder="Search notes  ( / )" autocomplete="off" aria-label="Search"><div id="qr" hidden></div></div>
+<button class="ibtn" data-act="smaller" title="Smaller text">A−</button><button class="ibtn" data-act="bigger" title="Bigger text">A+</button>
+<button class="ibtn" data-act="theme" title="Light or dark">◐</button></header>
+<nav class="side"><a href="../learn/index.html" class="">Start learning (short lessons)</a><a href="../index.html" class="">Home</a><h4>Units (notes and questions)</h4><a href="../pages/unit_01_intro_cloud.html" class="on"><i class="dot">1</i>Introduction</a><a href="../pages/unit_02_architecture.html" class=""><i class="dot">2</i>Architecture</a><a href="../pages/unit_03_virtualization.html" class=""><i class="dot">3</i>Virtualization</a><a href="../pages/unit_04_programming_models.html" class=""><i class="dot">4</i>Programming Models</a><a href="../pages/unit_05_cloud_security.html" class=""><i class="dot">5</i>Cloud Security</a><a href="../pages/unit_06_platforms_applications.html" class=""><i class="dot">6</i>Platforms &amp; Applications</a><h4>After studying</h4><a href="../pages/02_cheat_sheet.html" class="two ">Revision sheet<small>Everything on one page</small></a><a href="../pages/flashcards.html" class="two ">Flashcards<small>Remember the terms</small></a><a href="../pages/short_questions.html" class="two ">Short questions<small>One-line answers</small></a><a href="../quiz/quiz.html" class="two ">Quiz<small>Multiple choice, scored</small></a><a href="../pages/my_notes.html" class="two ">My highlights<small>What you marked</small></a><h4>About the exam</h4><a href="../pages/00_analysis.html" class="">Exam analysis</a><a href="../pages/03_study_plan.html" class="">Study plan</a><a href="../pages/01_how_to_score_more.html" class="">How to score more</a><a href="../STUDY_GUIDE.html" class="">Printable full guide</a></nav>
+<main class="has-toc"><div class="doc"><article><nav class="tabs"><a href="unit_01_intro_cloud.html" class="on">1. Notes<small>Understand it</small></a><a href="answers_unit_01_intro_cloud.html" class="">2. Questions and answers<small>Practise it</small></a></nav><div class="hero"><span class="kicker">Unit 1 · 6 hours</span><h1>Introduction to Cloud Computing</h1>
+<p>Focus on: NIST definition, five characteristics, benefits and challenges, adoption.</p>
+<div class="modes"><div class="seg" role="group" aria-label="Reading mode">
+<button data-mode="learn">Learn</button><button data-mode="revise">Revise</button><button data-mode="recall">Recall test</button></div>
+<label class="chk"><input type="checkbox" id="onlymust"> Must-know only</label>
+</div>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div></div>
+<p class="help"><b>Learn</b> shows everything. <b>Revise</b> keeps the one-line summaries, tables, diagrams and memory hooks. <b>Recall test</b> hides key terms until you click them. Select any text to highlight it or attach a note.</p><blockquote>
 <p>Foundation unit. Definitions, characteristics, benefits/challenges
 and deployment/service types are asked almost every year in some
 form.</p>
 </blockquote>
-<hr />
-<h2 id="11-what-is-cloud-computing-starstarstar">1.1 What is Cloud
-Computing? <span class="pri p3">Must-know</span></h2>
+<details class="map" open><summary>What is in this unit</summary><div class="tw"><table><thead><tr><th>Topic</th><th>What it is about</th><th>Priority</th></tr></thead><tbody><tr><td><a href="#1-1-what-is-cloud-computing">1.1 What is Cloud Computing?</a></td><td>Renting computers over the Internet instead of buying your own, and paying for what you use.</td><td>Must know</td></tr><tr><td><a href="#1-2-evolution-of-cloud-computing">1.2 Evolution of Cloud Computing</a></td><td>How we went from one big shared computer to today's rented services.</td><td>Important</td></tr><tr><td><a href="#1-3-characteristics-of-cloud-computing">1.3 Characteristics of Cloud Computing</a></td><td>The five things a service must do to be called cloud.</td><td>Must know</td></tr><tr><td><a href="#1-4-types-of-cloud-deployment-and-cloud-services-service-ove">1.4 Types of Cloud (Deployment) and Cloud Services (Service) — overview</a></td><td>Two separate questions: what do you get (service), and who is it for (deployment)?</td><td>Must know</td></tr><tr><td><a href="#1-5-benefits-and-challenges">1.5 Benefits and Challenges</a></td><td>What you gain by using the cloud, and what worries come with it.</td><td>Must know</td></tr><tr><td><a href="#1-6-applications-of-cloud-computing">1.6 Applications of Cloud Computing</a></td><td>Everyday things that already run on the cloud.</td><td>Important</td></tr><tr><td><a href="#1-7-cloud-storage">1.7 Cloud Storage</a></td><td>Your files live on the provider's machines, with copies, and you reach them over the Internet.</td><td>Important</td></tr><tr><td><a href="#1-8-cloud-services-requirements">1.8 Cloud Services Requirements</a></td><td>The promises a cloud service has to keep.</td><td>Basics</td></tr><tr><td><a href="#1-9-cloud-and-dynamic-infrastructure">1.9 Cloud and Dynamic Infrastructure</a></td><td>Infrastructure that grows and shrinks by itself as the work changes.</td><td>Basics</td></tr><tr><td><a href="#1-10-cloud-adoption">1.10 Cloud Adoption</a></td><td>How an organisation actually moves to the cloud, step by step.</td><td>Important</td></tr><tr><td><a href="#1-11-cloud-vs-related-concepts">1.11 Cloud vs Related Concepts</a></td><td>Four names that sound alike: cluster, grid, utility and cloud.</td><td>Important</td></tr></tbody></table></div></details><section class="topic must" id="1-1-what-is-cloud-computing" data-sec="1-1-what-is-cloud-computing"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.1 What is Cloud Computing?</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Renting computers over the Internet instead of buying your own, and
+paying for what you use.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Cloud computing is <mark>on-demand network access to a shared pool of
+configurable resources</mark>, rapidly provisioned and released with
+minimal management effort.</p>
+</div>
+
 <p><strong>Simple idea:</strong> Instead of buying and running your own
 servers, you <strong>rent computing (servers, storage, software) over
 the Internet</strong> and pay only for what you use — like electricity
@@ -29,14 +45,20 @@ that can be <strong>rapidly provisioned and released with minimal
 management effort</strong> or service-provider interaction.</p>
 <p><strong>Key words to write:</strong> on-demand · shared pool ·
 Internet · pay-per-use · rapid provisioning · minimal management.</p>
-<hr />
-<h2 id="12-evolution-of-cloud-computing-starstar">1.2 Evolution of Cloud
-Computing <span class="pri p2">Important</span></h2>
-<pre class="mermaid">flowchart LR
-    A[&quot;1960s&lt;br/&gt;Mainframes&lt;br/&gt;Time-sharing&quot;] --&gt; B[&quot;1970s&lt;br/&gt;Virtual Machines&lt;br/&gt;(IBM VM/370)&quot;]
-    B --&gt; C[&quot;1990s&lt;br/&gt;Internet, Grid computing&lt;br/&gt;ASP / Utility computing&quot;]
-    C --&gt; D[&quot;2000s&lt;br/&gt;Web 2.0, SOA&lt;br/&gt;AWS (2006)&quot;]
-    D --&gt; E[&quot;2008+&lt;br/&gt;Cloud: Azure, GAE,&lt;br/&gt;SaaS/PaaS/IaaS&quot;]</pre>
+</section><section class="topic imp" id="1-2-evolution-of-cloud-computing" data-sec="1-2-evolution-of-cloud-computing"><div class="tags"><span class="pri p2">Important</span></div><h2>1.2 Evolution of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How we went from one big shared computer to today's rented
+services.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Mainframe → virtual machines → cluster and grid → utility
+computing → SOA and web → cloud.</mark></p>
+</div>
+
+<figure class="fig"><pre class="mermaid">flowchart LR&#10;    A["1960s&lt;br/&gt;Mainframes&lt;br/&gt;Time-sharing"] --&gt; B["1970s&lt;br/&gt;Virtual Machines&lt;br/&gt;(IBM VM/370)"]&#10;    B --&gt; C["1990s&lt;br/&gt;Internet, Grid computing&lt;br/&gt;ASP / Utility computing"]&#10;    C --&gt; D["2000s&lt;br/&gt;Web 2.0, SOA&lt;br/&gt;AWS (2006)"]&#10;    D --&gt; E["2008+&lt;br/&gt;Cloud: Azure, GAE,&lt;br/&gt;SaaS/PaaS/IaaS"]</pre></figure>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -85,10 +107,17 @@ Computing <span class="pri p2">Important</span></h2>
 </table></div>
 <p><strong>Distributed → Grid → Cloud:</strong> cloud = grid + utility
 billing + virtualization + easy self-service.</p>
-<hr />
-<h2
-id="13-characteristics-of-cloud-computing-starstarstar-nist-essential-5">1.3
-Characteristics of Cloud Computing <span class="pri p3">Must-know</span> (NIST essential 5)</h2>
+</section><section class="topic must" id="1-3-characteristics-of-cloud-computing" data-sec="1-3-characteristics-of-cloud-computing"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.3 Characteristics of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The five things a service must do to be called cloud.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>On-demand self-service, broad network access, resource pooling,
+rapid elasticity, measured service.</mark></p>
+</div>
+
 <ol type="1">
 <li><strong>On-demand self-service</strong> — user provisions resources
 (server time, storage) automatically, no human help from provider.</li>
@@ -105,11 +134,18 @@ monitored, controlled and billed.</li>
 <p><em>Extra:</em> agility, reliability/high availability, cost
 reduction, location independence, maintenance by provider, security,
 API/automation.</p>
-<hr />
-<h2
-id="14-types-of-cloud-deployment-and-cloud-services-service--overview-starstarstar">1.4
-Types of Cloud (Deployment) and Cloud Services (Service) — overview
-<span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="1-4-types-of-cloud-deployment-and-cloud-services-service-ove" data-sec="1-4-types-of-cloud-deployment-and-cloud-services-service-ove"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.4 Types of Cloud (Deployment) and Cloud Services (Service) — overview</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Two separate questions: what do you get (service), and who is it for
+(deployment)?</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Service models are <mark>IaaS, PaaS, SaaS</mark>; deployment models
+are <mark>public, private, community, hybrid</mark>.</p>
+</div>
+
 <p>Detail is in Unit 2. Quick table:</p>
 <div class="tw"><table>
 <thead>
@@ -167,9 +203,17 @@ Types of Cloud (Deployment) and Cloud Services (Service) — overview
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2 id="15-benefits-and-challenges-starstarstar">1.5 Benefits and
-Challenges <span class="pri p3">Must-know</span></h2>
+</section><section class="topic must" id="1-5-benefits-and-challenges" data-sec="1-5-benefits-and-challenges"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.5 Benefits and Challenges</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>What you gain by using the cloud, and what worries come with it.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Main benefit: <mark>no upfront cost and elastic scaling</mark>. Main
+challenges: <mark>security, lock-in and downtime</mark>.</p>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -214,9 +258,17 @@ providers</td>
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2 id="16-applications-of-cloud-computing-starstar">1.6 Applications of
-Cloud Computing <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="1-6-applications-of-cloud-computing" data-sec="1-6-applications-of-cloud-computing"><div class="tags"><span class="pri p2">Important</span></div><h2>1.6 Applications of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Everyday things that already run on the cloud.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Cloud is used for <mark>storage, email, app hosting, analytics,
+CRM/ERP, e-learning, health, banking and streaming</mark>.</p>
+</div>
+
 <ul>
 <li><strong>Storage &amp; backup</strong> (Google Drive, Dropbox,
 S3)</li>
@@ -230,8 +282,18 @@ Google Docs)</li>
 <li><strong>Gaming / video streaming</strong> (Netflix on AWS),
 <strong>IoT backends</strong>, <strong>disaster recovery</strong></li>
 </ul>
-<hr />
-<h2 id="17-cloud-storage-starstar">1.7 Cloud Storage <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="1-7-cloud-storage" data-sec="1-7-cloud-storage"><div class="tags"><span class="pri p2">Important</span></div><h2>1.7 Cloud Storage</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Your files live on the provider's machines, with copies, and you
+reach them over the Internet.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Cloud storage is <mark>data kept on provider-managed remote servers,
+replicated and billed by usage</mark>: object, block or file.</p>
+</div>
+
 <p><strong>Definition:</strong> Data stored on <strong>remote servers
 managed by a provider</strong>, accessed over the Internet, usually
 <strong>replicated across multiple machines/data centres</strong> and
@@ -266,9 +328,18 @@ billed by capacity/usage.</p>
 accessible, no hardware to buy. <strong>Concerns:</strong> security,
 privacy, latency, lock-in. <strong>Storage-as-a-Service (StaaS)</strong>
 = renting storage on demand.</p>
-<hr />
-<h2 id="18-cloud-services-requirements-star">1.8 Cloud Services
-Requirements <span class="pri p1">Good to know</span></h2>
+</section><section class="topic basic" id="1-8-cloud-services-requirements" data-sec="1-8-cloud-services-requirements"><div class="tags"><span class="pri p1">Basics</span></div><h2>1.8 Cloud Services Requirements</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The promises a cloud service has to keep.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>A cloud service must be <mark>scalable, available, secure, metered
+and self-service</mark>, with promises written in an
+<mark>SLA</mark>.</p>
+</div>
+
 <p>What a cloud service must provide: <strong>scalability</strong>,
 <strong>high availability / reliability</strong>, <strong>performance
 (SLA)</strong>, <strong>security &amp; privacy</strong>,
@@ -278,9 +349,18 @@ isolation</strong>, <strong>metering &amp; billing</strong>,
 management</strong>, <strong>compliance</strong>. <strong>SLA (Service
 Level Agreement):</strong> contract that states guaranteed availability
 (e.g., 99.9 %), performance and penalties.</p>
-<hr />
-<h2 id="19-cloud-and-dynamic-infrastructure-star">1.9 Cloud and Dynamic
-Infrastructure <span class="pri p1">Good to know</span></h2>
+</section><section class="topic basic" id="1-9-cloud-and-dynamic-infrastructure" data-sec="1-9-cloud-and-dynamic-infrastructure"><div class="tags"><span class="pri p1">Basics</span></div><h2>1.9 Cloud and Dynamic Infrastructure</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Infrastructure that grows and shrinks by itself as the work
+changes.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p>Dynamic infrastructure <mark>provisions and releases virtualized,
+pooled resources automatically by policy</mark>.</p>
+</div>
+
 <p><strong>Dynamic infrastructure</strong> = IT infrastructure that
 <strong>automatically adapts</strong> to changing workloads: resources
 are <strong>virtualized, pooled, provisioned/de-provisioned on
@@ -294,8 +374,17 @@ quicker response.</li>
 <li>Elements: virtualized servers/storage/network · resource pools ·
 monitoring · policy-driven automation · service catalogue.</li>
 </ul>
-<hr />
-<h2 id="110-cloud-adoption-starstar">1.10 Cloud Adoption <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="1-10-cloud-adoption" data-sec="1-10-cloud-adoption"><div class="tags"><span class="pri p2">Important</span></div><h2>1.10 Cloud Adoption</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>How an organisation actually moves to the cloud, step by step.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Assess → choose → plan → pilot → migrate → operate and
+optimize.</mark></p>
+</div>
+
 <p><strong>Steps / phases of adopting cloud:</strong></p>
 <ol type="1">
 <li><strong>Assess</strong> business needs, workloads, cost–benefit
@@ -315,9 +404,18 @@ costs, train staff.</li>
 integration, lock-in. <strong>Good first candidates:</strong> dev/test,
 backup, email, web apps. <strong>Keep on-premises (or private):</strong>
 highly sensitive/regulated data.</p>
-<hr />
-<h2 id="111-cloud-vs-related-concepts-starstar">1.11 Cloud vs Related
-Concepts <span class="pri p2">Important</span></h2>
+</section><section class="topic imp" id="1-11-cloud-vs-related-concepts" data-sec="1-11-cloud-vs-related-concepts"><div class="tags"><span class="pri p2">Important</span></div><h2>1.11 Cloud vs Related Concepts</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>Four names that sound alike: cluster, grid, utility and cloud.</p>
+</div>
+
+<div class="callout key"><span class="cl">Exam definition</span>
+
+<p><mark>Cluster is many machines as one, grid is shared across
+organisations, utility is metered billing, cloud is elastic services on
+demand.</mark></p>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -359,19 +457,54 @@ Concepts <span class="pri p2">Important</span></h2>
 </tr>
 </tbody>
 </table></div>
-<div class="pager"><a href="01_how_to_score_more.html"><small>Previous</small>How to score more</a><a href="unit_02_architecture.html" style="text-align:right"><small>Next</small>Unit 2 · Cloud Computing Architecture</a></div></article><aside class="toc" id="toc"></aside></div></main><script src="../assets/mermaid.min.js"></script><script>
-mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'neutral',fontFamily:'Segoe UI, system-ui, sans-serif'});
-(async()=>{const els=[...document.querySelectorAll('pre.mermaid')];
-for(let i=0;i<els.length;i++){const el=els[i],src=el.textContent;try{const r=await mermaid.render('m'+i,src);el.innerHTML=r.svg}catch(e){el.classList.add('mfail')}}
-document.body.setAttribute('data-done','1')})();
-(function(){const hs=[...document.querySelectorAll('article h1,article h2')],box=document.getElementById('toc');if(!box)return;
-if(hs.length<3){box.remove();document.querySelector('main').classList.remove('has-toc');return}
-box.innerHTML='<b>On this page</b>';
-hs.forEach((h,i)=>{if(!h.id)h.id='h'+i;const c=h.cloneNode(true);c.querySelectorAll('.pri').forEach(x=>x.remove());
-const a=document.createElement('a');a.href='#'+h.id;a.textContent=c.textContent.trim().slice(0,56);if(h.tagName==='H2')a.className='l2';box.appendChild(a)});
-const links=[...box.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -72% 0px'});
-hs.forEach(h=>io.observe(h));
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
-})();
-</script></body></html>
+</section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
+
+<p>The pairs in this unit that are easiest to swap by mistake. Cover the
+middle columns and test yourself.</p>
+</div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Don't mix up</th>
+<th>First one is</th>
+<th>Second one is</th>
+<th>Quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service</strong> / <strong>Deployment model</strong></td>
+<td>What you get: IaaS, PaaS, SaaS</td>
+<td>Who uses it: public, private...</td>
+<td>What or who?</td>
+</tr>
+<tr>
+<td><strong>Scalability</strong> / <strong>Elasticity</strong></td>
+<td>Can grow to handle more</td>
+<td>Grows and shrinks quickly by itself</td>
+<td>Is shrinking automatic?</td>
+</tr>
+<tr>
+<td><strong>Cluster</strong> / <strong>Grid</strong></td>
+<td>Similar machines, one owner</td>
+<td>Mixed machines, many organisations</td>
+<td>One owner or many?</td>
+</tr>
+<tr>
+<td><strong>Utility</strong> / <strong>Cloud computing</strong></td>
+<td>Only the pay-per-use billing idea</td>
+<td>Billing plus self-service and elasticity</td>
+<td>Just the meter, or the whole service?</td>
+</tr>
+<tr>
+<td><strong>Object</strong> / <strong>Block</strong> / <strong>File
+storage</strong></td>
+<td>Object: files with metadata over HTTP</td>
+<td>Block: raw disk; File: shared folders</td>
+<td>API, disk or folder?</td>
+</tr>
+</tbody>
+</table></div>
+</section><div class="pager"><span></span><a class="r" href="answers_unit_01_intro_cloud.html"><small>Next</small>Unit 1 important questions</a></div></article><aside class="toc" id="toc"></aside></div></main>
+<script src="../assets/search.js"></script><script src="../assets/mermaid.min.js"></script><script src="../assets/app.js"></script></body></html>
