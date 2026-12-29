@@ -33,18 +33,46 @@ configurable resources</mark>, rapidly provisioned and released with
 minimal management effort.</p>
 </div>
 
-<p><strong>Simple idea:</strong> Instead of buying and running your own
-servers, you <strong>rent computing (servers, storage, software) over
-the Internet</strong> and pay only for what you use — like electricity
-from the grid instead of owning a generator.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Think of electricity. You do not build a power plant to run a fan;
+you plug in, and the meter bills you. Before the cloud, a company had to
+do the opposite with computers: buy servers, find a room, hire staff,
+and still pay when the machines sat idle.</p>
+<p>Cloud computing turns computing into a service like electricity. A
+provider such as Amazon or Google owns huge data centres. You ask for a
+server, storage or software through a website, get it in minutes, use it
+over the Internet, and stop paying when you stop using it.</p>
+</div>
+
 <p><strong>Definition (NIST):</strong> Cloud computing is a model for
 enabling <strong>ubiquitous, convenient, on-demand network
 access</strong> to a <strong>shared pool of configurable computing
 resources</strong> (networks, servers, storage, applications, services)
 that can be <strong>rapidly provisioned and released with minimal
 management effort</strong> or service-provider interaction.</p>
-<p><strong>Key words to write:</strong> on-demand · shared pool ·
-Internet · pay-per-use · rapid provisioning · minimal management.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>On-demand:</strong> you get resources the moment you ask,
+without waiting for hardware to be bought or for staff to set it
+up.</li>
+<li><strong>Shared pool:</strong> the provider keeps one large
+collection of servers, storage and networks, and many customers draw
+from it. Sharing is what makes it cheap.</li>
+<li><strong>Configurable:</strong> you choose what you need, for example
+how much memory, how much disk and which operating system.</li>
+<li><strong>Network access:</strong> everything is reached over the
+Internet, so your location and device do not matter.</li>
+<li><strong>Rapid provisioning and release:</strong>
+<em>provisioning</em> means making a resource ready for use. It takes
+minutes, and giving it back is just as quick.</li>
+<li><strong>Minimal management effort:</strong> the provider repairs
+hardware, replaces disks and maintains the building, so you do not.</li>
+<li><strong>Pay-per-use:</strong> usage is measured, and you pay only
+for the hours, storage or data you actually used.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="1-2-evolution-of-cloud-computing" data-sec="1-2-evolution-of-cloud-computing"><div class="tags"><span class="pri p2">Important</span></div><h2>1.2 Evolution of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How we went from one big shared computer to today's rented
@@ -55,6 +83,17 @@ services.</p>
 
 <p><mark>Mainframe → virtual machines → cluster and grid → utility
 computing → SOA and web → cloud.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The cloud was not invented in one day. Each stage solved one problem
+and left one behind. Mainframes showed that many people can share one
+computer. Virtual machines showed that one computer can act like many.
+Grids joined computers across organisations. Utility computing added the
+meter and the bill. Once fast Internet arrived, these ideas came
+together as the cloud. In the exam, tell it as this story and say
+<strong>what each stage added</strong>.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    A["1960s&lt;br/&gt;Mainframes&lt;br/&gt;Time-sharing"] --&gt; B["1970s&lt;br/&gt;Virtual Machines&lt;br/&gt;(IBM VM/370)"]&#10;    B --&gt; C["1990s&lt;br/&gt;Internet, Grid computing&lt;br/&gt;ASP / Utility computing"]&#10;    C --&gt; D["2000s&lt;br/&gt;Web 2.0, SOA&lt;br/&gt;AWS (2006)"]&#10;    D --&gt; E["2008+&lt;br/&gt;Cloud: Azure, GAE,&lt;br/&gt;SaaS/PaaS/IaaS"]</pre></figure>
@@ -105,8 +144,37 @@ computing → SOA and web → cloud.</mark></p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Distributed → Grid → Cloud:</strong> cloud = grid + utility
-billing + virtualization + easy self-service.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Mainframe and time-sharing (1960s):</strong> one very
+expensive computer was used by many people through simple terminals. The
+machine gave each user a small slice of time in turn. <em>It gave the
+cloud:</em> sharing of resources.</li>
+<li><strong>Virtual machines (1970s):</strong> IBM's VM/370 let one
+mainframe run several separate operating systems at once. <em>It gave
+the cloud:</em> isolation between users on the same hardware.</li>
+<li><strong>Cluster computing:</strong> many ordinary computers in one
+place are connected by a fast network and work as a single system.
+<em>It gave the cloud:</em> cheap power that grows by adding
+machines.</li>
+<li><strong>Grid computing:</strong> computers owned by different
+organisations in different places cooperate on one large problem, such
+as scientific simulation. <em>It gave the cloud:</em> sharing across
+locations.</li>
+<li><strong>Utility computing:</strong> computing is sold like water or
+electricity, by the amount used. <em>It gave the cloud:</em> pay-per-use
+billing.</li>
+<li><strong>SOA and web services:</strong> software is offered as
+services that other programs call over the network. <em>It gave the
+cloud:</em> a standard way to deliver services.</li>
+<li><strong>Cloud computing (from about 2006, when AWS launched S3 and
+EC2):</strong> all of the above, offered on demand to anyone with an
+Internet connection.</li>
+</ul>
+<p><strong>One line to remember:</strong> cloud = grid + utility billing
++ virtualization + easy self-service.</p>
+</div>
 </section><section class="topic must" id="1-3-characteristics-of-cloud-computing" data-sec="1-3-characteristics-of-cloud-computing"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.3 Characteristics of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The five things a service must do to be called cloud.</p>
@@ -118,22 +186,56 @@ billing + virtualization + easy self-service.</p>
 rapid elasticity, measured service.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Not everything on the Internet is a cloud. A rented server that takes
+two days and three phone calls to arrive is only hosting. NIST, the US
+standards body, listed five characteristics, and a service must show
+<strong>all five</strong> to be called cloud. Picture an online shop
+during Dashain: it adds servers by itself in minutes, its customers
+arrive from phones and laptops, it shares the provider's machines with
+other companies, it shrinks again after the festival, and it pays only
+for the busy days.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ol type="1">
-<li><strong>On-demand self-service</strong> — user provisions resources
-(server time, storage) automatically, no human help from provider.</li>
-<li><strong>Broad network access</strong> — available over the network
-via standard devices (phone, laptop, tablet).</li>
-<li><strong>Resource pooling (multi-tenancy)</strong> — provider's
-resources serve many customers using a multi-tenant model; resources
-dynamically assigned.</li>
-<li><strong>Rapid elasticity</strong> — capacity scales <strong>out/in
-quickly</strong>, often automatically; appears unlimited.</li>
-<li><strong>Measured service (pay-per-use)</strong> — usage metered,
-monitored, controlled and billed.</li>
+<li><strong>On-demand self-service:</strong> a user can get server time
+or storage automatically, through a web page or API, without talking to
+anyone at the provider. <em>Example:</em> starting an EC2 server at 2
+a.m. with a few clicks.</li>
+<li><strong>Broad network access:</strong> services are available over
+the network and work through standard methods on phones, tablets,
+laptops and workstations. <em>Example:</em> opening the same Google
+Drive file on a phone and a laptop.</li>
+<li><strong>Resource pooling (multi-tenancy):</strong> the provider's
+resources are combined and shared by many customers. They are assigned
+and reassigned according to demand, and the customer usually does not
+know the exact machine or location. <em>Example:</em> two companies'
+virtual machines running on one physical server without seeing each
+other.</li>
+<li><strong>Rapid elasticity:</strong> capacity grows and shrinks
+quickly, often automatically, to match demand. To the user it looks
+unlimited. <em>Example:</em> an exam-result website going from 2 servers
+to 50 for one day.</li>
+<li><strong>Measured service:</strong> the system meters usage (storage,
+processing, bandwidth, active accounts). The meter is used for billing,
+control and reports, so both sides can see what was used.
+<em>Example:</em> paying per GB stored per month.</li>
 </ol>
-<p><em>Extra:</em> agility, reliability/high availability, cost
-reduction, location independence, maintenance by provider, security,
-API/automation.</p>
+<p><strong>Extra characteristics you can add:</strong></p>
+<ul>
+<li><strong>High availability:</strong> copies in several places keep
+the service running when one machine fails.</li>
+<li><strong>Agility:</strong> a new idea can be tried in hours, because
+no hardware has to be bought.</li>
+<li><strong>Location independence:</strong> users work from anywhere,
+and need not know where the servers are.</li>
+<li><strong>Provider maintenance:</strong> updates and repairs are done
+by the provider.</li>
+</ul>
+</div>
 </section><section class="topic must" id="1-4-types-of-cloud-deployment-and-cloud-services-service-ove" data-sec="1-4-types-of-cloud-deployment-and-cloud-services-service-ove"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.4 Types of Cloud (Deployment) and Cloud Services (Service) — overview</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Two separate questions: what do you get (service), and who is it for
@@ -144,6 +246,16 @@ API/automation.</p>
 
 <p>Service models are <mark>IaaS, PaaS, SaaS</mark>; deployment models
 are <mark>public, private, community, hybrid</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Students often mix these two lists because both are called "types of
+cloud". They answer different questions. <strong>Service model</strong>
+asks <em>how much does the provider do for me?</em> <strong>Deployment
+model</strong> asks <em>who is allowed to use this cloud?</em> Every
+cloud has one answer to each question: Gmail, for example, is SaaS
+(service) on a public cloud (deployment).</p>
 </div>
 
 <p>Detail is in Unit 2. Quick table:</p>
@@ -203,6 +315,32 @@ are <mark>public, private, community, hybrid</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Service models (what you get):</strong></p>
+<ul>
+<li><strong>IaaS, Infrastructure as a Service:</strong> you rent the raw
+computer: virtual machines, storage and network. You install and manage
+everything from the operating system upwards.</li>
+<li><strong>PaaS, Platform as a Service:</strong> you rent a ready
+environment for building and running applications. You bring only code
+and data; the provider handles the operating system and servers.</li>
+<li><strong>SaaS, Software as a Service:</strong> you use a finished
+application in a browser. The provider manages everything.</li>
+</ul>
+<p><strong>Deployment models (who uses it):</strong></p>
+<ul>
+<li><strong>Public cloud:</strong> owned by a provider and open to
+anyone who pays.</li>
+<li><strong>Private cloud:</strong> used by one organisation only,
+inside its own building or hosted for it.</li>
+<li><strong>Community cloud:</strong> shared by several organisations
+with the same needs, such as hospitals that follow the same health
+rules.</li>
+<li><strong>Hybrid cloud:</strong> two or more of these joined together,
+so that data and applications can move between them.</li>
+</ul>
+</div>
 </section><section class="topic must" id="1-5-benefits-and-challenges" data-sec="1-5-benefits-and-challenges"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.5 Benefits and Challenges</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>What you gain by using the cloud, and what worries come with it.</p>
@@ -212,6 +350,16 @@ are <mark>public, private, community, hybrid</mark>.</p>
 
 <p>Main benefit: <mark>no upfront cost and elastic scaling</mark>. Main
 challenges: <mark>security, lock-in and downtime</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The cloud is a trade. You give up owning and controlling the
+machines, and in return you avoid the cost and work of running them.
+Almost every <strong>benefit</strong> comes from not owning the
+hardware, and almost every <strong>challenge</strong> comes from the
+same fact: your data and service now depend on somebody else. Keep that
+in mind and both lists are easy to rebuild.</p>
 </div>
 
 <div class="tw"><table>
@@ -258,6 +406,52 @@ providers</td>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Benefits:</strong></p>
+<ul>
+<li><strong>Cost saving:</strong> there is no large purchase at the
+start. Spending moves from <strong>CapEx</strong> (capital expense:
+buying equipment) to <strong>OpEx</strong> (operating expense: monthly
+bills).</li>
+<li><strong>Scalability and elasticity:</strong> resources can be
+increased for a busy period and reduced afterwards, so you neither run
+out nor pay for idle machines.</li>
+<li><strong>Fast deployment:</strong> a server is ready in minutes
+instead of the weeks needed to order and install one.</li>
+<li><strong>Reliability and disaster recovery:</strong> data is copied
+to several machines or data centres, so a fire or disk failure in one
+place does not destroy it.</li>
+<li><strong>Accessibility:</strong> staff can work from any place and
+device with an Internet connection.</li>
+<li><strong>Automatic updates:</strong> the provider installs patches
+and new versions.</li>
+<li><strong>Focus on core business:</strong> a bank can spend its effort
+on banking instead of on running a server room.</li>
+</ul>
+<p><strong>Challenges:</strong></p>
+<ul>
+<li><strong>Security and privacy:</strong> sensitive data sits on shared
+machines owned by another company, so a breach or a dishonest employee
+there affects you.</li>
+<li><strong>Vendor lock-in:</strong> each provider has its own tools and
+formats, so moving to another provider later is difficult and
+expensive.</li>
+<li><strong>Downtime and Internet dependence:</strong> if the provider
+or your connection fails, your work stops.</li>
+<li><strong>Compliance and legal issues:</strong> laws may say where
+data must be kept, but the provider may store it in another
+country.</li>
+<li><strong>Limited control:</strong> you cannot change the provider's
+hardware, and you must accept its rules and maintenance times.</li>
+<li><strong>Latency:</strong> data travels a long distance, so responses
+can be slower than from a local server.</li>
+<li><strong>Lack of standards (interoperability):</strong> services from
+different providers may not work together easily.</li>
+<li><strong>Hidden costs:</strong> charges for moving data out or for
+forgotten servers can make the bill larger than expected.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="1-6-applications-of-cloud-computing" data-sec="1-6-applications-of-cloud-computing"><div class="tags"><span class="pri p2">Important</span></div><h2>1.6 Applications of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Everyday things that already run on the cloud.</p>
@@ -269,19 +463,54 @@ providers</td>
 CRM/ERP, e-learning, health, banking and streaming</mark>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You already use the cloud every day: Gmail, Google Drive, YouTube and
+eSewa-style mobile apps all keep their data and processing on remote
+servers. In an exam answer, do more than list names. For each area write
+<strong>what is done in the cloud and why the cloud suits it</strong>,
+usually because the load changes, the data is large or many people share
+it.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ul>
-<li><strong>Storage &amp; backup</strong> (Google Drive, Dropbox,
-S3)</li>
-<li><strong>Email &amp; collaboration</strong> (Gmail, Office 365,
-Google Docs)</li>
-<li><strong>Web hosting &amp; app development/testing</strong></li>
-<li><strong>Big-data analytics</strong>, machine learning</li>
-<li><strong>E-commerce, CRM, ERP</strong> (Salesforce)</li>
-<li><strong>Education (e-learning)</strong>, <strong>healthcare</strong>
-(EHR), <strong>banking</strong>, <strong>government</strong></li>
-<li><strong>Gaming / video streaming</strong> (Netflix on AWS),
-<strong>IoT backends</strong>, <strong>disaster recovery</strong></li>
+<li><strong>Storage and backup:</strong> files are kept on the
+provider's servers with extra copies, so a lost laptop does not mean
+lost data. <em>Examples:</em> Google Drive, Dropbox, Amazon S3.</li>
+<li><strong>Email and collaboration:</strong> many people read and edit
+the same document at the same time, because there is only one copy, on
+the server. <em>Examples:</em> Gmail, Google Docs, Office 365.</li>
+<li><strong>Web hosting, development and testing:</strong> developers
+create servers for a test and delete them the same day, paying only for
+those hours.</li>
+<li><strong>Big-data analytics and machine learning:</strong> hundreds
+of machines are rented for a few hours to process huge data, which would
+be too costly to own.</li>
+<li><strong>E-commerce, CRM and ERP:</strong> online shops need to
+handle sale-day traffic. <strong>CRM</strong> (customer relationship
+management) keeps customer records; <strong>ERP</strong> (enterprise
+resource planning) joins finance, stock and staff data.
+<em>Example:</em> Salesforce.</li>
+<li><strong>Education:</strong> online classes, recorded lectures and
+assignments are available to students anywhere. <em>Example:</em> Google
+Classroom.</li>
+<li><strong>Healthcare:</strong> <strong>electronic health records
+(EHR)</strong> let authorised doctors in different hospitals see the
+same patient history.</li>
+<li><strong>Banking and government:</strong> online services reach
+citizens everywhere and can handle rush periods such as tax
+deadlines.</li>
+<li><strong>Streaming and gaming:</strong> video is stored in many
+locations and sent from the nearest one. <em>Example:</em> Netflix runs
+on AWS.</li>
+<li><strong>IoT back-ends:</strong> millions of sensors send small
+readings, and the cloud collects and analyses them.</li>
+<li><strong>Disaster recovery:</strong> a copy of the whole system waits
+in the cloud and starts if the main office fails.</li>
 </ul>
+</div>
 </section><section class="topic imp" id="1-7-cloud-storage" data-sec="1-7-cloud-storage"><div class="tags"><span class="pri p2">Important</span></div><h2>1.7 Cloud Storage</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Your files live on the provider's machines, with copies, and you
@@ -292,6 +521,18 @@ reach them over the Internet.</p>
 
 <p>Cloud storage is <mark>data kept on provider-managed remote servers,
 replicated and billed by usage</mark>: object, block or file.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>When you save a photo to Google Drive, it does not go to "one
+computer". The service cuts it up or copies it, stores the copies on
+several machines, and remembers where they are. If one disk dies,
+another copy is used and you never notice. You see only a simple folder;
+the provider handles disks, copies and failures.</p>
+<p>The three types differ in <strong>how you reach the data</strong>: as
+whole files with a web address (object), as a raw disk (block), or as a
+shared folder (file).</p>
 </div>
 
 <p><strong>Definition:</strong> Data stored on <strong>remote servers
@@ -324,10 +565,45 @@ billed by capacity/usage.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Advantages:</strong> scalable, durable (replication),
-accessible, no hardware to buy. <strong>Concerns:</strong> security,
-privacy, latency, lock-in. <strong>Storage-as-a-Service (StaaS)</strong>
-= renting storage on demand.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Types:</strong></p>
+<ul>
+<li><strong>Object storage:</strong> each file is kept as an
+<em>object</em>: the data, its metadata (information about it) and a
+unique ID. There are no real folders, and you read or write it with web
+requests. Best for photos, videos and backups.</li>
+<li><strong>Block storage:</strong> data is cut into fixed-size blocks
+and offered as a raw disk that you attach to a virtual machine. It is
+fast, so databases and operating systems use it.</li>
+<li><strong>File storage:</strong> a normal shared folder that several
+machines open at once over the network. Best for shared office
+files.</li>
+</ul>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li><strong>Scalable:</strong> the space grows as you add data; you
+never buy a new disk.</li>
+<li><strong>Durable:</strong> <em>durability</em> means data is not
+lost. It comes from <strong>replication</strong>, which is keeping
+several copies in different places.</li>
+<li><strong>Accessible:</strong> you can reach your data from any device
+with Internet.</li>
+<li><strong>Economical:</strong> you pay for the space used, not for the
+disks.</li>
+</ul>
+<p><strong>Concerns:</strong></p>
+<ul>
+<li><strong>Security and privacy:</strong> the provider holds your
+files, so encryption and access control matter.</li>
+<li><strong>Latency:</strong> reading over the Internet is slower than
+reading a local disk.</li>
+<li><strong>Lock-in:</strong> moving many terabytes to another provider
+takes time and costs money.</li>
+</ul>
+<p><strong>Storage as a Service (StaaS)</strong> means renting storage
+on demand in this way.</p>
+</div>
 </section><section class="topic basic" id="1-8-cloud-services-requirements" data-sec="1-8-cloud-services-requirements"><div class="tags"><span class="pri p1">Basics</span></div><h2>1.8 Cloud Services Requirements</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The promises a cloud service has to keep.</p>
@@ -340,15 +616,48 @@ and self-service</mark>, with promises written in an
 <mark>SLA</mark>.</p>
 </div>
 
-<p>What a cloud service must provide: <strong>scalability</strong>,
-<strong>high availability / reliability</strong>, <strong>performance
-(SLA)</strong>, <strong>security &amp; privacy</strong>,
-<strong>interoperability / portability</strong>, <strong>multi-tenancy
-isolation</strong>, <strong>metering &amp; billing</strong>,
-<strong>self-service portal / API</strong>, <strong>monitoring &amp;
-management</strong>, <strong>compliance</strong>. <strong>SLA (Service
-Level Agreement):</strong> contract that states guaranteed availability
-(e.g., 99.9 %), performance and penalties.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If a company moves its whole business to a cloud service, it needs
+promises: that the service stays up, stays safe, and bills correctly.
+Those promises are the <strong>requirements</strong> of a cloud service,
+and they are written down in a contract called the <strong>SLA</strong>.
+For scale, 99.9 % availability still allows about 8.8 hours of downtime
+in a year.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Scalability:</strong> it must handle more users or data by
+adding resources, without being redesigned.</li>
+<li><strong>High availability and reliability:</strong> it must keep
+running, and give correct results, even when some parts fail.</li>
+<li><strong>Performance:</strong> it must respond within the agreed
+time.</li>
+<li><strong>Security and privacy:</strong> it must keep data safe from
+attackers, and personal data hidden from people with no right to see
+it.</li>
+<li><strong>Interoperability and portability:</strong>
+<em>interoperability</em> means working together with other systems.
+<em>Portability</em> means being able to move your application or data
+to another provider.</li>
+<li><strong>Multi-tenancy isolation:</strong> customers share the
+hardware, but none of them can see or disturb another.</li>
+<li><strong>Metering and billing:</strong> usage is measured accurately,
+so the bill is fair and can be checked.</li>
+<li><strong>Self-service portal and API:</strong> users can request and
+control resources themselves, by web page or by program.</li>
+<li><strong>Monitoring and management:</strong> the health and use of
+resources can be watched, and problems raise an alert.</li>
+<li><strong>Compliance:</strong> it must follow the laws and industry
+rules that apply to the data.</li>
+<li><strong>SLA (Service Level Agreement):</strong> the contract between
+provider and customer. It states the promised availability and
+performance, how they are measured, and the penalty or credit if the
+promise is broken.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="1-9-cloud-and-dynamic-infrastructure" data-sec="1-9-cloud-and-dynamic-infrastructure"><div class="tags"><span class="pri p1">Basics</span></div><h2>1.9 Cloud and Dynamic Infrastructure</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Infrastructure that grows and shrinks by itself as the work
@@ -361,19 +670,50 @@ changes.</p>
 pooled resources automatically by policy</mark>.</p>
 </div>
 
-<p><strong>Dynamic infrastructure</strong> = IT infrastructure that
-<strong>automatically adapts</strong> to changing workloads: resources
-are <strong>virtualized, pooled, provisioned/de-provisioned on
-demand</strong>, and managed by <strong>automation &amp;
-orchestration</strong> based on policies.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Imagine a restaurant that must keep the same number of tables and
+waiters every day. On quiet days it wastes money, and on festivals
+people are turned away. Traditional IT works like that: servers are
+bought for the busiest day and sit mostly idle. <strong>Dynamic
+infrastructure</strong> is a restaurant whose tables and waiters appear
+and disappear as guests arrive. It is IT infrastructure that adjusts
+itself to the changing workload, and it is what makes cloud elasticity
+possible.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Traditional and dynamic compared:</strong></p>
 <ul>
-<li>Traditional: static, over-provisioned, manual, silo servers.</li>
-<li>Cloud/dynamic: <strong>virtualization + automation + service
-management + self-service</strong> → right-size capacity, lower cost,
-quicker response.</li>
-<li>Elements: virtualized servers/storage/network · resource pools ·
-monitoring · policy-driven automation · service catalogue.</li>
+<li><strong>Traditional (static):</strong> each application has its own
+fixed server (a <em>silo</em>), changes are made by hand, and extra
+capacity is bought "just in case" (<em>over-provisioning</em>).</li>
+<li><strong>Dynamic (cloud):</strong> applications share pooled
+resources, and software adjusts them automatically.</li>
 </ul>
+<p><strong>Elements of a dynamic infrastructure:</strong></p>
+<ul>
+<li><strong>Virtualization:</strong> servers, storage and networks are
+turned into software versions, so they can be created, moved or removed
+in minutes.</li>
+<li><strong>Resource pool:</strong> all capacity is kept together and
+given to whichever application needs it.</li>
+<li><strong>Monitoring:</strong> the system continuously measures load,
+such as CPU use and number of requests.</li>
+<li><strong>Policy-driven automation:</strong> rules decide what
+happens. <em>Example:</em> "if CPU stays above 70 % for five minutes,
+add one server".</li>
+<li><strong>Orchestration:</strong> many automatic steps are arranged in
+the right order. <em>Example:</em> create the server, install the app,
+then connect it to the load balancer.</li>
+<li><strong>Service catalogue and self-service:</strong> users choose
+from a menu of ready services instead of sending requests to the IT
+department.</li>
+</ul>
+<p><strong>Result:</strong> the right amount of capacity at every
+moment, lower cost, and a quicker response to change.</p>
+</div>
 </section><section class="topic imp" id="1-10-cloud-adoption" data-sec="1-10-cloud-adoption"><div class="tags"><span class="pri p2">Important</span></div><h2>1.10 Cloud Adoption</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How an organisation actually moves to the cloud, step by step.</p>
@@ -385,25 +725,61 @@ monitoring · policy-driven automation · service catalogue.</li>
 optimize.</mark></p>
 </div>
 
-<p><strong>Steps / phases of adopting cloud:</strong></p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p><strong>Cloud adoption</strong> is the process by which an
+organisation decides to use cloud services and moves its applications
+and data there. It is like shifting house. You first check what you own,
+choose the new place, plan the move, take a few boxes first, then move
+everything, and finally settle in and control the bills. Moving
+everything in one night is how things get broken, so adoption is done in
+phases.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Phases of adoption:</strong></p>
 <ol type="1">
-<li><strong>Assess</strong> business needs, workloads, cost–benefit
-(TCO/ROI).</li>
-<li><strong>Choose</strong> deployment model (public/private/hybrid)
-&amp; service model (IaaS/PaaS/SaaS) and provider.</li>
-<li><strong>Plan</strong> security, compliance, migration strategy, SLA,
-exit plan.</li>
-<li><strong>Pilot</strong> with a non-critical workload.</li>
-<li><strong>Migrate</strong> (rehost "lift-and-shift", replatform,
-refactor, replace).</li>
-<li><strong>Operate &amp; optimize</strong> — monitor, govern, control
-costs, train staff.</li>
+<li><strong>Assess:</strong> list the current applications and find
+which ones suit the cloud. Compare the <strong>TCO</strong> (total cost
+of ownership: hardware, power, staff, licences) with cloud cost, and
+estimate the <strong>ROI</strong> (return on investment).</li>
+<li><strong>Choose:</strong> select the service model (IaaS, PaaS or
+SaaS), the deployment model (public, private or hybrid) and the
+provider.</li>
+<li><strong>Plan:</strong> decide security, legal compliance, the order
+of migration, the SLA, and an <strong>exit plan</strong> in case you
+leave the provider later.</li>
+<li><strong>Pilot:</strong> move one small, low-risk application first,
+and learn from the problems.</li>
+<li><strong>Migrate:</strong> move the rest, by one of the methods
+below.</li>
+<li><strong>Operate and optimize:</strong> monitor performance and cost,
+turn off unused resources, apply rules (governance) and train
+staff.</li>
 </ol>
-<p><strong>Drivers:</strong> cost, agility, scalability, innovation.
-<strong>Barriers:</strong> security, compliance, skills, legacy
-integration, lock-in. <strong>Good first candidates:</strong> dev/test,
-backup, email, web apps. <strong>Keep on-premises (or private):</strong>
-highly sensitive/regulated data.</p>
+<p><strong>Ways to migrate:</strong></p>
+<ul>
+<li><strong>Rehost ("lift and shift"):</strong> move the application as
+it is. Fast, but it gains little from the cloud.</li>
+<li><strong>Replatform:</strong> make small changes, such as switching
+to a managed database.</li>
+<li><strong>Refactor:</strong> redesign the application for the cloud.
+Most effort, most benefit.</li>
+<li><strong>Replace:</strong> drop the old application and use a SaaS
+product.</li>
+</ul>
+<p><strong>Drivers (reasons to adopt):</strong> lower cost,
+<em>agility</em> (acting quickly), easy scaling and access to new
+technology.</p>
+<p><strong>Barriers (reasons to hesitate):</strong> security worries,
+legal compliance, lack of skilled staff, old (<em>legacy</em>) systems
+that are hard to connect, and vendor lock-in.</p>
+<p><strong>Good first candidates:</strong> development and testing,
+backup, email and websites, because a failure there does little harm.
+<strong>Keep private:</strong> highly sensitive or regulated data, such
+as core banking records.</p>
+</div>
 </section><section class="topic imp" id="1-11-cloud-vs-related-concepts" data-sec="1-11-cloud-vs-related-concepts"><div class="tags"><span class="pri p2">Important</span></div><h2>1.11 Cloud vs Related Concepts</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Four names that sound alike: cluster, grid, utility and cloud.</p>
@@ -414,6 +790,17 @@ highly sensitive/regulated data.</p>
 <p><mark>Cluster is many machines as one, grid is shared across
 organisations, utility is metered billing, cloud is elastic services on
 demand.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>All four mean "using computing power that is not one single PC", so
+they are easy to mix. Compare them with vehicles. A
+<strong>cluster</strong> is one company's fleet of identical buses. A
+<strong>grid</strong> is many owners lending different vehicles for one
+big job. <strong>Utility</strong> is only the taxi meter. The
+<strong>cloud</strong> is the whole ride-hailing service: request it on
+your phone, get it at once, pay for the distance.</p>
 </div>
 
 <div class="tw"><table>
@@ -457,6 +844,28 @@ demand.</mark></p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Cluster computing:</strong> a group of similar computers in
+one place, joined by a fast network and controlled by one owner, that
+behave as a single powerful system. Used for speed and for backup when
+one machine fails.</li>
+<li><strong>Grid computing:</strong> different kinds of computers,
+belonging to different organisations and places, that cooperate on one
+large task. The machines are <em>loosely coupled</em>, meaning each
+stays independent.</li>
+<li><strong>Utility computing:</strong> a <strong>business
+model</strong> in which computing is metered and paid for by use. It
+describes billing and not a technology.</li>
+<li><strong>Cloud computing:</strong> virtualized, elastic resources
+delivered as services over the Internet, with self-service and
+pay-per-use billing.</li>
+<li><strong>Main difference to state:</strong> a grid collects resources
+<em>for one big problem</em>, while a cloud divides resources <em>among
+many customers</em>, each with their own needs.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

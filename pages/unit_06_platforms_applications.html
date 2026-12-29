@@ -33,6 +33,15 @@ protocols with a machine-readable interface</mark> (SOAP, WSDL, UDDI, or
 REST).</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A travel website shows flights from many airlines. It does not own
+that data; its program <strong>asks each airline's program</strong> over
+the Internet. The airline may use Java and the travel site Python, yet
+they understand each other because both follow the same standards. That
+is a web service: a website for programs instead of people.</p>
+</div>
+
 <p><strong>Definition:</strong> A <strong>web service</strong> is a
 <strong>software component accessible over the network via standard
 Internet protocols</strong> (HTTP) with machine-readable interface,
@@ -109,8 +118,51 @@ regardless of platform/language.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Role in cloud:</strong> cloud services (S3, Azure) exposed as
-web services/REST APIs; basis of SOA &amp; mash-ups.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>The SOAP family of standards:</strong></p>
+<ul>
+<li><strong>XML:</strong> a text format that marks data with tags, so
+that any system can read it.</li>
+<li><strong>SOAP:</strong> the rules for the message. Each message is an
+XML <em>envelope</em> with a <em>header</em> (extra information, such as
+security) and a <em>body</em> (the actual request or reply).</li>
+<li><strong>WSDL (Web Services Description Language):</strong> a
+document that describes the service: what operations it has, what they
+need, and its address. Like an instruction manual.</li>
+<li><strong>UDDI:</strong> a directory where services are published and
+found. Like a phone book.</li>
+</ul>
+<p><strong>How a call works:</strong></p>
+<ol type="1">
+<li><strong>Publish:</strong> the provider puts the service description
+in the registry.</li>
+<li><strong>Find:</strong> the consumer searches the registry and gets
+the description.</li>
+<li><strong>Bind and invoke:</strong> the consumer sends a request to
+the provider and gets a reply.</li>
+</ol>
+<p><strong>REST explained:</strong></p>
+<ul>
+<li><strong>REST (Representational State Transfer):</strong> a simpler
+style. Everything is a <em>resource</em> with its own address (URI),
+such as <code>/students/5</code>.</li>
+<li><strong>HTTP verbs do the work:</strong> GET reads, POST creates,
+PUT updates and DELETE removes.</li>
+<li><strong>Stateless:</strong> each request carries all the information
+needed, so any server can answer it.</li>
+<li><strong>JSON:</strong> the usual reply format, shorter and lighter
+than XML.</li>
+</ul>
+<p><strong>Benefits of web services:</strong> <em>interoperability</em>
+(different languages and platforms work together), <em>reuse</em> (one
+service for many applications) and <em>loose coupling</em> (each side
+can change inside without breaking the other).</p>
+<p><strong>Role in the cloud:</strong> almost every cloud service, such
+as Amazon S3, is controlled through a web API. Web services are also the
+building blocks of SOA and of <em>mash-ups</em>, which combine several
+services, such as a map with hotel prices.</p>
+</div>
 </section><section class="topic must" id="6-2-google-app-engine" data-sec="6-2-google-app-engine"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.2 Google App Engine</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Google runs your web app and scales it; you only write the code.</p>
@@ -122,30 +174,68 @@ web services/REST APIs; basis of SOA &amp; mash-ups.</p>
 applications</mark>, running them in a sandbox.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You have written a web application. Normally you must now rent a
+server, install the operating system, set up a database, and worry about
+what happens if a million people arrive. With App Engine you upload the
+code, and Google does the rest: it starts more copies of your app when
+traffic grows and stops them when it falls. In return, you must follow
+the platform's rules.</p>
+</div>
+
 <p><strong>What:</strong> Google's <strong>PaaS</strong> to build and
 host <strong>scalable web applications</strong> on Google's
 infrastructure; no server management; <strong>auto-scaling</strong>; pay
 for resources used (free quota).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>How a request travels:</strong></p>
+<ol type="1">
+<li><strong>Front end / load balancer:</strong> receives the user's
+request and chooses an instance.</li>
+<li><strong>App instance:</strong> a running copy of your application.
+More are started as traffic grows.</li>
+<li><strong>Services:</strong> the instance uses ready services for
+data, caching and background work.</li>
+<li><strong>Response:</strong> the result returns to the user.</li>
+</ol>
+<p><strong>Sandbox:</strong> a restricted, isolated space where the
+application runs. In the classic (standard) environment it cannot freely
+write to the local disk or run without a time limit. This keeps
+applications from harming each other, and lets Google move or copy them
+easily.</p>
+<p><strong>Main services:</strong></p>
 <ul>
-<li><strong>Languages:</strong> Python, Java, Go, PHP, Node.js, Ruby
-(runtimes).</li>
-<li><strong>Services:</strong> <strong>Datastore</strong> (NoSQL /
-Firestore), <strong>Memcache</strong>, <strong>Task queues</strong>,
-<strong>URL Fetch</strong>, <strong>Mail</strong>,
-<strong>Blobstore</strong>, <strong>Cron</strong>, <strong>Users API /
-authentication</strong>, <strong>Images</strong>.</li>
-<li><strong>Architecture:</strong> requests → <strong>front end / load
-balancer</strong> → <strong>app servers (sandbox instances)</strong> →
-services (datastore, memcache…). Apps run in a <strong>sandbox</strong>
-(restrictions: no file writes, no long-running threads, request
-timeout).</li>
-<li><strong>Features:</strong> automatic scaling &amp; load balancing,
-versioning/traffic splitting, built-in security, integrated monitoring,
-SDK for local testing.</li>
-<li><strong>Pros:</strong> easy, scalable, cheap start.
-<strong>Cons:</strong> <strong>vendor lock-in</strong>, sandbox
-restrictions, limited control.</li>
+<li><strong>Datastore (now Firestore):</strong> a NoSQL database that
+grows automatically.</li>
+<li><strong>Memcache:</strong> keeps frequently used data in memory, so
+that pages load faster.</li>
+<li><strong>Task queue:</strong> holds slow work, such as sending many
+emails, to be done in the background.</li>
+<li><strong>Cron:</strong> runs jobs at fixed times.</li>
+<li><strong>URL Fetch, Mail, Images, Blobstore, Users:</strong> for
+calling other sites, sending mail, editing pictures, storing large files
+and logging in with a Google account.</li>
 </ul>
+<p><strong>Features:</strong></p>
+<ul>
+<li><strong>Automatic scaling and load balancing:</strong> no manual
+work when traffic changes.</li>
+<li><strong>Versioning and traffic splitting:</strong> several versions
+stay online, and a new one can first be shown to a few users.</li>
+<li><strong>Several languages:</strong> Python, Java, Go, PHP, Node.js
+and Ruby.</li>
+<li><strong>Local SDK:</strong> the application can be tested on your
+own computer first.</li>
+</ul>
+<p><strong>Advantages:</strong> easy to start, no servers to manage, a
+free quota, and scaling without effort.</p>
+<p><strong>Disadvantages:</strong> <strong>vendor lock-in</strong>,
+because the code depends on Google's services; <strong>sandbox
+limits</strong>; and <strong>less control</strong> over the system.</p>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    U["Users"] --&gt; FE["Google front end / load balancer"] --&gt; A["App instances (sandbox)"]&#10;    A --&gt; D[("Datastore")] &amp; M["Memcache"] &amp; Q["Task queue"]</pre></figure>
 </section><section class="topic must" id="6-3-microsoft-azure-platform" data-sec="6-3-microsoft-azure-platform"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.3 Microsoft Azure Platform</h2><div class="callout plain"><span class="cl">In plain words</span>
 
@@ -156,6 +246,19 @@ restrictions, limited control.</li>
 
 <p>Azure offers <mark>IaaS, PaaS and SaaS</mark>; classic core: compute
 roles, storage, SQL database, Fabric Controller.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>App Engine gives one thing: a platform for web apps. Azure is more
+like a supermarket: virtual machines (IaaS), application platforms
+(PaaS) and finished software (SaaS) from one provider. Companies already
+using Windows, .NET or Office often choose it because these connect
+easily.</p>
+<p>A useful picture is a photo website. The <strong>web role</strong>
+receives the upload, puts a message in a <strong>queue</strong>, and
+replies at once. A <strong>worker role</strong> takes the message later
+and resizes the photo. The user never waits.</p>
 </div>
 
 <p><strong>What:</strong> Microsoft's cloud platform providing
@@ -207,10 +310,48 @@ Disk</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Features:</strong> supports .NET, Java, Python, Node; hybrid
-(Azure Stack); auto-scale; high availability (SLA); global reach.
-<strong>Role model:</strong> Web role ↔︎ queue ↔︎ Worker role = typical
-decoupled design.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Components explained:</strong></p>
+<ul>
+<li><strong>Web role:</strong> a machine prepared to run the website and
+answer users. It uses <strong>IIS</strong>, Microsoft's web server.</li>
+<li><strong>Worker role:</strong> a machine that does background
+processing, with no direct contact with users.</li>
+<li><strong>VM role / Virtual Machines:</strong> a full machine that you
+control yourself (IaaS).</li>
+<li><strong>Blob storage:</strong> for large unstructured files such as
+images, video and backups.</li>
+<li><strong>Table storage:</strong> a simple NoSQL store for large
+amounts of structured records.</li>
+<li><strong>Queue storage:</strong> holds messages between parts of an
+application, so that they can work at different speeds.</li>
+<li><strong>Azure SQL Database:</strong> a relational database that
+Microsoft maintains for you.</li>
+<li><strong>Fabric Controller:</strong> the "brain" of the data centre.
+It allocates machines, starts applications, watches their health and
+replaces those that fail.</li>
+<li><strong>Service Bus:</strong> passes messages reliably between
+separate applications.</li>
+<li><strong>Azure Active Directory (now Microsoft Entra ID):</strong>
+manages users and logins.</li>
+<li><strong>Traffic Manager and CDN:</strong> direct users to the best
+location, and keep copies of content near them.</li>
+</ul>
+<p><strong>Features:</strong></p>
+<ul>
+<li><strong>Many languages:</strong> .NET, Java, Python and
+Node.js.</li>
+<li><strong>Hybrid support:</strong> <strong>Azure Stack</strong> runs
+Azure services in your own data centre.</li>
+<li><strong>Auto-scaling and high availability:</strong> backed by an
+SLA.</li>
+<li><strong>Global reach:</strong> data centres in many regions.</li>
+</ul>
+<p><strong>Web role ↔︎ queue ↔︎ worker role</strong> is called a
+<em>decoupled design</em>: if one part is slow or fails, the message
+waits safely, and the other part continues.</p>
+</div>
 </section><section class="topic must" id="6-4-aneka" data-sec="6-4-aneka"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.4 Aneka</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A .NET toolkit that turns your own or rented machines into a cloud
@@ -224,28 +365,69 @@ task and MapReduce</mark> models on private, public or hybrid
 clouds.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>App Engine runs only on Google's machines. <strong>Aneka</strong> is
+different: it is software that you install on <strong>your own</strong>
+machines to turn them into a cloud. A university can join its laboratory
+PCs, idle at night, into one computing platform, and rent extra machines
+from Amazon when a deadline is near. Aneka hides where the work really
+runs. It was developed by Manjrasoft from research led by Rajkumar Buyya
+at the University of Melbourne.</p>
+</div>
+
 <p><strong>What:</strong> <strong>Aneka</strong> (Manjrasoft, University
 of Melbourne — Buyya) is a <strong>.NET-based PaaS / cloud application
 development framework</strong> that lets you build and deploy
 applications on <strong>private, public or hybrid clouds</strong> using
 multiple programming models.</p>
-<p><strong>Key features:</strong> multiple <strong>programming
-models</strong> (Thread, Task, MapReduce), <strong>dynamic
-provisioning</strong>, <strong>SLA/QoS-based scheduling &amp;
-accounting</strong>, runs on desktops, clusters, data centres and public
-clouds (Amazon, Azure) — <strong>cloud bursting</strong>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Key features:</strong></p>
+<ul>
+<li><strong>Multiple programming models:</strong> the same platform
+supports Thread, Task and MapReduce applications.</li>
+<li><strong>Dynamic provisioning:</strong> it adds machines when there
+is much work, and releases them afterwards.</li>
+<li><strong>Cloud bursting:</strong> when the private machines are full,
+extra work goes to a public cloud.</li>
+<li><strong>SLA and QoS-based scheduling:</strong> it considers the
+user's deadline and budget when placing work.</li>
+<li><strong>Accounting and billing:</strong> it records who used how
+much.</li>
+<li><strong>Runs anywhere:</strong> desktops, clusters, data centres and
+public clouds.</li>
+</ul>
+</div>
+
 <p><strong>Architecture (three layers):</strong></p>
 <figure class="fig"><pre class="mermaid">flowchart TB&#10;    A["Application development &amp; management layer — SDK, APIs, Management Studio/Console"]&#10;    B["Middleware (PaaS) layer — Container, Scheduling, Execution, Storage, Accounting, Reservation, Security services"]&#10;    C["Infrastructure layer — physical/virtual machines (desktop grid, cluster, public cloud)"]&#10;    A --&gt; B --&gt; C</pre></figure>
 
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Parts of the architecture:</strong></p>
 <ul>
-<li><strong>Container</strong> = Aneka's runtime hosted on each node,
-runs services. <strong>Master</strong> (scheduling, management) and
-<strong>Worker</strong> (execution) nodes.</li>
-<li><strong>Fabric services:</strong> resource provisioning, hardware
-profiling. <strong>Foundation services:</strong> storage, accounting,
-resource reservation, billing. <strong>Application services:</strong>
-scheduling &amp; execution per programming model.</li>
+<li><strong>Container:</strong> the Aneka software running on each
+machine. It is the basic unit of the Aneka cloud, and it hosts all the
+services. (This is not a Docker container.)</li>
+<li><strong>Master node:</strong> schedules the work and manages the
+other nodes.</li>
+<li><strong>Worker nodes:</strong> execute the work.</li>
 </ul>
+<p><strong>Services inside the middleware layer:</strong></p>
+<ul>
+<li><strong>Fabric services:</strong> deal with the machines themselves:
+finding hardware details, monitoring, and adding or removing nodes.</li>
+<li><strong>Foundation services:</strong> support all applications:
+storage, accounting, billing, licensing and resource reservation.</li>
+<li><strong>Application (execution) services:</strong> schedule and run
+the work of each programming model.</li>
+</ul>
+<p><strong>Top layer:</strong> the <strong>SDK</strong> (software
+development kit) for programmers and the <strong>Management
+Studio</strong> for administrators.</p>
+</div>
+
 <p><strong>Use:</strong> scientific computing, enterprise batch,
 bioinformatics, finance.</p>
 </section><section class="topic imp" id="6-5-comparison-gae-vs-azure-vs-aneka" data-sec="6-5-comparison-gae-vs-azure-vs-aneka"><div class="tags"><span class="pri p2">Important</span></div><h2>6.5 Comparison: GAE vs Azure vs Aneka</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -257,6 +439,15 @@ bioinformatics, finance.</p>
 
 <p><mark>App Engine is pure PaaS, Azure does all three, Aneka is a
 framework you can run on your own machines.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The fastest way to separate the three is to ask <strong>whose
+machines run it and how much is included</strong>. App Engine: Google's
+machines, platform only. Azure: Microsoft's machines, everything from
+VMs to software. Aneka: any machines, as it is a framework you install.
+Nearly every other difference follows from this.</p>
 </div>
 
 <div class="tw"><table>
@@ -307,6 +498,28 @@ framework you can run on your own machines.</mark></p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Service model:</strong> App Engine is PaaS only; Azure
+covers IaaS, PaaS and SaaS; Aneka is a PaaS framework.</li>
+<li><strong>Deployment:</strong> App Engine runs only on Google's cloud.
+Azure runs on Microsoft's cloud, and can extend to your data centre.
+Aneka runs on private, public or hybrid clouds.</li>
+<li><strong>Languages:</strong> App Engine and Azure support many; Aneka
+is for .NET.</li>
+<li><strong>Scaling:</strong> automatic in App Engine; automatic or
+manual in Azure; by adding nodes in Aneka (<em>dynamic
+provisioning</em>).</li>
+<li><strong>Lock-in:</strong> highest in App Engine because of its
+special services, and lowest in Aneka because you choose the
+machines.</li>
+<li><strong>Best use:</strong> App Engine for web applications with
+changing traffic; Azure for companies needing a full range, especially
+with Microsoft products; Aneka for research and heavy computing on
+existing machines.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="6-6-open-challenges" data-sec="6-6-open-challenges"><div class="tags"><span class="pri p2">Important</span></div><h2>6.6 Open Challenges</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Problems the cloud has not fully solved yet.</p>
@@ -318,24 +531,55 @@ framework you can run on your own machines.</mark></p>
 movement and billing.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The cloud is successful but not finished. These are areas where
+researchers and companies are still looking for good solutions. In an
+exam, write each one as <strong>problem, then why it is hard</strong>,
+and close with the new directions such as edge computing and
+serverless.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ul>
-<li><strong>Cloud interoperability &amp; standards</strong>
-(portability, lock-in)</li>
-<li><strong>Scalability &amp; fault tolerance</strong>;
-<strong>performance unpredictability</strong></li>
-<li><strong>Security, privacy, trust</strong>;
-<strong>legal/regulatory</strong> compliance</li>
-<li><strong>Service Level Agreements</strong> (SLA) management, QoS,
-<strong>energy efficiency / green computing</strong></li>
-<li><strong>Data management</strong> — latency, bandwidth cost, big-data
-movement</li>
-<li><strong>Billing/pricing models</strong>; <strong>resource
-management</strong> and scheduling</li>
-<li><strong>Network dependency</strong>; <strong>skills gap</strong>;
-<strong>migration of legacy apps</strong></li>
-<li>Emerging: <strong>edge/fog computing, serverless, multi-cloud,
-containers</strong>.</li>
+<li><strong>Interoperability and standards:</strong> providers use
+different interfaces, so moving or combining services is difficult.
+Common standards exist, but not everybody follows them.</li>
+<li><strong>Scalability and fault tolerance:</strong> with thousands of
+machines, something is always broken. The system must grow and still
+hide failures.</li>
+<li><strong>Unpredictable performance:</strong> resources are shared, so
+speed changes with what the neighbours are doing.</li>
+<li><strong>Security, privacy and trust:</strong> data is on shared
+machines controlled by others, and laws differ between countries.</li>
+<li><strong>SLA management:</strong> it is hard to measure promised
+quality accurately, and to agree on who is at fault.</li>
+<li><strong>Energy efficiency (green computing):</strong> data centres
+use a great deal of electricity for machines and cooling. The aim is the
+same work with less power.</li>
+<li><strong>Data movement:</strong> sending terabytes over the Internet
+is slow and costly, so data tends to stay where it is.</li>
+<li><strong>Resource management and pricing:</strong> deciding which VM
+runs on which machine, at what price, while keeping everybody
+satisfied.</li>
+<li><strong>Legacy migration and skills gap:</strong> old applications
+were not designed for the cloud, and trained people are few.</li>
 </ul>
+<p><strong>New directions:</strong></p>
+<ul>
+<li><strong>Edge and fog computing:</strong> processing is done near the
+user or sensor to reduce delay. <em>Edge</em> is on or beside the
+device; <em>fog</em> is the local network between the device and the
+cloud.</li>
+<li><strong>Serverless:</strong> you supply functions, and the provider
+runs them only when needed.</li>
+<li><strong>Multi-cloud:</strong> using several providers together, to
+avoid depending on one.</li>
+<li><strong>Containers:</strong> light packages that run the same on any
+cloud.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="6-7-scientific-applications" data-sec="6-7-scientific-applications"><div class="tags"><span class="pri p2">Important</span></div><h2>6.7 Scientific Applications</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How researchers use rented computing power.</p>
@@ -347,20 +591,49 @@ containers</strong>.</li>
 astronomy</mark> for large, bursty computations.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Scientific computing comes in bursts. A researcher may need 500
+machines for three days and none for the rest of the month. Buying 500
+machines is impossible for most laboratories, and booking a
+supercomputer can mean a long wait. The cloud lets them rent the power
+for those three days and share the data with colleagues elsewhere.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Application areas:</strong></p>
 <ul>
-<li><strong>Healthcare/ bioinformatics:</strong> gene sequencing, drug
-discovery, medical imaging (ECG analysis, protein folding).</li>
-<li><strong>Geoscience:</strong> earthquake modelling, satellite image
-processing, weather/climate simulation, GIS.</li>
-<li><strong>Astronomy / physics:</strong> telescope data, CERN LHC data
-analysis.</li>
-<li><strong>Biology:</strong> genome analysis (BLAST), cancer research
-(BLAST on cloud).</li>
-<li><strong>Why cloud:</strong> elastic compute for bursty large
-simulations, cheap storage, <strong>collaboration</strong>,
-reproducibility, workflow engines (Pegasus, Kepler), HTC/MTC
-models.</li>
+<li><strong>Healthcare:</strong> heart signals (<strong>ECG</strong>)
+from a patient's wearable device are sent to the cloud, analysed at
+once, and the doctor is alerted if something is wrong.</li>
+<li><strong>Biology:</strong> <em>protein structure prediction</em>
+finds the 3D shape of a protein, which helps in designing medicines. It
+needs huge computation.</li>
+<li><strong>Genomics:</strong> <em>gene sequencing</em> reads DNA, and
+tools such as <strong>BLAST</strong> compare a sequence with millions of
+known ones. Many comparisons can run in parallel.</li>
+<li><strong>Geoscience:</strong> satellite images are processed to study
+land, floods and weather; earthquakes and climate are simulated.</li>
+<li><strong>Physics and astronomy:</strong> telescopes and particle
+experiments, such as CERN's LHC, produce more data than one laboratory
+can handle.</li>
 </ul>
+<p><strong>Why the cloud suits science:</strong></p>
+<ul>
+<li><strong>Elastic power:</strong> hundreds of machines for a short
+time, paid by the hour.</li>
+<li><strong>Large, cheap storage:</strong> for images, sequences and
+results.</li>
+<li><strong>Collaboration:</strong> teams in different countries use the
+same data and tools.</li>
+<li><strong>Reproducibility:</strong> the exact environment can be
+saved, so others can repeat the experiment.</li>
+<li><strong>Workflow engines:</strong> tools such as
+<strong>Pegasus</strong> and <strong>Kepler</strong> run long chains of
+steps in the right order.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="6-8-business-and-consumer-applications" data-sec="6-8-business-and-consumer-applications"><div class="tags"><span class="pri p2">Important</span></div><h2>6.8 Business and Consumer Applications</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Cloud services used by companies and by ordinary people.</p>
@@ -372,22 +645,63 @@ models.</li>
 media, email, storage, streaming</mark>.</p>
 </div>
 
-<p><strong>Business:</strong> <strong>CRM</strong> (Salesforce),
-<strong>ERP</strong> (SAP/Oracle Cloud, NetSuite),
-<strong>Productivity</strong> (Office 365, Google Workspace),
-<strong>Accounting</strong> (QuickBooks Online),
-<strong>HR/payroll</strong>, <strong>e-commerce</strong>,
-<strong>business analytics</strong>, <strong>supply chain</strong>,
-<strong>collaboration</strong> (Slack, Teams), video conferencing
-(Zoom), <strong>backup/DR</strong>. <strong>Consumer:</strong>
-<strong>Social networking</strong> (Facebook), <strong>email</strong>
-(Gmail), <strong>file storage</strong> (Dropbox, Google Drive, iCloud),
-<strong>media streaming</strong> (Netflix, Spotify, YouTube),
-<strong>online games</strong>, <strong>photo sharing</strong>,
-<strong>online office</strong> (Google Docs),
-<strong>e-learning</strong>, <strong>mobile apps</strong> back-ends.
-<strong>Benefits:</strong> accessibility, low cost, no installation,
-automatic updates, collaboration.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p><strong>Business applications</strong> help an organisation run its
+work; <strong>consumer applications</strong> serve individuals in daily
+life. Businesses choose the cloud to avoid buying servers and to connect
+branches. Consumers mostly do not even notice that they use it: they
+only see that their photos are on every device. In an answer, define
+each type, then give the purpose with every example.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Business applications:</strong></p>
+<ul>
+<li><strong>CRM (customer relationship management):</strong> stores
+customer details, sales and complaints, so that every employee sees the
+same history. <em>Example:</em> Salesforce.</li>
+<li><strong>ERP (enterprise resource planning):</strong> joins finance,
+stock, purchasing and staff in one system, so that departments share the
+same data. <em>Examples:</em> SAP, Oracle Cloud, NetSuite.</li>
+<li><strong>Productivity and collaboration:</strong> documents, meetings
+and chat used by a team together. <em>Examples:</em> Office 365, Google
+Workspace, Slack, Zoom.</li>
+<li><strong>Accounting, HR and payroll:</strong> salaries, bills and
+attendance without local servers. <em>Example:</em> QuickBooks
+Online.</li>
+<li><strong>E-commerce and analytics:</strong> online shops that handle
+festival crowds, and reports that show sales trends.</li>
+<li><strong>Backup and disaster recovery:</strong> a safe copy of
+business data in another location.</li>
+</ul>
+<p><strong>Consumer applications:</strong></p>
+<ul>
+<li><strong>Social networking:</strong> billions of posts and photos are
+stored and shown quickly. <em>Example:</em> Facebook.</li>
+<li><strong>Email and file storage:</strong> reached from any device.
+<em>Examples:</em> Gmail, Google Drive, Dropbox, iCloud.</li>
+<li><strong>Media streaming:</strong> video and music are played without
+downloading the full file first. <em>Examples:</em> Netflix, YouTube,
+Spotify.</li>
+<li><strong>Online games:</strong> the game world and scores are kept on
+servers, so players everywhere meet in one place.</li>
+<li><strong>E-learning and online office:</strong> classes and documents
+in the browser. <em>Example:</em> Google Docs.</li>
+</ul>
+<p><strong>Common benefits:</strong></p>
+<ul>
+<li><strong>Accessibility:</strong> use it from any place and
+device.</li>
+<li><strong>Low cost:</strong> free or a small subscription, with no
+server to buy.</li>
+<li><strong>No installation, automatic updates:</strong> always the
+latest version.</li>
+<li><strong>Collaboration:</strong> many people work on the same thing
+together.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

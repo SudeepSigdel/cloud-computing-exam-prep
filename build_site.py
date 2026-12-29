@@ -95,7 +95,7 @@ def eer_svg(src):
     return "".join(out) + "</svg>"
 
 # ---------------- markdown -> html ----------------
-CALL = {"PLAIN": "In plain words", "KEY": "Exam definition", "EXAMPLE": "Example", "EXAM": "Exam tip", "TRAP": "Common mistake", "REMEMBER": "Remember"}
+CALL = {"PLAIN": "In plain words", "WHY": "Understand it", "POINTS": "Points to write, explained", "KEY": "Exam definition", "EXAMPLE": "Example", "EXAM": "Exam tip", "TRAP": "Common mistake", "REMEMBER": "Remember"}
 
 def preprocess(src):
     lines, out, i, fence = src.splitlines(), [], 0, False
@@ -192,7 +192,7 @@ search = []
 def index_entry(url, where, title, body_html):
     text = re.sub(r"<(svg|pre class=\"mermaid\").*?</(svg|pre)>", " ", body_html, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", text))
-    search.append({"u": url, "w": where, "t": title, "x": re.sub(r"\s+", " ", text)[:2500]})
+    search.append({"u": url, "w": where, "t": title, "x": re.sub(r"\s+", " ", text)[:8000]})
 
 def pager(prev, nxt):
     l = f'<a href="{prev[0]}"><small>Previous</small>{html.escape(prev[1])}</a>' if prev else "<span></span>"

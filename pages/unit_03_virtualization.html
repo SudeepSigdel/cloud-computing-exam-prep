@@ -30,19 +30,57 @@ questions. Draw the Type-1 vs Type-2 diagram every time.</p>
 resources</mark> so one machine runs many <mark>isolated VMs</mark>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Most physical servers used to run one application each and stay idle
+for much of the time. Virtualization fixes that waste. A thin layer of
+software, the <strong>hypervisor</strong>, sits between the hardware and
+the operating systems and gives each one the illusion that it has a
+whole computer. It is like dividing one large house into separate flats:
+the same building, but each family has its own door, kitchen and
+lock.</p>
+<p>If you have run Linux inside VirtualBox on a Windows laptop, you have
+already used virtualization.</p>
+</div>
+
 <p><strong>Definition:</strong> Virtualization is the technique of
 creating a <strong>virtual (software-based) version of a physical
 resource</strong> — server, OS, storage, network — so that <strong>one
 physical machine can run multiple isolated virtual machines
 (VMs)</strong>, each with its own OS and apps.</p>
-<p><strong>Why needed:</strong> better hardware utilization (servers
-idle at 10–15 %), lower cost, isolation, easy backup/migration, fast
-provisioning → the <strong>technical foundation of cloud
-computing</strong> (enables multi-tenancy &amp; elasticity).</p>
-<p><strong>Key terms:</strong> <strong>Host</strong> (physical
-machine/OS) · <strong>Guest</strong> (VM/OS) · <strong>VM</strong> ·
-<strong>Hypervisor / VMM</strong> (software that creates &amp; runs
-VMs).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Terms to define:</strong></p>
+<ul>
+<li><strong>Host:</strong> the physical machine (and its operating
+system, if it has one) that supplies the real resources.</li>
+<li><strong>Guest:</strong> the operating system that runs inside a
+virtual machine.</li>
+<li><strong>Virtual machine (VM):</strong> a software computer with its
+own virtual CPU, memory, disk and operating system. It is stored as
+files, so it can be copied and moved.</li>
+<li><strong>Hypervisor, or VMM (virtual machine monitor):</strong> the
+software that creates VMs, shares the hardware among them and keeps them
+apart.</li>
+</ul>
+<p><strong>Why it is needed:</strong></p>
+<ul>
+<li><strong>Better utilization:</strong> several VMs use one server
+fully, where a single application would leave it mostly idle.</li>
+<li><strong>Lower cost:</strong> fewer physical machines, so less power,
+cooling and space.</li>
+<li><strong>Isolation:</strong> if one VM crashes or is infected, the
+others keep running.</li>
+<li><strong>Fast provisioning:</strong> a new VM is created from a
+template in minutes.</li>
+<li><strong>Easy backup and migration:</strong> a VM is a set of files,
+so it can be saved, or moved to another server.</li>
+<li><strong>Base of cloud computing:</strong> it makes
+<em>multi-tenancy</em> (many customers on one machine) and
+<em>elasticity</em> (adding and removing capacity) possible.</li>
+</ul>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart TB&#10;    subgraph Physical Server&#10;      VM1["VM1 : Linux + App"]&#10;      VM2["VM2 : Windows + App"]&#10;      VM3["VM3 : Linux + App"]&#10;      HV["Hypervisor (VMM)"]&#10;      HW["Hardware (CPU, RAM, disk, NIC)"]&#10;      VM1 --&gt; HV&#10;      VM2 --&gt; HV&#10;      VM3 --&gt; HV&#10;      HV --&gt; HW&#10;    end</pre></figure>
 </section><section class="topic must" id="3-2-types-of-virtualization" data-sec="3-2-types-of-virtualization"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.2 Types of Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
@@ -53,6 +91,16 @@ VMs).</p>
 
 <p><mark>Server, OS, storage, network, desktop, application, data and
 memory</mark> virtualization.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The basic trick is always the same: put a software layer over
+something physical, and show users a cleaner, more flexible version.
+What changes is <strong>the thing being hidden</strong>: a server, an
+operating system, disks, a network, a desktop or an application. For
+each type in the exam, write what is virtualized, what the user sees,
+one benefit and one example.</p>
 </div>
 
 <div class="tw"><table>
@@ -106,6 +154,39 @@ memory</mark> virtualization.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Server (hardware) virtualization:</strong> one physical
+server is divided into many virtual servers, each with its own operating
+system. <em>Benefit:</em> fewer machines do the same work.
+<em>Example:</em> VMware ESXi.</li>
+<li><strong>Operating-system virtualization:</strong> one
+operating-system kernel runs many isolated environments called
+<strong>containers</strong>. There is no separate OS in each, so they
+start in seconds and use little memory. <em>Example:</em> Docker.</li>
+<li><strong>Storage virtualization:</strong> many physical disks are
+combined and shown as one large logical disk. <em>Benefit:</em> you can
+add disks without users noticing. <em>Example:</em> SAN (storage area
+network).</li>
+<li><strong>Network virtualization:</strong> one physical network is
+divided into separate logical networks, or several are joined into one,
+by software. <em>Benefit:</em> departments are kept apart without
+separate cables. <em>Examples:</em> VLAN, VPN, VMware NSX.</li>
+<li><strong>Desktop virtualization (VDI):</strong> the user's desktop
+runs on a central server and only the screen is sent to the user.
+<em>Benefit:</em> the same desktop from any device, and data stays in
+the office. <em>Example:</em> Citrix.</li>
+<li><strong>Application virtualization:</strong> an application runs
+without being installed on the user's computer. <em>Benefit:</em> no
+conflicts between programs. <em>Example:</em> Microsoft App-V.</li>
+<li><strong>Data virtualization:</strong> data from many sources is
+shown as one view, without copying it to one place. <em>Example:</em>
+one report over a database, a file and a web service.</li>
+<li><strong>Memory virtualization:</strong> the RAM of several servers
+is pooled, so an application can use more than one machine has.</li>
+</ul>
+</div>
 </section><section class="topic must" id="3-3-implementation-levels-of-virtualization" data-sec="3-3-implementation-levels-of-virtualization"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.3 Implementation Levels of Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>At which layer the pretending happens.</p>
@@ -115,6 +196,17 @@ memory</mark> virtualization.</p>
 
 <p>Five levels, bottom to top: <mark>ISA, hardware (HAL), operating
 system, library, application</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A computer is built in layers: hardware instructions at the bottom,
+then the operating system, then libraries, then applications. You can
+insert the "pretend" layer between any two of them, and each choice
+gives a level of virtualization. <strong>Lower levels</strong> can
+imitate a completely different machine, but translating is slow or
+complex. <strong>Higher levels</strong> are light, but isolate less or
+support only certain programs.</p>
 </div>
 
 <p>From bottom (closest to hardware) to top:</p>
@@ -156,6 +248,37 @@ system, library, application</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>1. Instruction set architecture (ISA) level:</strong>
+software reads each instruction meant for one kind of CPU and carries it
+out on another. This is called <strong>emulation</strong>.
+<em>Good:</em> runs old or foreign programs on any machine.
+<em>Bad:</em> very slow, since every instruction is translated.
+<em>Examples:</em> Bochs, QEMU.</li>
+<li><strong>2. Hardware abstraction layer (HAL) level:</strong> a
+hypervisor creates virtual CPU, memory and devices directly on the
+hardware, so each VM can run a full operating system. <em>Good:</em>
+fast, with strong isolation. <em>Bad:</em> harder to build. This is the
+main level used in clouds. <em>Examples:</em> Xen, VMware, KVM.</li>
+<li><strong>3. Operating-system level:</strong> the kernel creates
+isolated containers that share it. <em>Good:</em> starts quickly and
+uses few resources. <em>Bad:</em> all containers must use the same
+kernel type, and isolation is weaker. <em>Examples:</em> Docker,
+OpenVZ.</li>
+<li><strong>4. Library (user-level API) level:</strong> calls that a
+program makes to its libraries are caught and translated into calls that
+the host understands. <em>Good:</em> no full guest OS is needed.
+<em>Bad:</em> not every program works. <em>Example:</em> WINE runs
+Windows programs on Linux.</li>
+<li><strong>5. Application level:</strong> a program is compiled to an
+intermediate code (<em>bytecode</em>), and a small virtual machine for
+that language runs it. <em>Good:</em> the same program runs on any
+system. <em>Bad:</em> only for programs of that platform.
+<em>Examples:</em> Java Virtual Machine, .NET CLR.</li>
+</ul>
+</div>
 </section><section class="topic must" id="3-4-benefits-of-virtualization" data-sec="3-4-benefits-of-virtualization"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.4 Benefits of Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Why anyone bothers: fewer machines, safer separation, easy
@@ -168,25 +291,54 @@ copying.</p>
 easy backup and migration.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Take a college with ten servers, each about 10 % busy. With
+virtualization the same ten systems can run on two or three machines.
+The college saves electricity and space, and when one machine needs
+repair, its virtual servers are simply moved to another. All the
+benefits below follow from two facts: <strong>many VMs share one
+machine</strong>, and <strong>a VM is just a set of files</strong>.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Benefits:</strong></p>
 <ol type="1">
-<li><strong>Better resource utilization</strong> (consolidation of
-servers)</li>
-<li><strong>Cost reduction</strong> — fewer machines, power, cooling,
-space</li>
-<li><strong>Isolation</strong> and security between VMs; fault
-containment</li>
-<li><strong>Rapid provisioning &amp; scalability</strong></li>
-<li><strong>Easy backup, snapshot, disaster recovery, live
-migration</strong></li>
-<li><strong>Testing/dev environments</strong>; run multiple OSs on one
-box</li>
-<li><strong>Hardware independence</strong> (portability)</li>
-<li><strong>High availability</strong>, easier management; <strong>green
-IT</strong></li>
+<li><strong>Better resource utilization:</strong> idle capacity is used,
+because several VMs share one server. Putting many servers onto few is
+called <strong>server consolidation</strong>.</li>
+<li><strong>Cost reduction:</strong> fewer machines mean less money for
+hardware, power, cooling and space.</li>
+<li><strong>Isolation:</strong> each VM is separate, so a crash or virus
+in one does not spread directly to the others.</li>
+<li><strong>Rapid provisioning:</strong> a new server is made by copying
+a template, in minutes instead of days.</li>
+<li><strong>Backup and recovery:</strong> a <strong>snapshot</strong>
+saves the exact state of a VM at one moment. If an update fails, you go
+back to it.</li>
+<li><strong>Live migration:</strong> a running VM is moved to another
+physical server with almost no interruption, so hardware can be repaired
+without stopping the service.</li>
+<li><strong>Testing and development:</strong> Windows and several Linux
+versions can run on one computer, and a broken test machine is simply
+deleted.</li>
+<li><strong>Hardware independence:</strong> a VM sees standard virtual
+hardware, so it runs on different physical machines.</li>
+<li><strong>Green IT:</strong> fewer machines use less energy.</li>
 </ol>
-<p><strong>Drawbacks:</strong> overhead/performance loss, single point
-of failure (host), VM sprawl, licensing, security of hypervisor, needs
-skills.</p>
+<p><strong>Drawbacks:</strong></p>
+<ul>
+<li><strong>Performance overhead:</strong> the hypervisor itself uses
+some CPU and memory.</li>
+<li><strong>Single point of failure:</strong> if the physical host
+fails, all its VMs stop, unless they can restart elsewhere.</li>
+<li><strong>VM sprawl:</strong> VMs are so easy to create that many are
+forgotten, wasting resources and missing security updates.</li>
+<li><strong>Licensing and skills:</strong> software licences can be
+costly, and trained staff are needed.</li>
+</ul>
+</div>
 </section><section class="topic must" id="3-5-server-virtualization" data-sec="3-5-server-virtualization"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.5 Server Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Cutting one server into several virtual servers.</p>
@@ -196,6 +348,17 @@ skills.</p>
 
 <p><mark>Full (guest unchanged), para (guest modified, hypercalls),
 hardware-assisted and OS-level</mark> virtualization.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>An operating system expects to be the boss of the hardware. When
+several run on one machine, only the hypervisor can be the boss, so the
+sensitive (<em>privileged</em>) instructions of each guest must be
+controlled somehow. The approaches differ in <strong>how that is
+done</strong>: catch the instructions secretly (full), ask the guest to
+cooperate (para), get help from the CPU (hardware-assisted), or avoid
+separate kernels altogether (OS-level).</p>
 </div>
 
 <p>Partitioning one physical server into <strong>multiple isolated
@@ -234,11 +397,43 @@ VT-x/AMD-V)</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Advantages:</strong> server consolidation, isolation,
-migration. <strong>Technique details:</strong> <strong>CPU
-virtualization</strong> (trap &amp; emulate), <strong>memory
-virtualization</strong> (shadow page tables / EPT), <strong>I/O
-virtualization</strong> (virtual devices).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Approaches:</strong></p>
+<ul>
+<li><strong>Full virtualization:</strong> the guest OS is not changed
+and does not know that it is virtual. The hypervisor catches privileged
+instructions (<em>trap</em>) and imitates them (<em>emulate</em>), or
+rewrites them while running (<em>binary translation</em>).
+<em>Good:</em> any OS works. <em>Bad:</em> extra work slows it
+down.</li>
+<li><strong>Para-virtualization:</strong> the guest OS is modified and
+knows that it is virtual. Instead of a privileged instruction, it makes
+a <strong>hypercall</strong>, which is a direct request to the
+hypervisor. <em>Good:</em> faster. <em>Bad:</em> the OS source must be
+changed, so closed systems are difficult.</li>
+<li><strong>Hardware-assisted virtualization:</strong> the CPU has
+special features (Intel <strong>VT-x</strong>, AMD
+<strong>AMD-V</strong>) that let guests run directly and pass control to
+the hypervisor when needed. <em>Good:</em> fast, with an unmodified
+guest. This is the normal method today.</li>
+<li><strong>OS-level virtualization:</strong> no hypervisor and no guest
+OS; containers share the host's kernel. <em>Good:</em> very light.
+<em>Bad:</em> weaker isolation, and the same kernel type only.</li>
+</ul>
+<p><strong>What has to be virtualized:</strong></p>
+<ul>
+<li><strong>CPU virtualization:</strong> sharing processor time among
+VMs and controlling privileged instructions.</li>
+<li><strong>Memory virtualization:</strong> mapping each VM's "own"
+memory to real memory, using <em>shadow page tables</em> or the CPU's
+<em>extended page tables</em> (EPT).</li>
+<li><strong>I/O virtualization:</strong> giving each VM virtual disks
+and network cards that share the real ones.</li>
+</ul>
+<p><strong>Advantages:</strong> server consolidation, isolation between
+applications, and easy migration of servers.</p>
+</div>
 </section><section class="topic must" id="3-6-hypervisor-its-types" data-sec="3-6-hypervisor-its-types"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.6 Hypervisor &amp; Its Types</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The manager program that creates virtual machines and shares out the
@@ -249,6 +444,16 @@ hardware.</p>
 
 <p><mark>Type 1 runs directly on hardware; Type 2 runs on top of a host
 operating system.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The hypervisor is like the manager of a building: it decides who gets
+which flat, how much water and power each receives, and makes sure
+nobody enters another's flat. The two types differ by one question:
+<strong>is there an ordinary operating system underneath it?</strong>
+Type 1 replaces the operating system. Type 2 is installed like any other
+program, as VirtualBox is on your laptop.</p>
 </div>
 
 <p><strong>Hypervisor (VMM):</strong> software/firmware layer that
@@ -292,6 +497,36 @@ resources to them.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Jobs of a hypervisor:</strong></p>
+<ul>
+<li><strong>Create and control VMs:</strong> start, stop, pause, copy
+and delete them.</li>
+<li><strong>Allocate resources:</strong> divide CPU time, memory, disk
+and network among the VMs.</li>
+<li><strong>Isolate VMs:</strong> make sure that one cannot read or
+disturb another.</li>
+<li><strong>Support migration and snapshots:</strong> move a running VM,
+or save its state.</li>
+</ul>
+<p><strong>The two types:</strong></p>
+<ul>
+<li><strong>Type 1 (bare-metal or native):</strong> installed directly
+on the hardware, with no host OS. Requests go straight from hypervisor
+to hardware, so it is <strong>fast</strong>, and with less software
+underneath there is less to attack, so it is <strong>more
+secure</strong>. Used in data centres and clouds. <em>Examples:</em>
+VMware ESXi, Hyper-V, Xen.</li>
+<li><strong>Type 2 (hosted):</strong> runs as an application on a normal
+OS such as Windows. Each request passes through the host OS, so it is
+<strong>slower</strong>, and if the host OS fails, all VMs fail. It is
+<strong>easy to install</strong>, so it suits learning and testing.
+<em>Examples:</em> VirtualBox, VMware Workstation.</li>
+</ul>
+<p><strong>About KVM:</strong> it is part of the Linux kernel and turns
+Linux itself into a hypervisor, so it is usually classed as Type 1.</p>
+</div>
 </section><section class="topic imp" id="3-7-virtualization-software" data-sec="3-7-virtualization-software"><div class="tags"><span class="pri p2">Important</span></div><h2>3.7 Virtualization Software</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The products you can name in the exam.</p>
@@ -301,6 +536,18 @@ resources to them.</p>
 
 <p><mark>VMware, Hyper-V, Xen, KVM, VirtualBox</mark>; Docker for
 containers.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p><strong>Virtualization software</strong> is the actual product that
+creates and manages virtual machines. If a question says "explain
+virtualization software", define the term, name four or five products,
+and say for each its type, who makes it and where it is used. The names
+fall into three groups: <strong>hypervisors</strong> (make VMs),
+<strong>container tools</strong> (make containers) and
+<strong>management platforms</strong> (control many hypervisors
+together).</p>
 </div>
 
 <div class="tw"><table>
@@ -341,6 +588,31 @@ containers.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>VMware:</strong> the best-known commercial family.
+<strong>ESXi</strong> is the Type 1 hypervisor for servers,
+<strong>vSphere</strong> manages many of them, and
+<strong>Workstation</strong> is the Type 2 product for desktops.</li>
+<li><strong>Microsoft Hyper-V:</strong> a Type 1 hypervisor that comes
+with Windows Server; a natural choice for companies already using
+Windows.</li>
+<li><strong>Xen:</strong> an open-source Type 1 hypervisor known for
+para-virtualization. Amazon's early cloud was built on it.</li>
+<li><strong>KVM (Kernel-based Virtual Machine):</strong> an open-source
+module inside the Linux kernel. It needs a CPU with VT-x or AMD-V, and
+many clouds use it.</li>
+<li><strong>Oracle VirtualBox:</strong> a free Type 2 hypervisor for
+Windows, Linux and macOS, popular with students.</li>
+<li><strong>Docker and LXC:</strong> container tools. They package an
+application with everything it needs, without a separate operating
+system.</li>
+<li><strong>OpenStack:</strong> not a hypervisor, but open-source
+software that controls many hypervisors, storage and networks to build a
+private or public cloud.</li>
+</ul>
+</div>
 </section><section class="topic must" id="3-8-load-balancing" data-sec="3-8-load-balancing"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.8 Load Balancing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Sharing incoming work between servers so none is swamped.</p>
@@ -352,24 +624,74 @@ containers.</p>
 servers</mark> for throughput, response time and availability.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Think of a bank with five counters. If everyone stands at counter 1,
+that clerk is overloaded while four sit idle. A person at the door who
+sends each customer to a free counter is a <strong>load
+balancer</strong>. In the cloud it stands in front of a group of
+servers, receives every request, picks a server by some rule, and stops
+using any server that has failed.</p>
+</div>
+
 <p><strong>Definition:</strong> Distributing incoming requests/workload
 <strong>evenly across multiple servers/VMs</strong> so no single
 resource is overloaded → better <strong>throughput, response time,
 availability, scalability</strong>.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    C["Clients"] --&gt; LB{{"Load balancer"}}&#10;    LB --&gt; S1["Server 1"]&#10;    LB --&gt; S2["Server 2"]&#10;    LB --&gt; S3["Server 3"]</pre></figure>
 
-<p><strong>Algorithms:</strong> <strong>Round robin</strong> ·
-<strong>Weighted round robin</strong> · <strong>Least
-connections</strong> · <strong>Least response time</strong> · <strong>IP
-hash</strong> · <strong>Random</strong>. <strong>Types:</strong> static
-vs dynamic; hardware vs software (HAProxy, Nginx, AWS ELB); centralized
-vs distributed. <strong>Benefits:</strong> high availability (health
-checks, failover), scalability, avoids hotspots, efficient resource use.
-<strong>Challenges:</strong> the balancer itself can be a single point
-of failure (use redundant LBs), session persistence, overhead.
-<strong>In virtualization:</strong> <strong>VM migration / live
-migration</strong> moves VMs from overloaded hosts to underloaded
-hosts.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Algorithms (how a server is chosen):</strong></p>
+<ul>
+<li><strong>Round robin:</strong> requests go to the servers in turn: 1,
+2, 3, 1, 2, 3. Simple, and fine when servers and requests are
+similar.</li>
+<li><strong>Weighted round robin:</strong> a stronger server has a
+higher weight and receives more turns.</li>
+<li><strong>Least connections:</strong> the next request goes to the
+server with the fewest active connections. Good when requests take
+different times.</li>
+<li><strong>Least response time:</strong> the request goes to the server
+that is answering fastest.</li>
+<li><strong>IP hash:</strong> the user's IP address is used to calculate
+the server, so the same user always reaches the same one.</li>
+<li><strong>Random:</strong> a server is picked at random; it works well
+enough with many similar servers.</li>
+</ul>
+<p><strong>Types:</strong></p>
+<ul>
+<li><strong>Static:</strong> follows a fixed rule and does not look at
+the current load. <em>Example:</em> round robin.</li>
+<li><strong>Dynamic:</strong> checks the current load before deciding.
+<em>Example:</em> least connections.</li>
+<li><strong>Hardware or software:</strong> a special device, or a
+program such as Nginx or HAProxy.</li>
+<li><strong>Centralized or distributed:</strong> one balancer decides
+for all, or several share the decision.</li>
+</ul>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li><strong>High availability:</strong> regular <strong>health
+checks</strong> find dead servers and send traffic to healthy ones
+(<em>failover</em>).</li>
+<li><strong>Scalability:</strong> new servers can be added behind the
+balancer without users noticing.</li>
+<li><strong>Better performance:</strong> no server becomes a hotspot, so
+replies are quicker.</li>
+</ul>
+<p><strong>Challenges:</strong></p>
+<ul>
+<li><strong>Single point of failure:</strong> if the only balancer
+fails, everything stops, so a spare one is kept.</li>
+<li><strong>Session persistence:</strong> a user's login or cart may be
+stored on one server, so that user must keep returning to it (<em>sticky
+session</em>).</li>
+</ul>
+<p><strong>In virtualization:</strong> load is also balanced by
+<strong>live migration</strong>, which moves running VMs from an
+overloaded host to a less busy one.</p>
+</div>
 </section><section class="topic imp" id="3-9-infrastructure-requirement-for-virtualization" data-sec="3-9-infrastructure-requirement-for-virtualization"><div class="tags"><span class="pri p2">Important</span></div><h2>3.9 Infrastructure Requirement for Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>What you need to own before you can virtualize.</p>
@@ -381,19 +703,42 @@ hosts.</p>
 hypervisor and management tools.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Virtualization puts many servers on one machine, so that machine must
+be stronger and safer than an ordinary one. If it fails, ten servers
+fail together. That single thought explains the whole list: enough CPU
+and memory for everyone, storage that other hosts can also reach, a fast
+network, and a plan for failure.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ul>
-<li><strong>Hardware:</strong> multi-core CPU with <strong>VT-x /
-AMD-V</strong>, large RAM, fast disk/SAN, multiple NICs.</li>
-<li><strong>Shared storage</strong> (SAN/NAS) for VM migration and
-HA.</li>
-<li><strong>High-bandwidth network</strong>, VLAN, redundancy.</li>
-<li><strong>Hypervisor</strong> + <strong>management software</strong>
-(vCenter, OpenStack).</li>
-<li><strong>Power, cooling, UPS</strong>, data-centre space;
-<strong>backup &amp; DR</strong>.</li>
-<li><strong>Security</strong> tools; <strong>licenses</strong>;
-<strong>skilled staff</strong>; monitoring.</li>
+<li><strong>CPU:</strong> a multi-core processor with <strong>Intel VT-x
+or AMD-V</strong>, the features that let guest systems run directly and
+quickly. More cores allow more VMs.</li>
+<li><strong>Memory (RAM):</strong> usually the first resource to run
+out, because each VM needs its own share.</li>
+<li><strong>Storage:</strong> fast disks with enough space for all the
+VM files. <strong>Shared storage</strong> (SAN or NAS) can be reached by
+every host, so a VM can move to another host or restart there.</li>
+<li><strong>Network:</strong> several network cards, high bandwidth and
+spare links, with <strong>VLANs</strong> (separate logical networks) to
+keep traffic apart.</li>
+<li><strong>Hypervisor:</strong> the software that creates and runs the
+VMs.</li>
+<li><strong>Management software:</strong> one console to control many
+hosts and VMs, such as vCenter or OpenStack.</li>
+<li><strong>Power and cooling:</strong> a <strong>UPS</strong> (battery
+backup) and cooling, since a dense server uses more power and heats
+up.</li>
+<li><strong>Backup and disaster recovery:</strong> copies of the VMs in
+another place.</li>
+<li><strong>Security, licences and skilled staff:</strong> protection
+for the hypervisor, legal licences, and people trained to run it.</li>
 </ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

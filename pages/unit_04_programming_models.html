@@ -32,10 +32,38 @@ the Thread vs Task vs MapReduce comparison. Source: Buyya et al.,
 MapReduce</mark>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If one person counts a million votes, it takes weeks. With a hundred
+people it can be done in a day, but only if somebody <strong>divides the
+ballots, coordinates the counting and adds the results</strong>.
+Programs have the same problem. Renting a hundred machines does not make
+a program faster by itself; it must be written so that parts can run at
+the same time. A <strong>programming model</strong> is a ready pattern
+for doing this.</p>
+</div>
+
 <p>Cloud offers <strong>many processors/VMs</strong>. To exploit them,
 applications must be split into <strong>concurrent units of
 work</strong>. Three abstractions, from low- to high-level:
 <strong>Threads → Tasks → MapReduce</strong>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Concurrent units of work:</strong> parts of a program that
+can make progress at the same time.</li>
+<li><strong>Thread model (low level):</strong> you create and control
+each worker yourself. Most control, most work.</li>
+<li><strong>Task model (middle level):</strong> you describe the jobs,
+and a scheduler chooses the machines.</li>
+<li><strong>MapReduce model (high level):</strong> you write two
+functions, and the framework does the rest. Least control, least
+work.</li>
+<li><strong>Reasons for parallel programming:</strong> results come
+<em>faster</em>, <em>larger data</em> can be handled than one machine
+can store, and the rented machines are <em>fully used</em>.</li>
+</ul>
+</div>
 </section><section class="topic must" id="4-2-thread-programming" data-sec="4-2-thread-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.2 Thread Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>You manage the workers yourself: create them, coordinate them, stop
@@ -48,6 +76,19 @@ them.</p>
 shares its memory</mark>; the programmer handles synchronization.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A <strong>process</strong> is a running program with its own memory.
+A <strong>thread</strong> is one worker inside it. When you type in a
+word processor, one thread shows the letters, another checks spelling
+and a third saves the file. All of them see the same document because
+they <strong>share memory</strong>.</p>
+<p>Sharing makes threads quick, and also dangerous: two threads changing
+the same value at the same moment can spoil it. So the programmer must
+make them take turns, which is called
+<strong>synchronization</strong>.</p>
+</div>
+
 <p><strong>Thread</strong> = smallest unit of execution inside a
 <strong>process</strong>; threads of a process <strong>share
 memory</strong> (heap, code, data) but have own stack/registers.</p>
@@ -56,15 +97,43 @@ memory</strong> (heap, code, data) but have own stack/registers.</p>
 threads</strong> to achieve concurrency (Java <code>Thread</code>, POSIX
 pthreads, .NET <code>Thread</code>). In cloud (Aneka): <em>Aneka Thread
 Model</em> runs "distributed threads" on remote nodes.</p>
-<p><strong>Thread life cycle:</strong> New → Runnable → Running →
-Waiting/Blocked → Terminated.</p>
-<p><strong>Issues:</strong> race conditions, <strong>deadlock</strong>,
-starvation, <strong>synchronization</strong> (locks, semaphores,
-monitors, <code>synchronized</code>), overhead of context switch,
-shared-memory bound (one machine).</p>
-<p><strong>Pros:</strong> fine-grained control, efficient in shared
-memory. <strong>Cons:</strong> hard to write/debug, programmer handles
-all synchronization, does not scale naturally across machines.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Life cycle of a thread:</strong></p>
+<ul>
+<li><strong>New:</strong> the thread object is created but not
+started.</li>
+<li><strong>Runnable:</strong> it is ready and waiting for the CPU.</li>
+<li><strong>Running:</strong> the CPU is executing it.</li>
+<li><strong>Waiting / blocked:</strong> it has paused, for example until
+a file is read or a lock is free.</li>
+<li><strong>Terminated:</strong> its work is finished.</li>
+</ul>
+<p><strong>Problems to handle:</strong></p>
+<ul>
+<li><strong>Race condition:</strong> the result depends on which thread
+happens to run first. <em>Example:</em> two threads read a balance of
+100, both add 50, and the final value is 150 instead of 200.</li>
+<li><strong>Synchronization:</strong> controlling access so that only
+one thread uses shared data at a time. The tools are
+<strong>locks</strong>, <strong>semaphores</strong> and
+<strong>monitors</strong>.</li>
+<li><strong>Deadlock:</strong> two threads wait for each other for ever.
+A holds lock 1 and wants lock 2; B holds lock 2 and wants lock 1.</li>
+<li><strong>Starvation:</strong> a thread never gets its turn, because
+others are always preferred.</li>
+<li><strong>Context-switch overhead:</strong> time is lost whenever the
+CPU changes from one thread to another.</li>
+</ul>
+<p><strong>Advantages:</strong> quick communication through shared
+memory, and fine control over execution.</p>
+<p><strong>Disadvantages:</strong> hard to write and debug, all
+synchronization is the programmer's job, and ordinary threads cannot go
+beyond one machine.</p>
+<p><strong>In the cloud:</strong> Aneka's <em>Thread Model</em> offers
+"distributed threads". They are written like normal threads but run on
+remote nodes, so they do not share memory as local threads do.</p>
+</div>
 </section><section class="topic must" id="4-3-task-programming" data-sec="4-3-task-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.3 Task Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>You describe jobs; the system decides who runs them and when.</p>
@@ -74,6 +143,16 @@ all synchronization, does not scale naturally across machines.</p>
 
 <p>A task is an <mark>independent unit of work placed by a
 scheduler</mark>: HPC, HTC or MTC.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>With threads you manage workers. With tasks you only write a
+<strong>to-do list</strong>. Imagine giving a courier office 500
+parcels: you say what must be delivered, and the office decides which
+rider takes which parcel. If a rider falls ill, the parcel goes to
+another. A task carries its own input, program and output, so it can run
+on any machine, and it can be run again if it fails.</p>
 </div>
 
 <p><strong>Task</strong> = a <strong>unit of work</strong> (a piece of
@@ -105,12 +184,47 @@ time</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Task models:</strong> bag-of-tasks (independent),
-<strong>workflow / DAG</strong> (dependencies), parameter sweep.
-<strong>Frameworks:</strong> Aneka Task Programming Model, Condor,
-Globus, Pegasus. <strong>Characteristics:</strong> independent
-execution, scheduling by middleware, fault tolerance (re-run failed
-task), coarse-grained.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Categories of task computing:</strong></p>
+<ul>
+<li><strong>HPC (High-Performance Computing):</strong> one big problem
+solved as fast as possible by processors that communicate constantly
+(<em>tightly coupled</em>). <em>Example:</em> weather simulation using
+<strong>MPI</strong> (Message Passing Interface).</li>
+<li><strong>HTC (High-Throughput Computing):</strong> a very large
+number of independent jobs completed over weeks or months. What matters
+is how many jobs finish, not the speed of one. <em>Example:</em>
+analysing thousands of gene sequences.</li>
+<li><strong>MTC (Many-Task Computing):</strong> between the two: a great
+many short tasks, some depending on others, finished in a short
+time.</li>
+</ul>
+<p><strong>Task models:</strong></p>
+<ul>
+<li><strong>Bag of tasks:</strong> independent tasks that may run in any
+order.</li>
+<li><strong>Workflow (DAG):</strong> tasks with dependencies, drawn as a
+<em>directed acyclic graph</em>: arrows show which task must finish
+first, and there are no loops.</li>
+<li><strong>Parameter sweep:</strong> the same program run many times
+with different input values.</li>
+</ul>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li><strong>Independent execution:</strong> each task carries what it
+needs.</li>
+<li><strong>Automatic scheduling:</strong> middleware chooses the
+machine and the time.</li>
+<li><strong>Fault tolerance:</strong> a failed task is simply run again
+on another node.</li>
+<li><strong>Coarse-grained:</strong> each task is fairly large, so
+little time is lost in communication.</li>
+</ul>
+<p><strong>Frameworks:</strong> Aneka Task Model, Condor (uses idle
+computers), Globus (grid toolkit) and Pegasus (scientific
+workflows).</p>
+</div>
 </section><section class="topic must" id="4-4-mapreduce-programming" data-sec="4-4-mapreduce-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.4 MapReduce Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Many workers each count their own part, then results are added up by
@@ -121,6 +235,21 @@ key.</p>
 
 <p>MapReduce processes large data in parallel with <mark>map(k1,v1) →
 list(k2,v2)</mark> and <mark>reduce(k2,list(v2)) → list(v3)</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You want to count how often each word appears in a whole library.
+Give each friend one shelf. Each friend writes a slip for every word:
+"cat, 1" (<strong>Map</strong>). The slips are then sorted into piles,
+one pile per word (<strong>Shuffle</strong>). Finally, someone counts
+each pile (<strong>Reduce</strong>). Nobody had to read the whole
+library, and if a friend goes home, their shelf is given to somebody
+else.</p>
+<p>That is all of MapReduce. Google published it in 2004 because writing
+parallel programs by hand for thousands of machines was too difficult.
+With MapReduce, the programmer writes only the map and reduce functions,
+and the framework does the hard part.</p>
 </div>
 
 <p><strong>Definition:</strong> A <strong>programming model + runtime
@@ -139,10 +268,28 @@ with same key.</li>
 <p><strong>Execution flow:</strong></p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    I["Input data&lt;br/&gt;(split into blocks)"] --&gt; M1["Map 1"] &amp; M2["Map 2"] &amp; M3["Map 3"]&#10;    M1 &amp; M2 &amp; M3 --&gt; SH["Shuffle &amp; Sort&lt;br/&gt;(group by key)"]&#10;    SH --&gt; R1["Reduce 1"] &amp; R2["Reduce 2"]&#10;    R1 &amp; R2 --&gt; O["Output files"]</pre></figure>
 
-<p><strong>Phases:</strong> 1) <strong>Input split</strong> 2)
-<strong>Map</strong> 3) (optional <strong>Combiner</strong> — local
-mini-reduce) 4) <strong>Partition + Shuffle + Sort</strong> 5)
-<strong>Reduce</strong> 6) <strong>Output</strong>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Phases:</strong></p>
+<ol type="1">
+<li><strong>Input split:</strong> the big file is cut into pieces,
+commonly 64 or 128 MB, and each piece goes to one map task.</li>
+<li><strong>Map:</strong> your function reads each record and gives out
+intermediate <strong>key-value pairs</strong>, such as (cat, 1).</li>
+<li><strong>Combiner (optional):</strong> adds up values on the same
+machine before sending them, so less data crosses the network.</li>
+<li><strong>Partition:</strong> decides which reducer receives which
+key, usually by <em>hash(key) mod number of reducers</em>.</li>
+<li><strong>Shuffle and sort:</strong> pairs are moved across the
+network, so that all values of one key arrive together, in sorted
+order.</li>
+<li><strong>Reduce:</strong> your function receives a key with all its
+values and combines them, for example by adding.</li>
+<li><strong>Output:</strong> the results are written to the distributed
+file system.</li>
+</ol>
+</div>
+
 <p><strong>Word-count example</strong> — input:
 <code>"cat dog cat"</code>, <code>"dog cat"</code></p>
 <div class="tw"><table>
@@ -171,20 +318,47 @@ mini-reduce) 4) <strong>Partition + Shuffle + Sort</strong> 5)
     for each word w in value:               sum = 0
         Emit(w, 1)                          for each c in counts: sum += c
                                             Emit(word, sum)</code></pre>
-<p><strong>Architecture (master–worker):</strong> <strong>Master
-(JobTracker)</strong> schedules map/reduce tasks, tracks status,
-re-executes failed tasks; <strong>Workers (TaskTrackers)</strong> run
-tasks; data on <strong>GFS / HDFS</strong> (data locality — move
-computation to data). <strong>Fault tolerance:</strong> worker
-heartbeat; failed task re-run on another node; <strong>speculative
-execution</strong> for stragglers; master checkpoint.
-<strong>Applications:</strong> word count, inverted index, distributed
-grep, log analysis, PageRank, sorting, ML.
-<strong>Implementations:</strong> <strong>Hadoop</strong>, Google
-MapReduce, Aneka MapReduce, Amazon EMR, Azure HDInsight.
-<strong>Limitations:</strong> batch-oriented, not suitable for
-iterative/interactive/low-latency jobs, disk I/O heavy (Spark
-improves).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Architecture (master and workers):</strong></p>
+<ul>
+<li><strong>Master (JobTracker in Hadoop 1):</strong> gives map and
+reduce tasks to machines, watches progress and restarts failed
+tasks.</li>
+<li><strong>Workers (TaskTrackers):</strong> run the tasks and report
+back regularly.</li>
+<li><strong>Distributed file system (GFS or HDFS):</strong> stores the
+data in blocks on many machines, with copies.</li>
+<li><strong>Data locality:</strong> the program is sent to the machine
+that already holds the data, because moving a small program is cheaper
+than moving a large file.</li>
+</ul>
+<p><strong>Fault tolerance:</strong></p>
+<ul>
+<li><strong>Heartbeat:</strong> each worker sends a regular "I am alive"
+signal. If it stops, the worker is considered dead.</li>
+<li><strong>Re-execution:</strong> its tasks are run again on another
+machine.</li>
+<li><strong>Speculative execution:</strong> a very slow task
+(<em>straggler</em>) is also started on a second machine, and the result
+that finishes first is used.</li>
+</ul>
+<p><strong>Applications:</strong> word count, building a search index,
+searching log files (<em>distributed grep</em>), sorting, and
+PageRank.</p>
+<p><strong>Implementations:</strong> Hadoop, Google MapReduce, Aneka
+MapReduce, Amazon EMR, Azure HDInsight.</p>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li><strong>Batch only:</strong> answers take minutes or hours, so it
+does not suit live queries.</li>
+<li><strong>Poor for iterative work:</strong> machine learning repeats
+steps many times, and each round reads the disk again.</li>
+<li><strong>Heavy disk use:</strong> intermediate results are written to
+disk. <strong>Spark</strong> is faster because it keeps data in
+memory.</li>
+</ul>
+</div>
 </section><section class="topic must" id="4-5-parallel-efficiency-of-mapreduce" data-sec="4-5-parallel-efficiency-of-mapreduce"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.5 Parallel Efficiency of MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Ten machines are rarely ten times faster. This measures how close you
@@ -196,27 +370,69 @@ get.</p>
 <p><mark>Speedup S = T₁ / Tₚ; efficiency E = S / p.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If one worker builds a wall in 10 days, will 10 workers build it in 1
+day? No: they wait for each other, share tools and some steps cannot be
+split. Computers behave the same way. <strong>Speedup</strong> tells you
+how many times faster the job became. <strong>Efficiency</strong> tells
+you how much of the added power was really used. An efficiency of 80 %
+means that 20 % of the power went on waiting, moving data and starting
+tasks.</p>
+</div>
+
 <p>Measures how well adding nodes speeds up a job.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Terms and formulas:</strong></p>
 <ul>
-<li><strong>Speedup</strong> S(p) = T₁ / Tₚ (time on 1 processor ÷ time
-on p processors)</li>
-<li><strong>Parallel efficiency</strong> E(p) = S(p) / p = T₁ / (p · Tₚ)
-→ ideal = 1 (100 %).</li>
-<li><strong>Amdahl's law:</strong> S(p) = 1 / (f + (1−f)/p), where f =
-serial fraction.</li>
+<li><strong>Speedup, S(p) = T₁ / Tₚ:</strong> time on one processor
+divided by time on p processors.</li>
+<li><strong>Parallel efficiency, E(p) = S(p) / p:</strong> speedup
+divided by the number of processors. The ideal is 1, or 100 %.</li>
+<li><strong>Amdahl's law, S(p) = 1 / (f + (1 − f)/p):</strong> here f is
+the <em>serial fraction</em>, the part that cannot be parallel. It shows
+that this part limits the speedup however many machines you add.
+<em>Example:</em> if f = 0.1, the speedup can never pass 10.</li>
 </ul>
-<p><strong>Example:</strong> job takes 100 min on 1 node, 12.5 min on 10
-nodes → S = 8, <strong>E = 8/10 = 80 %</strong>.</p>
-<p><strong>Factors reducing efficiency in MapReduce:</strong> (1)
-<strong>Shuffle/communication overhead</strong> (network) (2)
-<strong>Stragglers / load imbalance / data skew</strong> (3)
-<strong>Serial parts</strong> — job setup, final merge, single reducer
-(4) <strong>Task start-up / scheduling overhead</strong> for small tasks
-(5) <strong>Disk I/O</strong> between phases (6) <strong>Fault
-recovery</strong> re-execution (7) Too many/few tasks vs slots.
-<strong>Improvements:</strong> combiners, good partitioner, data
-locality, speculative execution, right number of map/reduce tasks,
-compress intermediate data, large input splits.</p>
+<p><strong>Worked example:</strong> a job takes 100 minutes on 1 node
+and 12.5 minutes on 10 nodes.</p>
+<ul>
+<li>S = 100 / 12.5 = <strong>8</strong>, so it is 8 times faster.</li>
+<li>E = 8 / 10 = 0.8 = <strong>80 %</strong>, so one fifth of the power
+is lost as overhead.</li>
+</ul>
+<p><strong>What reduces efficiency:</strong></p>
+<ul>
+<li><strong>Shuffle cost:</strong> moving intermediate data across the
+network is often the slowest step.</li>
+<li><strong>Data skew:</strong> one key has far more data than others,
+so one reducer works long after the rest have finished.</li>
+<li><strong>Stragglers:</strong> one slow machine delays the whole job,
+because reduce must wait for every map.</li>
+<li><strong>Serial parts:</strong> job set-up and the final merge cannot
+be divided.</li>
+<li><strong>Start-up overhead:</strong> with many tiny tasks, more time
+goes on starting them than on working.</li>
+<li><strong>Disk I/O:</strong> results are written to disk between the
+phases.</li>
+<li><strong>Failure recovery:</strong> repeated tasks use extra
+time.</li>
+</ul>
+<p><strong>How to improve it:</strong></p>
+<ul>
+<li><strong>Use a combiner:</strong> less data to shuffle.</li>
+<li><strong>Use a good partitioner:</strong> work is spread evenly over
+the reducers.</li>
+<li><strong>Keep data locality:</strong> run each map where its data
+is.</li>
+<li><strong>Use speculative execution:</strong> a second copy of a slow
+task removes the wait.</li>
+<li><strong>Compress intermediate data</strong> and <strong>use
+reasonably large splits</strong>, to reduce transfer and start-up
+costs.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="4-6-enterprise-batch-processing-using-mapreduce" data-sec="4-6-enterprise-batch-processing-using-mapreduce"><div class="tags"><span class="pri p2">Important</span></div><h2>4.6 Enterprise Batch Processing Using MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Large jobs run in bulk on a schedule, like nightly reports.</p>
@@ -228,21 +444,63 @@ compress intermediate data, large input splits.</p>
 MapReduce fits because it is scalable and fault tolerant.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A bank does not calculate interest each time a customer looks at the
+screen. It collects the whole day's transactions and processes them
+together at night. That is <strong>batch processing</strong>: work is
+gathered and run in bulk, with nobody waiting at the keyboard. When the
+nightly data grows to terabytes, one machine cannot finish before
+morning, so companies use MapReduce to spread the job over many cheap
+machines.</p>
+</div>
+
 <p><strong>Batch processing:</strong> running large volumes of data
 <strong>non-interactively, in bulk, on schedule</strong> (nightly) —
 payroll, billing, ETL, log analysis, reports, data warehouse
 loading.</p>
-<p><strong>Why MapReduce fits:</strong> scales on commodity clusters,
-fault tolerant, handles huge
-<strong>unstructured/semi-structured</strong> data, simple model, low
-cost, high throughput. <strong>Typical enterprise uses:</strong>
-web-log/clickstream analysis, <strong>ETL</strong>, recommendation &amp;
-fraud analysis, <strong>sales reports</strong>, indexing/search, sensor
-data, data mining. <strong>Pipeline:</strong> ingest (HDFS) → MapReduce
-jobs (chained) → aggregate → load to DW/BI → report.
-<strong>Tools:</strong> Hadoop, Hive/Pig (SQL-like over MR), Oozie (job
-workflow), Sqoop (import RDBMS), Amazon EMR. <strong>Limits:</strong>
-latency (not real-time), complexity for multi-step jobs.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Why MapReduce suits batch work:</strong></p>
+<ul>
+<li><strong>Scalable:</strong> if data doubles, add machines and leave
+the program unchanged.</li>
+<li><strong>Fault tolerant:</strong> a failed machine does not ruin the
+whole night's run, because only its tasks are repeated.</li>
+<li><strong>Handles any format:</strong> logs, text and JSON can be
+processed, not only neat tables.</li>
+<li><strong>Low cost:</strong> it runs on ordinary (<em>commodity</em>)
+machines with free software.</li>
+<li><strong>High throughput:</strong> it is designed to process a large
+total amount, even if each job is not instant.</li>
+</ul>
+<p><strong>Typical uses:</strong></p>
+<ul>
+<li><strong>ETL (extract, transform, load):</strong> take data from many
+systems, clean it, and load it into a data warehouse.</li>
+<li><strong>Log and clickstream analysis:</strong> find which pages
+visitors open and where they leave.</li>
+<li><strong>Fraud detection and recommendation:</strong> study millions
+of past records to find patterns.</li>
+<li><strong>Reports, billing and payroll:</strong> scheduled summaries
+for the business.</li>
+</ul>
+<p><strong>Steps of a typical pipeline:</strong></p>
+<ol type="1">
+<li><strong>Ingest:</strong> copy raw data into HDFS.</li>
+<li><strong>Process:</strong> run one or more MapReduce jobs, each using
+the output of the last (<em>job chaining</em>).</li>
+<li><strong>Aggregate:</strong> calculate totals and summaries.</li>
+<li><strong>Load:</strong> put the results in a data warehouse.</li>
+<li><strong>Report:</strong> show them in charts for managers.</li>
+</ol>
+<p><strong>Tools:</strong> <strong>Hive</strong> (SQL-like queries
+turned into jobs), <strong>Pig</strong> (data-flow scripts),
+<strong>Oozie</strong> (runs jobs in order), <strong>Sqoop</strong>
+(moves data between databases and Hadoop).</p>
+<p><strong>Limits:</strong> results are not real-time, and a process
+with many steps becomes complicated to manage.</p>
+</div>
 </section><section class="topic must" id="4-7-comparison-thread-vs-task-vs-mapreduce" data-sec="4-7-comparison-thread-vs-task-vs-mapreduce"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.7 Comparison: Thread vs Task vs MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The three programming models side by side.</p>
@@ -253,6 +511,16 @@ latency (not real-time), complexity for multi-step jobs.</p>
 <p>Thread is <mark>low level, shared memory</mark>; task is
 <mark>independent jobs</mark>; MapReduce is <mark>data parallel and
 automatic</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The three models form a ladder. As you climb from thread to task to
+MapReduce, <strong>you write less and control less, and the system does
+more</strong>. For cooking: threads are cooking while controlling every
+hand movement; tasks are giving recipes to several cooks; MapReduce is a
+food factory that asks you only for the "cut" and "mix"
+instructions.</p>
 </div>
 
 <div class="tw"><table>
@@ -327,6 +595,28 @@ automatic</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Level of abstraction:</strong> how much detail is hidden
+from you. Threads hide almost nothing; MapReduce hides nearly
+everything.</li>
+<li><strong>Memory model:</strong> threads share one memory. Tasks and
+MapReduce run on separate machines (<em>shared-nothing</em>), so data is
+passed through files or messages.</li>
+<li><strong>Granularity:</strong> the size of each unit of work. Threads
+are <em>fine-grained</em> (small pieces, frequent communication); tasks
+are <em>coarse-grained</em> (large pieces, little communication).</li>
+<li><strong>Fault tolerance:</strong> in threads you must handle failure
+yourself; a task is run again; MapReduce recovers automatically.</li>
+<li><strong>Scalability:</strong> threads stop at the size of one
+machine, while MapReduce can use thousands.</li>
+<li><strong>When to choose which:</strong> <em>threads</em> for
+responsive or shared-memory work on one machine; <em>tasks</em> for many
+independent jobs or scientific workflows; <em>MapReduce</em> for one
+simple operation over a huge amount of data.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

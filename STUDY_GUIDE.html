@@ -28,18 +28,46 @@ configurable resources</mark>, rapidly provisioned and released with
 minimal management effort.</p>
 </div>
 
-<p><strong>Simple idea:</strong> Instead of buying and running your own
-servers, you <strong>rent computing (servers, storage, software) over
-the Internet</strong> and pay only for what you use — like electricity
-from the grid instead of owning a generator.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Think of electricity. You do not build a power plant to run a fan;
+you plug in, and the meter bills you. Before the cloud, a company had to
+do the opposite with computers: buy servers, find a room, hire staff,
+and still pay when the machines sat idle.</p>
+<p>Cloud computing turns computing into a service like electricity. A
+provider such as Amazon or Google owns huge data centres. You ask for a
+server, storage or software through a website, get it in minutes, use it
+over the Internet, and stop paying when you stop using it.</p>
+</div>
+
 <p><strong>Definition (NIST):</strong> Cloud computing is a model for
 enabling <strong>ubiquitous, convenient, on-demand network
 access</strong> to a <strong>shared pool of configurable computing
 resources</strong> (networks, servers, storage, applications, services)
 that can be <strong>rapidly provisioned and released with minimal
 management effort</strong> or service-provider interaction.</p>
-<p><strong>Key words to write:</strong> on-demand · shared pool ·
-Internet · pay-per-use · rapid provisioning · minimal management.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>On-demand:</strong> you get resources the moment you ask,
+without waiting for hardware to be bought or for staff to set it
+up.</li>
+<li><strong>Shared pool:</strong> the provider keeps one large
+collection of servers, storage and networks, and many customers draw
+from it. Sharing is what makes it cheap.</li>
+<li><strong>Configurable:</strong> you choose what you need, for example
+how much memory, how much disk and which operating system.</li>
+<li><strong>Network access:</strong> everything is reached over the
+Internet, so your location and device do not matter.</li>
+<li><strong>Rapid provisioning and release:</strong>
+<em>provisioning</em> means making a resource ready for use. It takes
+minutes, and giving it back is just as quick.</li>
+<li><strong>Minimal management effort:</strong> the provider repairs
+hardware, replaces disks and maintains the building, so you do not.</li>
+<li><strong>Pay-per-use:</strong> usage is measured, and you pay only
+for the hours, storage or data you actually used.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="1-2-evolution-of-cloud-computing" data-sec="1-2-evolution-of-cloud-computing"><div class="tags"><span class="pri p2">Important</span></div><h2>1.2 Evolution of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How we went from one big shared computer to today's rented
@@ -50,6 +78,17 @@ services.</p>
 
 <p><mark>Mainframe → virtual machines → cluster and grid → utility
 computing → SOA and web → cloud.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The cloud was not invented in one day. Each stage solved one problem
+and left one behind. Mainframes showed that many people can share one
+computer. Virtual machines showed that one computer can act like many.
+Grids joined computers across organisations. Utility computing added the
+meter and the bill. Once fast Internet arrived, these ideas came
+together as the cloud. In the exam, tell it as this story and say
+<strong>what each stage added</strong>.</p>
 </div>
 
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    A["1960s&lt;br/&gt;Mainframes&lt;br/&gt;Time-sharing"] --&gt; B["1970s&lt;br/&gt;Virtual Machines&lt;br/&gt;(IBM VM/370)"]&#10;    B --&gt; C["1990s&lt;br/&gt;Internet, Grid computing&lt;br/&gt;ASP / Utility computing"]&#10;    C --&gt; D["2000s&lt;br/&gt;Web 2.0, SOA&lt;br/&gt;AWS (2006)"]&#10;    D --&gt; E["2008+&lt;br/&gt;Cloud: Azure, GAE,&lt;br/&gt;SaaS/PaaS/IaaS"]</pre></figure>
@@ -100,8 +139,37 @@ computing → SOA and web → cloud.</mark></p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Distributed → Grid → Cloud:</strong> cloud = grid + utility
-billing + virtualization + easy self-service.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Mainframe and time-sharing (1960s):</strong> one very
+expensive computer was used by many people through simple terminals. The
+machine gave each user a small slice of time in turn. <em>It gave the
+cloud:</em> sharing of resources.</li>
+<li><strong>Virtual machines (1970s):</strong> IBM's VM/370 let one
+mainframe run several separate operating systems at once. <em>It gave
+the cloud:</em> isolation between users on the same hardware.</li>
+<li><strong>Cluster computing:</strong> many ordinary computers in one
+place are connected by a fast network and work as a single system.
+<em>It gave the cloud:</em> cheap power that grows by adding
+machines.</li>
+<li><strong>Grid computing:</strong> computers owned by different
+organisations in different places cooperate on one large problem, such
+as scientific simulation. <em>It gave the cloud:</em> sharing across
+locations.</li>
+<li><strong>Utility computing:</strong> computing is sold like water or
+electricity, by the amount used. <em>It gave the cloud:</em> pay-per-use
+billing.</li>
+<li><strong>SOA and web services:</strong> software is offered as
+services that other programs call over the network. <em>It gave the
+cloud:</em> a standard way to deliver services.</li>
+<li><strong>Cloud computing (from about 2006, when AWS launched S3 and
+EC2):</strong> all of the above, offered on demand to anyone with an
+Internet connection.</li>
+</ul>
+<p><strong>One line to remember:</strong> cloud = grid + utility billing
++ virtualization + easy self-service.</p>
+</div>
 </section><section class="topic must" id="1-3-characteristics-of-cloud-computing" data-sec="1-3-characteristics-of-cloud-computing"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.3 Characteristics of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The five things a service must do to be called cloud.</p>
@@ -113,22 +181,56 @@ billing + virtualization + easy self-service.</p>
 rapid elasticity, measured service.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Not everything on the Internet is a cloud. A rented server that takes
+two days and three phone calls to arrive is only hosting. NIST, the US
+standards body, listed five characteristics, and a service must show
+<strong>all five</strong> to be called cloud. Picture an online shop
+during Dashain: it adds servers by itself in minutes, its customers
+arrive from phones and laptops, it shares the provider's machines with
+other companies, it shrinks again after the festival, and it pays only
+for the busy days.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ol type="1">
-<li><strong>On-demand self-service</strong> — user provisions resources
-(server time, storage) automatically, no human help from provider.</li>
-<li><strong>Broad network access</strong> — available over the network
-via standard devices (phone, laptop, tablet).</li>
-<li><strong>Resource pooling (multi-tenancy)</strong> — provider's
-resources serve many customers using a multi-tenant model; resources
-dynamically assigned.</li>
-<li><strong>Rapid elasticity</strong> — capacity scales <strong>out/in
-quickly</strong>, often automatically; appears unlimited.</li>
-<li><strong>Measured service (pay-per-use)</strong> — usage metered,
-monitored, controlled and billed.</li>
+<li><strong>On-demand self-service:</strong> a user can get server time
+or storage automatically, through a web page or API, without talking to
+anyone at the provider. <em>Example:</em> starting an EC2 server at 2
+a.m. with a few clicks.</li>
+<li><strong>Broad network access:</strong> services are available over
+the network and work through standard methods on phones, tablets,
+laptops and workstations. <em>Example:</em> opening the same Google
+Drive file on a phone and a laptop.</li>
+<li><strong>Resource pooling (multi-tenancy):</strong> the provider's
+resources are combined and shared by many customers. They are assigned
+and reassigned according to demand, and the customer usually does not
+know the exact machine or location. <em>Example:</em> two companies'
+virtual machines running on one physical server without seeing each
+other.</li>
+<li><strong>Rapid elasticity:</strong> capacity grows and shrinks
+quickly, often automatically, to match demand. To the user it looks
+unlimited. <em>Example:</em> an exam-result website going from 2 servers
+to 50 for one day.</li>
+<li><strong>Measured service:</strong> the system meters usage (storage,
+processing, bandwidth, active accounts). The meter is used for billing,
+control and reports, so both sides can see what was used.
+<em>Example:</em> paying per GB stored per month.</li>
 </ol>
-<p><em>Extra:</em> agility, reliability/high availability, cost
-reduction, location independence, maintenance by provider, security,
-API/automation.</p>
+<p><strong>Extra characteristics you can add:</strong></p>
+<ul>
+<li><strong>High availability:</strong> copies in several places keep
+the service running when one machine fails.</li>
+<li><strong>Agility:</strong> a new idea can be tried in hours, because
+no hardware has to be bought.</li>
+<li><strong>Location independence:</strong> users work from anywhere,
+and need not know where the servers are.</li>
+<li><strong>Provider maintenance:</strong> updates and repairs are done
+by the provider.</li>
+</ul>
+</div>
 </section><section class="topic must" id="1-4-types-of-cloud-deployment-and-cloud-services-service-ove" data-sec="1-4-types-of-cloud-deployment-and-cloud-services-service-ove"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.4 Types of Cloud (Deployment) and Cloud Services (Service) — overview</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Two separate questions: what do you get (service), and who is it for
@@ -139,6 +241,16 @@ API/automation.</p>
 
 <p>Service models are <mark>IaaS, PaaS, SaaS</mark>; deployment models
 are <mark>public, private, community, hybrid</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Students often mix these two lists because both are called "types of
+cloud". They answer different questions. <strong>Service model</strong>
+asks <em>how much does the provider do for me?</em> <strong>Deployment
+model</strong> asks <em>who is allowed to use this cloud?</em> Every
+cloud has one answer to each question: Gmail, for example, is SaaS
+(service) on a public cloud (deployment).</p>
 </div>
 
 <p>Detail is in Unit 2. Quick table:</p>
@@ -198,6 +310,32 @@ are <mark>public, private, community, hybrid</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Service models (what you get):</strong></p>
+<ul>
+<li><strong>IaaS, Infrastructure as a Service:</strong> you rent the raw
+computer: virtual machines, storage and network. You install and manage
+everything from the operating system upwards.</li>
+<li><strong>PaaS, Platform as a Service:</strong> you rent a ready
+environment for building and running applications. You bring only code
+and data; the provider handles the operating system and servers.</li>
+<li><strong>SaaS, Software as a Service:</strong> you use a finished
+application in a browser. The provider manages everything.</li>
+</ul>
+<p><strong>Deployment models (who uses it):</strong></p>
+<ul>
+<li><strong>Public cloud:</strong> owned by a provider and open to
+anyone who pays.</li>
+<li><strong>Private cloud:</strong> used by one organisation only,
+inside its own building or hosted for it.</li>
+<li><strong>Community cloud:</strong> shared by several organisations
+with the same needs, such as hospitals that follow the same health
+rules.</li>
+<li><strong>Hybrid cloud:</strong> two or more of these joined together,
+so that data and applications can move between them.</li>
+</ul>
+</div>
 </section><section class="topic must" id="1-5-benefits-and-challenges" data-sec="1-5-benefits-and-challenges"><div class="tags"><span class="pri p3">Must know</span></div><h2>1.5 Benefits and Challenges</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>What you gain by using the cloud, and what worries come with it.</p>
@@ -207,6 +345,16 @@ are <mark>public, private, community, hybrid</mark>.</p>
 
 <p>Main benefit: <mark>no upfront cost and elastic scaling</mark>. Main
 challenges: <mark>security, lock-in and downtime</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The cloud is a trade. You give up owning and controlling the
+machines, and in return you avoid the cost and work of running them.
+Almost every <strong>benefit</strong> comes from not owning the
+hardware, and almost every <strong>challenge</strong> comes from the
+same fact: your data and service now depend on somebody else. Keep that
+in mind and both lists are easy to rebuild.</p>
 </div>
 
 <div class="tw"><table>
@@ -253,6 +401,52 @@ providers</td>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Benefits:</strong></p>
+<ul>
+<li><strong>Cost saving:</strong> there is no large purchase at the
+start. Spending moves from <strong>CapEx</strong> (capital expense:
+buying equipment) to <strong>OpEx</strong> (operating expense: monthly
+bills).</li>
+<li><strong>Scalability and elasticity:</strong> resources can be
+increased for a busy period and reduced afterwards, so you neither run
+out nor pay for idle machines.</li>
+<li><strong>Fast deployment:</strong> a server is ready in minutes
+instead of the weeks needed to order and install one.</li>
+<li><strong>Reliability and disaster recovery:</strong> data is copied
+to several machines or data centres, so a fire or disk failure in one
+place does not destroy it.</li>
+<li><strong>Accessibility:</strong> staff can work from any place and
+device with an Internet connection.</li>
+<li><strong>Automatic updates:</strong> the provider installs patches
+and new versions.</li>
+<li><strong>Focus on core business:</strong> a bank can spend its effort
+on banking instead of on running a server room.</li>
+</ul>
+<p><strong>Challenges:</strong></p>
+<ul>
+<li><strong>Security and privacy:</strong> sensitive data sits on shared
+machines owned by another company, so a breach or a dishonest employee
+there affects you.</li>
+<li><strong>Vendor lock-in:</strong> each provider has its own tools and
+formats, so moving to another provider later is difficult and
+expensive.</li>
+<li><strong>Downtime and Internet dependence:</strong> if the provider
+or your connection fails, your work stops.</li>
+<li><strong>Compliance and legal issues:</strong> laws may say where
+data must be kept, but the provider may store it in another
+country.</li>
+<li><strong>Limited control:</strong> you cannot change the provider's
+hardware, and you must accept its rules and maintenance times.</li>
+<li><strong>Latency:</strong> data travels a long distance, so responses
+can be slower than from a local server.</li>
+<li><strong>Lack of standards (interoperability):</strong> services from
+different providers may not work together easily.</li>
+<li><strong>Hidden costs:</strong> charges for moving data out or for
+forgotten servers can make the bill larger than expected.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="1-6-applications-of-cloud-computing" data-sec="1-6-applications-of-cloud-computing"><div class="tags"><span class="pri p2">Important</span></div><h2>1.6 Applications of Cloud Computing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Everyday things that already run on the cloud.</p>
@@ -264,19 +458,54 @@ providers</td>
 CRM/ERP, e-learning, health, banking and streaming</mark>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You already use the cloud every day: Gmail, Google Drive, YouTube and
+eSewa-style mobile apps all keep their data and processing on remote
+servers. In an exam answer, do more than list names. For each area write
+<strong>what is done in the cloud and why the cloud suits it</strong>,
+usually because the load changes, the data is large or many people share
+it.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ul>
-<li><strong>Storage &amp; backup</strong> (Google Drive, Dropbox,
-S3)</li>
-<li><strong>Email &amp; collaboration</strong> (Gmail, Office 365,
-Google Docs)</li>
-<li><strong>Web hosting &amp; app development/testing</strong></li>
-<li><strong>Big-data analytics</strong>, machine learning</li>
-<li><strong>E-commerce, CRM, ERP</strong> (Salesforce)</li>
-<li><strong>Education (e-learning)</strong>, <strong>healthcare</strong>
-(EHR), <strong>banking</strong>, <strong>government</strong></li>
-<li><strong>Gaming / video streaming</strong> (Netflix on AWS),
-<strong>IoT backends</strong>, <strong>disaster recovery</strong></li>
+<li><strong>Storage and backup:</strong> files are kept on the
+provider's servers with extra copies, so a lost laptop does not mean
+lost data. <em>Examples:</em> Google Drive, Dropbox, Amazon S3.</li>
+<li><strong>Email and collaboration:</strong> many people read and edit
+the same document at the same time, because there is only one copy, on
+the server. <em>Examples:</em> Gmail, Google Docs, Office 365.</li>
+<li><strong>Web hosting, development and testing:</strong> developers
+create servers for a test and delete them the same day, paying only for
+those hours.</li>
+<li><strong>Big-data analytics and machine learning:</strong> hundreds
+of machines are rented for a few hours to process huge data, which would
+be too costly to own.</li>
+<li><strong>E-commerce, CRM and ERP:</strong> online shops need to
+handle sale-day traffic. <strong>CRM</strong> (customer relationship
+management) keeps customer records; <strong>ERP</strong> (enterprise
+resource planning) joins finance, stock and staff data.
+<em>Example:</em> Salesforce.</li>
+<li><strong>Education:</strong> online classes, recorded lectures and
+assignments are available to students anywhere. <em>Example:</em> Google
+Classroom.</li>
+<li><strong>Healthcare:</strong> <strong>electronic health records
+(EHR)</strong> let authorised doctors in different hospitals see the
+same patient history.</li>
+<li><strong>Banking and government:</strong> online services reach
+citizens everywhere and can handle rush periods such as tax
+deadlines.</li>
+<li><strong>Streaming and gaming:</strong> video is stored in many
+locations and sent from the nearest one. <em>Example:</em> Netflix runs
+on AWS.</li>
+<li><strong>IoT back-ends:</strong> millions of sensors send small
+readings, and the cloud collects and analyses them.</li>
+<li><strong>Disaster recovery:</strong> a copy of the whole system waits
+in the cloud and starts if the main office fails.</li>
 </ul>
+</div>
 </section><section class="topic imp" id="1-7-cloud-storage" data-sec="1-7-cloud-storage"><div class="tags"><span class="pri p2">Important</span></div><h2>1.7 Cloud Storage</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Your files live on the provider's machines, with copies, and you
@@ -287,6 +516,18 @@ reach them over the Internet.</p>
 
 <p>Cloud storage is <mark>data kept on provider-managed remote servers,
 replicated and billed by usage</mark>: object, block or file.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>When you save a photo to Google Drive, it does not go to "one
+computer". The service cuts it up or copies it, stores the copies on
+several machines, and remembers where they are. If one disk dies,
+another copy is used and you never notice. You see only a simple folder;
+the provider handles disks, copies and failures.</p>
+<p>The three types differ in <strong>how you reach the data</strong>: as
+whole files with a web address (object), as a raw disk (block), or as a
+shared folder (file).</p>
 </div>
 
 <p><strong>Definition:</strong> Data stored on <strong>remote servers
@@ -319,10 +560,45 @@ billed by capacity/usage.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Advantages:</strong> scalable, durable (replication),
-accessible, no hardware to buy. <strong>Concerns:</strong> security,
-privacy, latency, lock-in. <strong>Storage-as-a-Service (StaaS)</strong>
-= renting storage on demand.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Types:</strong></p>
+<ul>
+<li><strong>Object storage:</strong> each file is kept as an
+<em>object</em>: the data, its metadata (information about it) and a
+unique ID. There are no real folders, and you read or write it with web
+requests. Best for photos, videos and backups.</li>
+<li><strong>Block storage:</strong> data is cut into fixed-size blocks
+and offered as a raw disk that you attach to a virtual machine. It is
+fast, so databases and operating systems use it.</li>
+<li><strong>File storage:</strong> a normal shared folder that several
+machines open at once over the network. Best for shared office
+files.</li>
+</ul>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li><strong>Scalable:</strong> the space grows as you add data; you
+never buy a new disk.</li>
+<li><strong>Durable:</strong> <em>durability</em> means data is not
+lost. It comes from <strong>replication</strong>, which is keeping
+several copies in different places.</li>
+<li><strong>Accessible:</strong> you can reach your data from any device
+with Internet.</li>
+<li><strong>Economical:</strong> you pay for the space used, not for the
+disks.</li>
+</ul>
+<p><strong>Concerns:</strong></p>
+<ul>
+<li><strong>Security and privacy:</strong> the provider holds your
+files, so encryption and access control matter.</li>
+<li><strong>Latency:</strong> reading over the Internet is slower than
+reading a local disk.</li>
+<li><strong>Lock-in:</strong> moving many terabytes to another provider
+takes time and costs money.</li>
+</ul>
+<p><strong>Storage as a Service (StaaS)</strong> means renting storage
+on demand in this way.</p>
+</div>
 </section><section class="topic basic" id="1-8-cloud-services-requirements" data-sec="1-8-cloud-services-requirements"><div class="tags"><span class="pri p1">Basics</span></div><h2>1.8 Cloud Services Requirements</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The promises a cloud service has to keep.</p>
@@ -335,15 +611,48 @@ and self-service</mark>, with promises written in an
 <mark>SLA</mark>.</p>
 </div>
 
-<p>What a cloud service must provide: <strong>scalability</strong>,
-<strong>high availability / reliability</strong>, <strong>performance
-(SLA)</strong>, <strong>security &amp; privacy</strong>,
-<strong>interoperability / portability</strong>, <strong>multi-tenancy
-isolation</strong>, <strong>metering &amp; billing</strong>,
-<strong>self-service portal / API</strong>, <strong>monitoring &amp;
-management</strong>, <strong>compliance</strong>. <strong>SLA (Service
-Level Agreement):</strong> contract that states guaranteed availability
-(e.g., 99.9 %), performance and penalties.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If a company moves its whole business to a cloud service, it needs
+promises: that the service stays up, stays safe, and bills correctly.
+Those promises are the <strong>requirements</strong> of a cloud service,
+and they are written down in a contract called the <strong>SLA</strong>.
+For scale, 99.9 % availability still allows about 8.8 hours of downtime
+in a year.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Scalability:</strong> it must handle more users or data by
+adding resources, without being redesigned.</li>
+<li><strong>High availability and reliability:</strong> it must keep
+running, and give correct results, even when some parts fail.</li>
+<li><strong>Performance:</strong> it must respond within the agreed
+time.</li>
+<li><strong>Security and privacy:</strong> it must keep data safe from
+attackers, and personal data hidden from people with no right to see
+it.</li>
+<li><strong>Interoperability and portability:</strong>
+<em>interoperability</em> means working together with other systems.
+<em>Portability</em> means being able to move your application or data
+to another provider.</li>
+<li><strong>Multi-tenancy isolation:</strong> customers share the
+hardware, but none of them can see or disturb another.</li>
+<li><strong>Metering and billing:</strong> usage is measured accurately,
+so the bill is fair and can be checked.</li>
+<li><strong>Self-service portal and API:</strong> users can request and
+control resources themselves, by web page or by program.</li>
+<li><strong>Monitoring and management:</strong> the health and use of
+resources can be watched, and problems raise an alert.</li>
+<li><strong>Compliance:</strong> it must follow the laws and industry
+rules that apply to the data.</li>
+<li><strong>SLA (Service Level Agreement):</strong> the contract between
+provider and customer. It states the promised availability and
+performance, how they are measured, and the penalty or credit if the
+promise is broken.</li>
+</ul>
+</div>
 </section><section class="topic basic" id="1-9-cloud-and-dynamic-infrastructure" data-sec="1-9-cloud-and-dynamic-infrastructure"><div class="tags"><span class="pri p1">Basics</span></div><h2>1.9 Cloud and Dynamic Infrastructure</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Infrastructure that grows and shrinks by itself as the work
@@ -356,19 +665,50 @@ changes.</p>
 pooled resources automatically by policy</mark>.</p>
 </div>
 
-<p><strong>Dynamic infrastructure</strong> = IT infrastructure that
-<strong>automatically adapts</strong> to changing workloads: resources
-are <strong>virtualized, pooled, provisioned/de-provisioned on
-demand</strong>, and managed by <strong>automation &amp;
-orchestration</strong> based on policies.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Imagine a restaurant that must keep the same number of tables and
+waiters every day. On quiet days it wastes money, and on festivals
+people are turned away. Traditional IT works like that: servers are
+bought for the busiest day and sit mostly idle. <strong>Dynamic
+infrastructure</strong> is a restaurant whose tables and waiters appear
+and disappear as guests arrive. It is IT infrastructure that adjusts
+itself to the changing workload, and it is what makes cloud elasticity
+possible.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Traditional and dynamic compared:</strong></p>
 <ul>
-<li>Traditional: static, over-provisioned, manual, silo servers.</li>
-<li>Cloud/dynamic: <strong>virtualization + automation + service
-management + self-service</strong> → right-size capacity, lower cost,
-quicker response.</li>
-<li>Elements: virtualized servers/storage/network · resource pools ·
-monitoring · policy-driven automation · service catalogue.</li>
+<li><strong>Traditional (static):</strong> each application has its own
+fixed server (a <em>silo</em>), changes are made by hand, and extra
+capacity is bought "just in case" (<em>over-provisioning</em>).</li>
+<li><strong>Dynamic (cloud):</strong> applications share pooled
+resources, and software adjusts them automatically.</li>
 </ul>
+<p><strong>Elements of a dynamic infrastructure:</strong></p>
+<ul>
+<li><strong>Virtualization:</strong> servers, storage and networks are
+turned into software versions, so they can be created, moved or removed
+in minutes.</li>
+<li><strong>Resource pool:</strong> all capacity is kept together and
+given to whichever application needs it.</li>
+<li><strong>Monitoring:</strong> the system continuously measures load,
+such as CPU use and number of requests.</li>
+<li><strong>Policy-driven automation:</strong> rules decide what
+happens. <em>Example:</em> "if CPU stays above 70 % for five minutes,
+add one server".</li>
+<li><strong>Orchestration:</strong> many automatic steps are arranged in
+the right order. <em>Example:</em> create the server, install the app,
+then connect it to the load balancer.</li>
+<li><strong>Service catalogue and self-service:</strong> users choose
+from a menu of ready services instead of sending requests to the IT
+department.</li>
+</ul>
+<p><strong>Result:</strong> the right amount of capacity at every
+moment, lower cost, and a quicker response to change.</p>
+</div>
 </section><section class="topic imp" id="1-10-cloud-adoption" data-sec="1-10-cloud-adoption"><div class="tags"><span class="pri p2">Important</span></div><h2>1.10 Cloud Adoption</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How an organisation actually moves to the cloud, step by step.</p>
@@ -380,25 +720,61 @@ monitoring · policy-driven automation · service catalogue.</li>
 optimize.</mark></p>
 </div>
 
-<p><strong>Steps / phases of adopting cloud:</strong></p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p><strong>Cloud adoption</strong> is the process by which an
+organisation decides to use cloud services and moves its applications
+and data there. It is like shifting house. You first check what you own,
+choose the new place, plan the move, take a few boxes first, then move
+everything, and finally settle in and control the bills. Moving
+everything in one night is how things get broken, so adoption is done in
+phases.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Phases of adoption:</strong></p>
 <ol type="1">
-<li><strong>Assess</strong> business needs, workloads, cost–benefit
-(TCO/ROI).</li>
-<li><strong>Choose</strong> deployment model (public/private/hybrid)
-&amp; service model (IaaS/PaaS/SaaS) and provider.</li>
-<li><strong>Plan</strong> security, compliance, migration strategy, SLA,
-exit plan.</li>
-<li><strong>Pilot</strong> with a non-critical workload.</li>
-<li><strong>Migrate</strong> (rehost "lift-and-shift", replatform,
-refactor, replace).</li>
-<li><strong>Operate &amp; optimize</strong> — monitor, govern, control
-costs, train staff.</li>
+<li><strong>Assess:</strong> list the current applications and find
+which ones suit the cloud. Compare the <strong>TCO</strong> (total cost
+of ownership: hardware, power, staff, licences) with cloud cost, and
+estimate the <strong>ROI</strong> (return on investment).</li>
+<li><strong>Choose:</strong> select the service model (IaaS, PaaS or
+SaaS), the deployment model (public, private or hybrid) and the
+provider.</li>
+<li><strong>Plan:</strong> decide security, legal compliance, the order
+of migration, the SLA, and an <strong>exit plan</strong> in case you
+leave the provider later.</li>
+<li><strong>Pilot:</strong> move one small, low-risk application first,
+and learn from the problems.</li>
+<li><strong>Migrate:</strong> move the rest, by one of the methods
+below.</li>
+<li><strong>Operate and optimize:</strong> monitor performance and cost,
+turn off unused resources, apply rules (governance) and train
+staff.</li>
 </ol>
-<p><strong>Drivers:</strong> cost, agility, scalability, innovation.
-<strong>Barriers:</strong> security, compliance, skills, legacy
-integration, lock-in. <strong>Good first candidates:</strong> dev/test,
-backup, email, web apps. <strong>Keep on-premises (or private):</strong>
-highly sensitive/regulated data.</p>
+<p><strong>Ways to migrate:</strong></p>
+<ul>
+<li><strong>Rehost ("lift and shift"):</strong> move the application as
+it is. Fast, but it gains little from the cloud.</li>
+<li><strong>Replatform:</strong> make small changes, such as switching
+to a managed database.</li>
+<li><strong>Refactor:</strong> redesign the application for the cloud.
+Most effort, most benefit.</li>
+<li><strong>Replace:</strong> drop the old application and use a SaaS
+product.</li>
+</ul>
+<p><strong>Drivers (reasons to adopt):</strong> lower cost,
+<em>agility</em> (acting quickly), easy scaling and access to new
+technology.</p>
+<p><strong>Barriers (reasons to hesitate):</strong> security worries,
+legal compliance, lack of skilled staff, old (<em>legacy</em>) systems
+that are hard to connect, and vendor lock-in.</p>
+<p><strong>Good first candidates:</strong> development and testing,
+backup, email and websites, because a failure there does little harm.
+<strong>Keep private:</strong> highly sensitive or regulated data, such
+as core banking records.</p>
+</div>
 </section><section class="topic imp" id="1-11-cloud-vs-related-concepts" data-sec="1-11-cloud-vs-related-concepts"><div class="tags"><span class="pri p2">Important</span></div><h2>1.11 Cloud vs Related Concepts</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Four names that sound alike: cluster, grid, utility and cloud.</p>
@@ -409,6 +785,17 @@ highly sensitive/regulated data.</p>
 <p><mark>Cluster is many machines as one, grid is shared across
 organisations, utility is metered billing, cloud is elastic services on
 demand.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>All four mean "using computing power that is not one single PC", so
+they are easy to mix. Compare them with vehicles. A
+<strong>cluster</strong> is one company's fleet of identical buses. A
+<strong>grid</strong> is many owners lending different vehicles for one
+big job. <strong>Utility</strong> is only the taxi meter. The
+<strong>cloud</strong> is the whole ride-hailing service: request it on
+your phone, get it at once, pay for the distance.</p>
 </div>
 
 <div class="tw"><table>
@@ -452,6 +839,28 @@ demand.</mark></p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Cluster computing:</strong> a group of similar computers in
+one place, joined by a fast network and controlled by one owner, that
+behave as a single powerful system. Used for speed and for backup when
+one machine fails.</li>
+<li><strong>Grid computing:</strong> different kinds of computers,
+belonging to different organisations and places, that cooperate on one
+large task. The machines are <em>loosely coupled</em>, meaning each
+stays independent.</li>
+<li><strong>Utility computing:</strong> a <strong>business
+model</strong> in which computing is metered and paid for by use. It
+describes billing and not a technology.</li>
+<li><strong>Cloud computing:</strong> virtualized, elastic resources
+delivered as services over the Internet, with self-service and
+pay-per-use billing.</li>
+<li><strong>Main difference to state:</strong> a grid collects resources
+<em>for one big problem</em>, while a cloud divides resources <em>among
+many customers</em>, each with their own needs.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the
@@ -521,16 +930,54 @@ the other.</p>
 <mark>back end</mark> built as SaaS on PaaS on IaaS on hardware.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A <strong>reference architecture</strong> is a standard picture that
+everyone can use to talk about cloud systems. Think of a restaurant. The
+dining room, menu and waiter are what you see (front end); the kitchen,
+cooks and store room do the work (back end). You never enter the
+kitchen, and you do not need to. In the cloud, the browser on your phone
+is the dining room, and the provider's data centre is the kitchen.</p>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart TB&#10;    U["Cloud consumers (browser / app)"] --&gt; SaaS&#10;    subgraph Cloud&#10;      SaaS["SaaS — Applications (Gmail, Salesforce)"] --&gt; PaaS["PaaS — Runtime, DB, middleware (App Engine, Azure)"]&#10;      PaaS --&gt; IaaS["IaaS — VMs, storage, network (EC2, S3)"]&#10;      IaaS --&gt; HW["Physical hardware / Data centre + virtualization layer"]&#10;    end</pre></figure>
 
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Two sides:</strong></p>
 <ul>
-<li><strong>Front end:</strong> client devices, browser, interface.
-<strong>Back end:</strong> servers, storage, VMs, management, security.
-Connected through the <strong>Internet</strong>.</li>
-<li><strong>NIST actors:</strong> Cloud <strong>consumer</strong>,
-<strong>provider</strong>, <strong>auditor</strong>,
-<strong>broker</strong>, <strong>carrier</strong>.</li>
+<li><strong>Front end:</strong> everything the user touches: the device,
+the browser or app, and the interface it shows.</li>
+<li><strong>Back end:</strong> everything the provider runs: servers,
+storage, virtual machines, management software and security.</li>
+<li><strong>Network (Internet):</strong> carries requests and replies
+between the two.</li>
 </ul>
+<p><strong>Back-end layers, bottom to top:</strong></p>
+<ul>
+<li><strong>Hardware and virtualization:</strong> physical servers,
+divided into virtual ones by a hypervisor.</li>
+<li><strong>IaaS layer:</strong> offers those virtual servers, storage
+and networks to customers.</li>
+<li><strong>PaaS layer:</strong> adds operating system, runtime and
+database, so that developers can deploy code.</li>
+<li><strong>SaaS layer:</strong> finished applications that people use
+directly.</li>
+</ul>
+<p><strong>Five actors named by NIST:</strong></p>
+<ul>
+<li><strong>Cloud consumer:</strong> the person or organisation that
+uses the service.</li>
+<li><strong>Cloud provider:</strong> the company that owns and runs it,
+such as AWS.</li>
+<li><strong>Cloud auditor:</strong> an independent examiner who checks
+security, privacy and performance.</li>
+<li><strong>Cloud broker:</strong> a middleman who helps consumers
+choose, combine or manage services from several providers.</li>
+<li><strong>Cloud carrier:</strong> the telecom company whose network
+connects consumer and provider.</li>
+</ul>
+</div>
 </section><section class="topic must" id="2-2-service-models" data-sec="2-2-service-models"><div class="tags"><span class="pri p3">Must know</span></div><h2>2.2 Service Models</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How much the provider does for you: a little, more, or
@@ -543,39 +990,81 @@ everything.</p>
 SaaS gives finished software.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Running an application needs a stack of things: building, servers,
+operating system, database, and finally the application. The three
+service models only differ in <strong>where the line is drawn</strong>
+between what the provider manages and what you manage. As you go from
+IaaS to PaaS to SaaS, your work decreases, and so does your control. In
+an exam, write the definition of each, who uses it, what each side
+manages, two examples, and one advantage and one disadvantage.</p>
+</div>
+
 <h3 id="infrastructure-as-a-service-iaas">Infrastructure as a Service
 (IaaS)</h3>
+<p><strong>Definition:</strong> IaaS gives virtual machines, storage and
+networks on demand over the Internet. It is like renting an empty flat:
+the building is ready, and you bring the furniture.</p>
 <ul>
-<li>Provider offers <strong>virtualized compute, storage,
-networking</strong> on demand. User installs OS, middleware, apps.</li>
-<li><strong>Examples:</strong> Amazon EC2/S3, Azure Virtual Machines,
-Google Compute Engine, Rackspace.</li>
-<li><strong>+</strong> full control, no hardware cost, scale fast.
-<strong>−</strong> user must manage OS/patching, needs expertise,
-security shared.</li>
-<li><strong>Use:</strong> hosting websites, test/dev, storage/backup,
-high-performance computing.</li>
+<li><strong>You manage:</strong> operating system, middleware, runtime,
+application and data.</li>
+<li><strong>Provider manages:</strong> buildings, physical servers,
+storage, network and the virtualization layer.</li>
+<li><strong>Used by:</strong> system administrators and IT teams.</li>
+<li><strong>Examples:</strong> Amazon EC2 (servers) and S3 (storage),
+Azure Virtual Machines, Google Compute Engine.</li>
+<li><strong>Advantage, full control:</strong> you can install any
+operating system or software you like.</li>
+<li><strong>Advantage, no hardware cost:</strong> you scale up or down
+in minutes and buy nothing.</li>
+<li><strong>Disadvantage, more work:</strong> you must patch and secure
+the operating system yourself, which needs skilled staff.</li>
+<li><strong>Used for:</strong> website hosting, testing, backup, and
+heavy computing for a short time.</li>
 </ul>
 <h3 id="platform-as-a-service-paas">Platform as a Service (PaaS)</h3>
+<p><strong>Definition:</strong> PaaS gives a ready platform (operating
+system, language runtime, database, web server) on which developers
+build, test and deploy applications. It is like a furnished kitchen: you
+come and cook.</p>
 <ul>
-<li>Provider offers a <strong>development &amp; deployment
-platform</strong> (OS, runtime, database, web server) — developer writes
-only code.</li>
-<li><strong>Examples:</strong> Google App Engine, Microsoft Azure App
-Service, Heroku, AWS Elastic Beanstalk.</li>
-<li><strong>+</strong> faster development, no server management,
-auto-scaling. <strong>−</strong> less control, <strong>vendor
-lock-in</strong>, language/runtime limits.</li>
+<li><strong>You manage:</strong> only your application code and
+data.</li>
+<li><strong>Provider manages:</strong> everything below, including the
+operating system, updates and scaling.</li>
+<li><strong>Used by:</strong> developers.</li>
+<li><strong>Examples:</strong> Google App Engine, Azure App Service,
+Heroku, AWS Elastic Beanstalk.</li>
+<li><strong>Advantage, faster development:</strong> no time is spent
+installing or maintaining servers.</li>
+<li><strong>Advantage, automatic scaling:</strong> the platform adds
+capacity when traffic increases.</li>
+<li><strong>Disadvantage, vendor lock-in:</strong> code written for one
+platform's special services is hard to move elsewhere.</li>
+<li><strong>Disadvantage, limited choice:</strong> you can use only the
+languages and versions that the platform supports.</li>
 </ul>
 <h3 id="software-as-a-service-saas">Software as a Service (SaaS)</h3>
+<p><strong>Definition:</strong> SaaS gives a complete application that
+users open in a browser, usually by subscription. It is like eating in a
+restaurant: you only enjoy the meal.</p>
 <ul>
-<li>Provider hosts a <strong>complete application</strong> accessed
-through browser/thin client; subscription based.</li>
+<li><strong>You manage:</strong> nothing technical; only your accounts,
+settings and the data you enter.</li>
+<li><strong>Provider manages:</strong> the application and everything
+beneath it.</li>
+<li><strong>Used by:</strong> ordinary end users.</li>
 <li><strong>Examples:</strong> Gmail, Google Docs, Office 365,
 Salesforce, Dropbox, Zoom.</li>
-<li><strong>+</strong> no install/maintenance, accessible anywhere,
-auto-updates. <strong>−</strong> little customization, data
-security/privacy, depends on Internet.</li>
+<li><strong>Advantage, no installation or maintenance:</strong> it opens
+in a browser, and updates arrive automatically.</li>
+<li><strong>Advantage, access anywhere:</strong> your work is on the
+server, not on one computer.</li>
+<li><strong>Disadvantage, little customization:</strong> everyone uses
+nearly the same software.</li>
+<li><strong>Disadvantage, data is with the provider:</strong> you depend
+on its security and on your Internet connection.</li>
 </ul>
 <h3 id="comparison-starstarstar">Comparison ⭐⭐⭐</h3>
 <div class="tw"><table>
@@ -626,12 +1115,22 @@ security/privacy, depends on Internet.</li>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Pizza analogy:</strong> IaaS = bring your own dough &amp;
-toppings (kitchen provided); PaaS = pizza base provided, add toppings;
-SaaS = eat ready pizza at restaurant.</p>
-<p><em>Others:</em> <strong>XaaS</strong> — DaaS (Desktop), StaaS
-(Storage), <strong>FaaS / Serverless</strong> (Lambda), DBaaS,
-Security-as-a-Service.</p>
+<p><strong>Pizza analogy:</strong> IaaS = the kitchen is provided and
+you bring dough and toppings; PaaS = the base is provided and you add
+toppings; SaaS = you eat a ready pizza.</p>
+<p><strong>Other "as a service" names (XaaS, anything as a
+service):</strong></p>
+<ul>
+<li><strong>DaaS (Desktop):</strong> your whole desktop runs in the
+cloud and is shown on your screen.</li>
+<li><strong>StaaS (Storage):</strong> storage space rented on
+demand.</li>
+<li><strong>DBaaS (Database):</strong> a database that the provider
+installs, backs up and patches.</li>
+<li><strong>FaaS (Function), or serverless:</strong> you upload one
+small function; it runs only when an event calls it, and you pay per
+run. <em>Example:</em> AWS Lambda.</li>
+</ul>
 </section><section class="topic must" id="2-3-deployment-models" data-sec="2-3-deployment-models"><div class="tags"><span class="pri p3">Must know</span></div><h2>2.3 Deployment Models</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Who is allowed to use the cloud: anyone, one organisation, a group,
@@ -642,6 +1141,16 @@ or a mix.</p>
 
 <p><mark>Public is shared by all, private by one organisation, community
 by similar organisations, hybrid combines two or more.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>This is about <strong>who shares the cloud with you</strong>. Compare
+it with transport. A public cloud is a city bus: cheap and open to all.
+A private cloud is your own car: costly, but only yours. A community
+cloud is a school bus: shared by people with the same purpose. A hybrid
+cloud is using your own car every day and booking a taxi when many
+guests come.</p>
 </div>
 
 <div class="tw"><table>
@@ -692,6 +1201,35 @@ bursting</strong>)</td>
 </tbody>
 </table></div>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    P["Private cloud&lt;br/&gt;(sensitive data)"] &lt;--&gt; H(("Hybrid&lt;br/&gt;link")) &lt;--&gt; PU["Public cloud&lt;br/&gt;(burst / web)"]</pre></figure>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Public cloud:</strong> owned and run by a provider, and
+offered to the general public over the Internet. Many customers share
+the same hardware. It is <em>cheap</em> because the cost is spread over
+many users, and <em>easy</em> because the provider maintains it. The
+weak point is <em>less control</em> over where the data is and how it is
+protected.</li>
+<li><strong>Private cloud:</strong> built for one organisation only. It
+can be in the organisation's own building (<em>on-premises</em>) or
+hosted by another company. It gives the <em>best control and
+security</em>, but the organisation pays for hardware and skilled staff,
+and it can grow only up to the hardware owned.</li>
+<li><strong>Community cloud:</strong> shared by several organisations
+with common needs, such as banks under the same regulations or a group
+of universities. The <em>cost is shared</em> and the rules suit
+everyone, but the members must agree on how it is managed.</li>
+<li><strong>Hybrid cloud:</strong> two or more clouds that stay separate
+but are connected, so data and applications can move between them.
+Sensitive data stays private and public power is used when needed. It is
+<em>flexible</em>, but harder to connect, manage and secure.</li>
+<li><strong>Cloud bursting:</strong> the best-known hybrid use. An
+application normally runs in the private cloud, and the extra load
+"bursts" to a public cloud at peak time. <em>Example:</em> an exam board
+during result day.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="2-4-cloud-design-and-implementation-using-soa" data-sec="2-4-cloud-design-and-implementation-using-soa"><div class="tags"><span class="pri p2">Important</span></div><h2>2.4 Cloud Design and Implementation using SOA</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Build software as small services that find and call each other, then
@@ -703,6 +1241,18 @@ run them on the cloud.</p>
 <p>SOA is <mark>loosely coupled, reusable services</mark> with three
 roles: <mark>provider, registry, consumer</mark> (publish, find,
 bind).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Suppose a ticket-booking website is one huge program. Changing the
+payment part may break the search part. With <strong>SOA</strong>
+(Service-Oriented Architecture), it is split into small services
+(search, payment, email), each doing one business job and offering a
+clear interface. Other programs can use the same payment service. SOA
+tells you <strong>how to design</strong> the software, and the cloud
+gives you <strong>the place to run it</strong> and grow each service
+separately.</p>
 </div>
 
 <p><strong>SOA (Service-Oriented Architecture):</strong> design style in
@@ -721,10 +1271,52 @@ exposed as web services; SOA gives <strong>loose coupling, reusability,
 interoperability, composition (orchestration)</strong>; cloud gives
 elasticity &amp; pay-per-use. <em>Cloud + SOA</em> → "everything as a
 service".</p>
-<p><strong>Implementation steps:</strong> identify business services →
-define interfaces (WSDL/REST API) → implement as stateless services →
-deploy on cloud (IaaS/PaaS) → register in registry → compose/orchestrate
-(BPEL) → secure, monitor, bill.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>The three roles and three actions:</strong></p>
+<ul>
+<li><strong>Service provider:</strong> creates the service and
+<strong>publishes</strong> its description.</li>
+<li><strong>Service registry (broker):</strong> a directory of services,
+like a phone book. Consumers <strong>find</strong> services here. The
+older standard for it is UDDI.</li>
+<li><strong>Service consumer:</strong> the program that needs the
+service. It <strong>binds</strong> to the provider, meaning it connects
+and calls the service.</li>
+</ul>
+<p><strong>Principles of SOA:</strong></p>
+<ul>
+<li><strong>Loose coupling:</strong> services depend on each other as
+little as possible, so one can be changed without breaking the
+rest.</li>
+<li><strong>Reusability:</strong> one service, such as login, is used by
+many applications.</li>
+<li><strong>Interoperability:</strong> services written in different
+languages can work together, because they use standard protocols.</li>
+<li><strong>Composition (orchestration):</strong> small services are
+joined to make a bigger process. <em>Example:</em> booking = check seat
++ take payment + send ticket.</li>
+<li><strong>Statelessness:</strong> a service does not remember earlier
+requests, so any copy of it can answer. This makes scaling easy.</li>
+</ul>
+<p><strong>Steps to implement SOA on the cloud:</strong></p>
+<ol type="1">
+<li><strong>Identify services:</strong> find the separate business jobs,
+such as payment or billing.</li>
+<li><strong>Define interfaces:</strong> write what each service accepts
+and returns, using WSDL or a REST API.</li>
+<li><strong>Build:</strong> write each one as an independent, stateless
+service.</li>
+<li><strong>Deploy:</strong> run them on IaaS or PaaS.</li>
+<li><strong>Register:</strong> list them so that others can find
+them.</li>
+<li><strong>Compose:</strong> connect services into complete business
+processes. BPEL is a language for this.</li>
+<li><strong>Secure, monitor and bill:</strong> control access, watch
+performance and measure use.</li>
+</ol>
+</div>
+
 <div class="tw"><table>
 <thead>
 <tr>
@@ -759,23 +1351,65 @@ personal data?</p>
 privacy is control over personal data.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>These three words sound similar but ask different questions. Suppose
+you keep your gold in a bank locker. <strong>Security</strong> is the
+lock, guard and camera. <strong>Trust</strong> is your belief that the
+bank is honest and will still be there next year.
+<strong>Privacy</strong> is that nobody at the bank tells others what
+you keep. A cloud can be very secure and still break your privacy, for
+example by using your data for advertising. Good answers define all
+three separately and then give the measures for each.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Security</strong> means protecting data and services from
+unauthorised access, change and loss.</p>
 <ul>
-<li><strong>Security:</strong> protect confidentiality, integrity,
-availability (CIA) — authentication, authorization, encryption (at rest
-&amp; in transit), firewalls, IDS, isolation of VMs, backups.</li>
-<li><strong>Trust:</strong> confidence that provider will behave as
-promised — built through <strong>SLAs, audits/certifications (ISO 27001,
-SOC 2), transparency, reputation, third-party assessment</strong>.</li>
-<li><strong>Privacy:</strong> control over personal data — where stored,
-who accesses, retention, <strong>legal jurisdiction</strong>,
-data-protection laws (GDPR); risks: data breaches, insider access, data
-remanence, cross-border storage.</li>
-<li><strong>Shared responsibility model:</strong> provider secures
-<em>the cloud</em> (hardware, hypervisor); customer secures <em>what's
-in the cloud</em> (data, access, config).</li>
-<li>Measures: encryption, IAM + MFA, data masking, audit logs,
-compliance, contract terms.</li>
+<li><strong>Confidentiality, integrity, availability (CIA):</strong>
+only allowed people see the data, nobody alters it secretly, and it is
+reachable when needed.</li>
+<li><strong>Authentication and authorization:</strong>
+<em>authentication</em> checks who you are; <em>authorization</em>
+decides what you may do.</li>
+<li><strong>Encryption:</strong> data is turned into unreadable code,
+both <em>at rest</em> (on disk) and <em>in transit</em> (on the
+network).</li>
+<li><strong>Firewall and IDS:</strong> a <em>firewall</em> blocks
+unwanted traffic; an <em>intrusion detection system</em> raises an alarm
+on suspicious activity.</li>
 </ul>
+<p><strong>Trust</strong> is the customer's confidence that the provider
+will behave as promised. It is built by:</p>
+<ul>
+<li><strong>SLA:</strong> a written promise with penalties.</li>
+<li><strong>Audits and certificates:</strong> independent proof of good
+practice, such as ISO 27001 or SOC 2.</li>
+<li><strong>Transparency and reputation:</strong> the provider openly
+reports its methods and incidents, and has a good record.</li>
+</ul>
+<p><strong>Privacy</strong> is a person's control over their own
+personal data: what is collected, who sees it, and how long it is kept.
+The main risks are:</p>
+<ul>
+<li><strong>Unknown location:</strong> data may be stored in a country
+with different laws (<em>jurisdiction</em>).</li>
+<li><strong>Insider access:</strong> the provider's staff may be able to
+see it.</li>
+<li><strong>Data remanence:</strong> traces of data stay on the disk
+after deletion.</li>
+</ul>
+<p><strong>Shared responsibility model:</strong> the provider protects
+the cloud itself (buildings, hardware, hypervisor), and the customer
+protects what they put in it (data, passwords, settings). Many real
+leaks happen because the customer left a setting open.</p>
+<p><strong>Measures to write:</strong> encryption, identity management
+with <strong>MFA</strong> (multi-factor authentication: password plus a
+second proof such as a phone code), data masking, audit logs, and clear
+contract terms.</p>
+</div>
 </section><section class="topic basic" id="2-6-cloud-architecture-layers" data-sec="2-6-cloud-architecture-layers"><div class="tags"><span class="pri p1">Basics</span></div><h2>2.6 Cloud Architecture Layers</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The stack from the machines at the bottom to the app you see at the
@@ -786,6 +1420,15 @@ top.</p>
 
 <p><mark>Hardware → virtualization → infrastructure → platform →
 application.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A cloud is built in layers, like a building: foundation, structure,
+rooms, and then people living in them. Each layer uses the one below and
+serves the one above, without knowing its inner details. This separation
+is useful, because the provider can replace a broken server without any
+application noticing.</p>
 </div>
 
 <div class="tw"><table>
@@ -818,6 +1461,24 @@ application.</mark></p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Hardware / data-centre layer:</strong> the real machines:
+servers, disks, network switches, power supply and cooling. Everything
+else depends on it.</li>
+<li><strong>Virtualization layer:</strong> a hypervisor divides the
+physical machines into many virtual ones and pools them. This layer
+makes sharing and elasticity possible.</li>
+<li><strong>Infrastructure layer (IaaS):</strong> offers virtual
+machines, storage and networks as a service.</li>
+<li><strong>Platform layer (PaaS):</strong> adds operating system,
+programming runtime and database, so that developers can deploy
+applications directly.</li>
+<li><strong>Application layer (SaaS):</strong> the finished software
+that the end user sees.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the
@@ -889,19 +1550,57 @@ questions. Draw the Type-1 vs Type-2 diagram every time.</p>
 resources</mark> so one machine runs many <mark>isolated VMs</mark>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Most physical servers used to run one application each and stay idle
+for much of the time. Virtualization fixes that waste. A thin layer of
+software, the <strong>hypervisor</strong>, sits between the hardware and
+the operating systems and gives each one the illusion that it has a
+whole computer. It is like dividing one large house into separate flats:
+the same building, but each family has its own door, kitchen and
+lock.</p>
+<p>If you have run Linux inside VirtualBox on a Windows laptop, you have
+already used virtualization.</p>
+</div>
+
 <p><strong>Definition:</strong> Virtualization is the technique of
 creating a <strong>virtual (software-based) version of a physical
 resource</strong> — server, OS, storage, network — so that <strong>one
 physical machine can run multiple isolated virtual machines
 (VMs)</strong>, each with its own OS and apps.</p>
-<p><strong>Why needed:</strong> better hardware utilization (servers
-idle at 10–15 %), lower cost, isolation, easy backup/migration, fast
-provisioning → the <strong>technical foundation of cloud
-computing</strong> (enables multi-tenancy &amp; elasticity).</p>
-<p><strong>Key terms:</strong> <strong>Host</strong> (physical
-machine/OS) · <strong>Guest</strong> (VM/OS) · <strong>VM</strong> ·
-<strong>Hypervisor / VMM</strong> (software that creates &amp; runs
-VMs).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Terms to define:</strong></p>
+<ul>
+<li><strong>Host:</strong> the physical machine (and its operating
+system, if it has one) that supplies the real resources.</li>
+<li><strong>Guest:</strong> the operating system that runs inside a
+virtual machine.</li>
+<li><strong>Virtual machine (VM):</strong> a software computer with its
+own virtual CPU, memory, disk and operating system. It is stored as
+files, so it can be copied and moved.</li>
+<li><strong>Hypervisor, or VMM (virtual machine monitor):</strong> the
+software that creates VMs, shares the hardware among them and keeps them
+apart.</li>
+</ul>
+<p><strong>Why it is needed:</strong></p>
+<ul>
+<li><strong>Better utilization:</strong> several VMs use one server
+fully, where a single application would leave it mostly idle.</li>
+<li><strong>Lower cost:</strong> fewer physical machines, so less power,
+cooling and space.</li>
+<li><strong>Isolation:</strong> if one VM crashes or is infected, the
+others keep running.</li>
+<li><strong>Fast provisioning:</strong> a new VM is created from a
+template in minutes.</li>
+<li><strong>Easy backup and migration:</strong> a VM is a set of files,
+so it can be saved, or moved to another server.</li>
+<li><strong>Base of cloud computing:</strong> it makes
+<em>multi-tenancy</em> (many customers on one machine) and
+<em>elasticity</em> (adding and removing capacity) possible.</li>
+</ul>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart TB&#10;    subgraph Physical Server&#10;      VM1["VM1 : Linux + App"]&#10;      VM2["VM2 : Windows + App"]&#10;      VM3["VM3 : Linux + App"]&#10;      HV["Hypervisor (VMM)"]&#10;      HW["Hardware (CPU, RAM, disk, NIC)"]&#10;      VM1 --&gt; HV&#10;      VM2 --&gt; HV&#10;      VM3 --&gt; HV&#10;      HV --&gt; HW&#10;    end</pre></figure>
 </section><section class="topic must" id="3-2-types-of-virtualization" data-sec="3-2-types-of-virtualization"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.2 Types of Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
@@ -912,6 +1611,16 @@ VMs).</p>
 
 <p><mark>Server, OS, storage, network, desktop, application, data and
 memory</mark> virtualization.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The basic trick is always the same: put a software layer over
+something physical, and show users a cleaner, more flexible version.
+What changes is <strong>the thing being hidden</strong>: a server, an
+operating system, disks, a network, a desktop or an application. For
+each type in the exam, write what is virtualized, what the user sees,
+one benefit and one example.</p>
 </div>
 
 <div class="tw"><table>
@@ -965,6 +1674,39 @@ memory</mark> virtualization.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Server (hardware) virtualization:</strong> one physical
+server is divided into many virtual servers, each with its own operating
+system. <em>Benefit:</em> fewer machines do the same work.
+<em>Example:</em> VMware ESXi.</li>
+<li><strong>Operating-system virtualization:</strong> one
+operating-system kernel runs many isolated environments called
+<strong>containers</strong>. There is no separate OS in each, so they
+start in seconds and use little memory. <em>Example:</em> Docker.</li>
+<li><strong>Storage virtualization:</strong> many physical disks are
+combined and shown as one large logical disk. <em>Benefit:</em> you can
+add disks without users noticing. <em>Example:</em> SAN (storage area
+network).</li>
+<li><strong>Network virtualization:</strong> one physical network is
+divided into separate logical networks, or several are joined into one,
+by software. <em>Benefit:</em> departments are kept apart without
+separate cables. <em>Examples:</em> VLAN, VPN, VMware NSX.</li>
+<li><strong>Desktop virtualization (VDI):</strong> the user's desktop
+runs on a central server and only the screen is sent to the user.
+<em>Benefit:</em> the same desktop from any device, and data stays in
+the office. <em>Example:</em> Citrix.</li>
+<li><strong>Application virtualization:</strong> an application runs
+without being installed on the user's computer. <em>Benefit:</em> no
+conflicts between programs. <em>Example:</em> Microsoft App-V.</li>
+<li><strong>Data virtualization:</strong> data from many sources is
+shown as one view, without copying it to one place. <em>Example:</em>
+one report over a database, a file and a web service.</li>
+<li><strong>Memory virtualization:</strong> the RAM of several servers
+is pooled, so an application can use more than one machine has.</li>
+</ul>
+</div>
 </section><section class="topic must" id="3-3-implementation-levels-of-virtualization" data-sec="3-3-implementation-levels-of-virtualization"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.3 Implementation Levels of Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>At which layer the pretending happens.</p>
@@ -974,6 +1716,17 @@ memory</mark> virtualization.</p>
 
 <p>Five levels, bottom to top: <mark>ISA, hardware (HAL), operating
 system, library, application</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A computer is built in layers: hardware instructions at the bottom,
+then the operating system, then libraries, then applications. You can
+insert the "pretend" layer between any two of them, and each choice
+gives a level of virtualization. <strong>Lower levels</strong> can
+imitate a completely different machine, but translating is slow or
+complex. <strong>Higher levels</strong> are light, but isolate less or
+support only certain programs.</p>
 </div>
 
 <p>From bottom (closest to hardware) to top:</p>
@@ -1015,6 +1768,37 @@ system, library, application</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>1. Instruction set architecture (ISA) level:</strong>
+software reads each instruction meant for one kind of CPU and carries it
+out on another. This is called <strong>emulation</strong>.
+<em>Good:</em> runs old or foreign programs on any machine.
+<em>Bad:</em> very slow, since every instruction is translated.
+<em>Examples:</em> Bochs, QEMU.</li>
+<li><strong>2. Hardware abstraction layer (HAL) level:</strong> a
+hypervisor creates virtual CPU, memory and devices directly on the
+hardware, so each VM can run a full operating system. <em>Good:</em>
+fast, with strong isolation. <em>Bad:</em> harder to build. This is the
+main level used in clouds. <em>Examples:</em> Xen, VMware, KVM.</li>
+<li><strong>3. Operating-system level:</strong> the kernel creates
+isolated containers that share it. <em>Good:</em> starts quickly and
+uses few resources. <em>Bad:</em> all containers must use the same
+kernel type, and isolation is weaker. <em>Examples:</em> Docker,
+OpenVZ.</li>
+<li><strong>4. Library (user-level API) level:</strong> calls that a
+program makes to its libraries are caught and translated into calls that
+the host understands. <em>Good:</em> no full guest OS is needed.
+<em>Bad:</em> not every program works. <em>Example:</em> WINE runs
+Windows programs on Linux.</li>
+<li><strong>5. Application level:</strong> a program is compiled to an
+intermediate code (<em>bytecode</em>), and a small virtual machine for
+that language runs it. <em>Good:</em> the same program runs on any
+system. <em>Bad:</em> only for programs of that platform.
+<em>Examples:</em> Java Virtual Machine, .NET CLR.</li>
+</ul>
+</div>
 </section><section class="topic must" id="3-4-benefits-of-virtualization" data-sec="3-4-benefits-of-virtualization"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.4 Benefits of Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Why anyone bothers: fewer machines, safer separation, easy
@@ -1027,25 +1811,54 @@ copying.</p>
 easy backup and migration.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Take a college with ten servers, each about 10 % busy. With
+virtualization the same ten systems can run on two or three machines.
+The college saves electricity and space, and when one machine needs
+repair, its virtual servers are simply moved to another. All the
+benefits below follow from two facts: <strong>many VMs share one
+machine</strong>, and <strong>a VM is just a set of files</strong>.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Benefits:</strong></p>
 <ol type="1">
-<li><strong>Better resource utilization</strong> (consolidation of
-servers)</li>
-<li><strong>Cost reduction</strong> — fewer machines, power, cooling,
-space</li>
-<li><strong>Isolation</strong> and security between VMs; fault
-containment</li>
-<li><strong>Rapid provisioning &amp; scalability</strong></li>
-<li><strong>Easy backup, snapshot, disaster recovery, live
-migration</strong></li>
-<li><strong>Testing/dev environments</strong>; run multiple OSs on one
-box</li>
-<li><strong>Hardware independence</strong> (portability)</li>
-<li><strong>High availability</strong>, easier management; <strong>green
-IT</strong></li>
+<li><strong>Better resource utilization:</strong> idle capacity is used,
+because several VMs share one server. Putting many servers onto few is
+called <strong>server consolidation</strong>.</li>
+<li><strong>Cost reduction:</strong> fewer machines mean less money for
+hardware, power, cooling and space.</li>
+<li><strong>Isolation:</strong> each VM is separate, so a crash or virus
+in one does not spread directly to the others.</li>
+<li><strong>Rapid provisioning:</strong> a new server is made by copying
+a template, in minutes instead of days.</li>
+<li><strong>Backup and recovery:</strong> a <strong>snapshot</strong>
+saves the exact state of a VM at one moment. If an update fails, you go
+back to it.</li>
+<li><strong>Live migration:</strong> a running VM is moved to another
+physical server with almost no interruption, so hardware can be repaired
+without stopping the service.</li>
+<li><strong>Testing and development:</strong> Windows and several Linux
+versions can run on one computer, and a broken test machine is simply
+deleted.</li>
+<li><strong>Hardware independence:</strong> a VM sees standard virtual
+hardware, so it runs on different physical machines.</li>
+<li><strong>Green IT:</strong> fewer machines use less energy.</li>
 </ol>
-<p><strong>Drawbacks:</strong> overhead/performance loss, single point
-of failure (host), VM sprawl, licensing, security of hypervisor, needs
-skills.</p>
+<p><strong>Drawbacks:</strong></p>
+<ul>
+<li><strong>Performance overhead:</strong> the hypervisor itself uses
+some CPU and memory.</li>
+<li><strong>Single point of failure:</strong> if the physical host
+fails, all its VMs stop, unless they can restart elsewhere.</li>
+<li><strong>VM sprawl:</strong> VMs are so easy to create that many are
+forgotten, wasting resources and missing security updates.</li>
+<li><strong>Licensing and skills:</strong> software licences can be
+costly, and trained staff are needed.</li>
+</ul>
+</div>
 </section><section class="topic must" id="3-5-server-virtualization" data-sec="3-5-server-virtualization"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.5 Server Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Cutting one server into several virtual servers.</p>
@@ -1055,6 +1868,17 @@ skills.</p>
 
 <p><mark>Full (guest unchanged), para (guest modified, hypercalls),
 hardware-assisted and OS-level</mark> virtualization.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>An operating system expects to be the boss of the hardware. When
+several run on one machine, only the hypervisor can be the boss, so the
+sensitive (<em>privileged</em>) instructions of each guest must be
+controlled somehow. The approaches differ in <strong>how that is
+done</strong>: catch the instructions secretly (full), ask the guest to
+cooperate (para), get help from the CPU (hardware-assisted), or avoid
+separate kernels altogether (OS-level).</p>
 </div>
 
 <p>Partitioning one physical server into <strong>multiple isolated
@@ -1093,11 +1917,43 @@ VT-x/AMD-V)</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Advantages:</strong> server consolidation, isolation,
-migration. <strong>Technique details:</strong> <strong>CPU
-virtualization</strong> (trap &amp; emulate), <strong>memory
-virtualization</strong> (shadow page tables / EPT), <strong>I/O
-virtualization</strong> (virtual devices).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Approaches:</strong></p>
+<ul>
+<li><strong>Full virtualization:</strong> the guest OS is not changed
+and does not know that it is virtual. The hypervisor catches privileged
+instructions (<em>trap</em>) and imitates them (<em>emulate</em>), or
+rewrites them while running (<em>binary translation</em>).
+<em>Good:</em> any OS works. <em>Bad:</em> extra work slows it
+down.</li>
+<li><strong>Para-virtualization:</strong> the guest OS is modified and
+knows that it is virtual. Instead of a privileged instruction, it makes
+a <strong>hypercall</strong>, which is a direct request to the
+hypervisor. <em>Good:</em> faster. <em>Bad:</em> the OS source must be
+changed, so closed systems are difficult.</li>
+<li><strong>Hardware-assisted virtualization:</strong> the CPU has
+special features (Intel <strong>VT-x</strong>, AMD
+<strong>AMD-V</strong>) that let guests run directly and pass control to
+the hypervisor when needed. <em>Good:</em> fast, with an unmodified
+guest. This is the normal method today.</li>
+<li><strong>OS-level virtualization:</strong> no hypervisor and no guest
+OS; containers share the host's kernel. <em>Good:</em> very light.
+<em>Bad:</em> weaker isolation, and the same kernel type only.</li>
+</ul>
+<p><strong>What has to be virtualized:</strong></p>
+<ul>
+<li><strong>CPU virtualization:</strong> sharing processor time among
+VMs and controlling privileged instructions.</li>
+<li><strong>Memory virtualization:</strong> mapping each VM's "own"
+memory to real memory, using <em>shadow page tables</em> or the CPU's
+<em>extended page tables</em> (EPT).</li>
+<li><strong>I/O virtualization:</strong> giving each VM virtual disks
+and network cards that share the real ones.</li>
+</ul>
+<p><strong>Advantages:</strong> server consolidation, isolation between
+applications, and easy migration of servers.</p>
+</div>
 </section><section class="topic must" id="3-6-hypervisor-its-types" data-sec="3-6-hypervisor-its-types"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.6 Hypervisor &amp; Its Types</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The manager program that creates virtual machines and shares out the
@@ -1108,6 +1964,16 @@ hardware.</p>
 
 <p><mark>Type 1 runs directly on hardware; Type 2 runs on top of a host
 operating system.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The hypervisor is like the manager of a building: it decides who gets
+which flat, how much water and power each receives, and makes sure
+nobody enters another's flat. The two types differ by one question:
+<strong>is there an ordinary operating system underneath it?</strong>
+Type 1 replaces the operating system. Type 2 is installed like any other
+program, as VirtualBox is on your laptop.</p>
 </div>
 
 <p><strong>Hypervisor (VMM):</strong> software/firmware layer that
@@ -1151,6 +2017,36 @@ resources to them.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Jobs of a hypervisor:</strong></p>
+<ul>
+<li><strong>Create and control VMs:</strong> start, stop, pause, copy
+and delete them.</li>
+<li><strong>Allocate resources:</strong> divide CPU time, memory, disk
+and network among the VMs.</li>
+<li><strong>Isolate VMs:</strong> make sure that one cannot read or
+disturb another.</li>
+<li><strong>Support migration and snapshots:</strong> move a running VM,
+or save its state.</li>
+</ul>
+<p><strong>The two types:</strong></p>
+<ul>
+<li><strong>Type 1 (bare-metal or native):</strong> installed directly
+on the hardware, with no host OS. Requests go straight from hypervisor
+to hardware, so it is <strong>fast</strong>, and with less software
+underneath there is less to attack, so it is <strong>more
+secure</strong>. Used in data centres and clouds. <em>Examples:</em>
+VMware ESXi, Hyper-V, Xen.</li>
+<li><strong>Type 2 (hosted):</strong> runs as an application on a normal
+OS such as Windows. Each request passes through the host OS, so it is
+<strong>slower</strong>, and if the host OS fails, all VMs fail. It is
+<strong>easy to install</strong>, so it suits learning and testing.
+<em>Examples:</em> VirtualBox, VMware Workstation.</li>
+</ul>
+<p><strong>About KVM:</strong> it is part of the Linux kernel and turns
+Linux itself into a hypervisor, so it is usually classed as Type 1.</p>
+</div>
 </section><section class="topic imp" id="3-7-virtualization-software" data-sec="3-7-virtualization-software"><div class="tags"><span class="pri p2">Important</span></div><h2>3.7 Virtualization Software</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The products you can name in the exam.</p>
@@ -1160,6 +2056,18 @@ resources to them.</p>
 
 <p><mark>VMware, Hyper-V, Xen, KVM, VirtualBox</mark>; Docker for
 containers.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p><strong>Virtualization software</strong> is the actual product that
+creates and manages virtual machines. If a question says "explain
+virtualization software", define the term, name four or five products,
+and say for each its type, who makes it and where it is used. The names
+fall into three groups: <strong>hypervisors</strong> (make VMs),
+<strong>container tools</strong> (make containers) and
+<strong>management platforms</strong> (control many hypervisors
+together).</p>
 </div>
 
 <div class="tw"><table>
@@ -1200,6 +2108,31 @@ containers.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>VMware:</strong> the best-known commercial family.
+<strong>ESXi</strong> is the Type 1 hypervisor for servers,
+<strong>vSphere</strong> manages many of them, and
+<strong>Workstation</strong> is the Type 2 product for desktops.</li>
+<li><strong>Microsoft Hyper-V:</strong> a Type 1 hypervisor that comes
+with Windows Server; a natural choice for companies already using
+Windows.</li>
+<li><strong>Xen:</strong> an open-source Type 1 hypervisor known for
+para-virtualization. Amazon's early cloud was built on it.</li>
+<li><strong>KVM (Kernel-based Virtual Machine):</strong> an open-source
+module inside the Linux kernel. It needs a CPU with VT-x or AMD-V, and
+many clouds use it.</li>
+<li><strong>Oracle VirtualBox:</strong> a free Type 2 hypervisor for
+Windows, Linux and macOS, popular with students.</li>
+<li><strong>Docker and LXC:</strong> container tools. They package an
+application with everything it needs, without a separate operating
+system.</li>
+<li><strong>OpenStack:</strong> not a hypervisor, but open-source
+software that controls many hypervisors, storage and networks to build a
+private or public cloud.</li>
+</ul>
+</div>
 </section><section class="topic must" id="3-8-load-balancing" data-sec="3-8-load-balancing"><div class="tags"><span class="pri p3">Must know</span></div><h2>3.8 Load Balancing</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Sharing incoming work between servers so none is swamped.</p>
@@ -1211,24 +2144,74 @@ containers.</p>
 servers</mark> for throughput, response time and availability.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Think of a bank with five counters. If everyone stands at counter 1,
+that clerk is overloaded while four sit idle. A person at the door who
+sends each customer to a free counter is a <strong>load
+balancer</strong>. In the cloud it stands in front of a group of
+servers, receives every request, picks a server by some rule, and stops
+using any server that has failed.</p>
+</div>
+
 <p><strong>Definition:</strong> Distributing incoming requests/workload
 <strong>evenly across multiple servers/VMs</strong> so no single
 resource is overloaded → better <strong>throughput, response time,
 availability, scalability</strong>.</p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    C["Clients"] --&gt; LB{{"Load balancer"}}&#10;    LB --&gt; S1["Server 1"]&#10;    LB --&gt; S2["Server 2"]&#10;    LB --&gt; S3["Server 3"]</pre></figure>
 
-<p><strong>Algorithms:</strong> <strong>Round robin</strong> ·
-<strong>Weighted round robin</strong> · <strong>Least
-connections</strong> · <strong>Least response time</strong> · <strong>IP
-hash</strong> · <strong>Random</strong>. <strong>Types:</strong> static
-vs dynamic; hardware vs software (HAProxy, Nginx, AWS ELB); centralized
-vs distributed. <strong>Benefits:</strong> high availability (health
-checks, failover), scalability, avoids hotspots, efficient resource use.
-<strong>Challenges:</strong> the balancer itself can be a single point
-of failure (use redundant LBs), session persistence, overhead.
-<strong>In virtualization:</strong> <strong>VM migration / live
-migration</strong> moves VMs from overloaded hosts to underloaded
-hosts.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Algorithms (how a server is chosen):</strong></p>
+<ul>
+<li><strong>Round robin:</strong> requests go to the servers in turn: 1,
+2, 3, 1, 2, 3. Simple, and fine when servers and requests are
+similar.</li>
+<li><strong>Weighted round robin:</strong> a stronger server has a
+higher weight and receives more turns.</li>
+<li><strong>Least connections:</strong> the next request goes to the
+server with the fewest active connections. Good when requests take
+different times.</li>
+<li><strong>Least response time:</strong> the request goes to the server
+that is answering fastest.</li>
+<li><strong>IP hash:</strong> the user's IP address is used to calculate
+the server, so the same user always reaches the same one.</li>
+<li><strong>Random:</strong> a server is picked at random; it works well
+enough with many similar servers.</li>
+</ul>
+<p><strong>Types:</strong></p>
+<ul>
+<li><strong>Static:</strong> follows a fixed rule and does not look at
+the current load. <em>Example:</em> round robin.</li>
+<li><strong>Dynamic:</strong> checks the current load before deciding.
+<em>Example:</em> least connections.</li>
+<li><strong>Hardware or software:</strong> a special device, or a
+program such as Nginx or HAProxy.</li>
+<li><strong>Centralized or distributed:</strong> one balancer decides
+for all, or several share the decision.</li>
+</ul>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li><strong>High availability:</strong> regular <strong>health
+checks</strong> find dead servers and send traffic to healthy ones
+(<em>failover</em>).</li>
+<li><strong>Scalability:</strong> new servers can be added behind the
+balancer without users noticing.</li>
+<li><strong>Better performance:</strong> no server becomes a hotspot, so
+replies are quicker.</li>
+</ul>
+<p><strong>Challenges:</strong></p>
+<ul>
+<li><strong>Single point of failure:</strong> if the only balancer
+fails, everything stops, so a spare one is kept.</li>
+<li><strong>Session persistence:</strong> a user's login or cart may be
+stored on one server, so that user must keep returning to it (<em>sticky
+session</em>).</li>
+</ul>
+<p><strong>In virtualization:</strong> load is also balanced by
+<strong>live migration</strong>, which moves running VMs from an
+overloaded host to a less busy one.</p>
+</div>
 </section><section class="topic imp" id="3-9-infrastructure-requirement-for-virtualization" data-sec="3-9-infrastructure-requirement-for-virtualization"><div class="tags"><span class="pri p2">Important</span></div><h2>3.9 Infrastructure Requirement for Virtualization</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>What you need to own before you can virtualize.</p>
@@ -1240,19 +2223,42 @@ hosts.</p>
 hypervisor and management tools.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Virtualization puts many servers on one machine, so that machine must
+be stronger and safer than an ordinary one. If it fails, ten servers
+fail together. That single thought explains the whole list: enough CPU
+and memory for everyone, storage that other hosts can also reach, a fast
+network, and a plan for failure.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ul>
-<li><strong>Hardware:</strong> multi-core CPU with <strong>VT-x /
-AMD-V</strong>, large RAM, fast disk/SAN, multiple NICs.</li>
-<li><strong>Shared storage</strong> (SAN/NAS) for VM migration and
-HA.</li>
-<li><strong>High-bandwidth network</strong>, VLAN, redundancy.</li>
-<li><strong>Hypervisor</strong> + <strong>management software</strong>
-(vCenter, OpenStack).</li>
-<li><strong>Power, cooling, UPS</strong>, data-centre space;
-<strong>backup &amp; DR</strong>.</li>
-<li><strong>Security</strong> tools; <strong>licenses</strong>;
-<strong>skilled staff</strong>; monitoring.</li>
+<li><strong>CPU:</strong> a multi-core processor with <strong>Intel VT-x
+or AMD-V</strong>, the features that let guest systems run directly and
+quickly. More cores allow more VMs.</li>
+<li><strong>Memory (RAM):</strong> usually the first resource to run
+out, because each VM needs its own share.</li>
+<li><strong>Storage:</strong> fast disks with enough space for all the
+VM files. <strong>Shared storage</strong> (SAN or NAS) can be reached by
+every host, so a VM can move to another host or restart there.</li>
+<li><strong>Network:</strong> several network cards, high bandwidth and
+spare links, with <strong>VLANs</strong> (separate logical networks) to
+keep traffic apart.</li>
+<li><strong>Hypervisor:</strong> the software that creates and runs the
+VMs.</li>
+<li><strong>Management software:</strong> one console to control many
+hosts and VMs, such as vCenter or OpenStack.</li>
+<li><strong>Power and cooling:</strong> a <strong>UPS</strong> (battery
+backup) and cooling, since a dense server uses more power and heats
+up.</li>
+<li><strong>Backup and disaster recovery:</strong> copies of the VMs in
+another place.</li>
+<li><strong>Security, licences and skilled staff:</strong> protection
+for the hypervisor, legal licences, and people trained to run it.</li>
 </ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the
@@ -1322,10 +2328,38 @@ the Thread vs Task vs MapReduce comparison. Source: Buyya et al.,
 MapReduce</mark>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If one person counts a million votes, it takes weeks. With a hundred
+people it can be done in a day, but only if somebody <strong>divides the
+ballots, coordinates the counting and adds the results</strong>.
+Programs have the same problem. Renting a hundred machines does not make
+a program faster by itself; it must be written so that parts can run at
+the same time. A <strong>programming model</strong> is a ready pattern
+for doing this.</p>
+</div>
+
 <p>Cloud offers <strong>many processors/VMs</strong>. To exploit them,
 applications must be split into <strong>concurrent units of
 work</strong>. Three abstractions, from low- to high-level:
 <strong>Threads → Tasks → MapReduce</strong>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Concurrent units of work:</strong> parts of a program that
+can make progress at the same time.</li>
+<li><strong>Thread model (low level):</strong> you create and control
+each worker yourself. Most control, most work.</li>
+<li><strong>Task model (middle level):</strong> you describe the jobs,
+and a scheduler chooses the machines.</li>
+<li><strong>MapReduce model (high level):</strong> you write two
+functions, and the framework does the rest. Least control, least
+work.</li>
+<li><strong>Reasons for parallel programming:</strong> results come
+<em>faster</em>, <em>larger data</em> can be handled than one machine
+can store, and the rented machines are <em>fully used</em>.</li>
+</ul>
+</div>
 </section><section class="topic must" id="4-2-thread-programming" data-sec="4-2-thread-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.2 Thread Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>You manage the workers yourself: create them, coordinate them, stop
@@ -1338,6 +2372,19 @@ them.</p>
 shares its memory</mark>; the programmer handles synchronization.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A <strong>process</strong> is a running program with its own memory.
+A <strong>thread</strong> is one worker inside it. When you type in a
+word processor, one thread shows the letters, another checks spelling
+and a third saves the file. All of them see the same document because
+they <strong>share memory</strong>.</p>
+<p>Sharing makes threads quick, and also dangerous: two threads changing
+the same value at the same moment can spoil it. So the programmer must
+make them take turns, which is called
+<strong>synchronization</strong>.</p>
+</div>
+
 <p><strong>Thread</strong> = smallest unit of execution inside a
 <strong>process</strong>; threads of a process <strong>share
 memory</strong> (heap, code, data) but have own stack/registers.</p>
@@ -1346,15 +2393,43 @@ memory</strong> (heap, code, data) but have own stack/registers.</p>
 threads</strong> to achieve concurrency (Java <code>Thread</code>, POSIX
 pthreads, .NET <code>Thread</code>). In cloud (Aneka): <em>Aneka Thread
 Model</em> runs "distributed threads" on remote nodes.</p>
-<p><strong>Thread life cycle:</strong> New → Runnable → Running →
-Waiting/Blocked → Terminated.</p>
-<p><strong>Issues:</strong> race conditions, <strong>deadlock</strong>,
-starvation, <strong>synchronization</strong> (locks, semaphores,
-monitors, <code>synchronized</code>), overhead of context switch,
-shared-memory bound (one machine).</p>
-<p><strong>Pros:</strong> fine-grained control, efficient in shared
-memory. <strong>Cons:</strong> hard to write/debug, programmer handles
-all synchronization, does not scale naturally across machines.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Life cycle of a thread:</strong></p>
+<ul>
+<li><strong>New:</strong> the thread object is created but not
+started.</li>
+<li><strong>Runnable:</strong> it is ready and waiting for the CPU.</li>
+<li><strong>Running:</strong> the CPU is executing it.</li>
+<li><strong>Waiting / blocked:</strong> it has paused, for example until
+a file is read or a lock is free.</li>
+<li><strong>Terminated:</strong> its work is finished.</li>
+</ul>
+<p><strong>Problems to handle:</strong></p>
+<ul>
+<li><strong>Race condition:</strong> the result depends on which thread
+happens to run first. <em>Example:</em> two threads read a balance of
+100, both add 50, and the final value is 150 instead of 200.</li>
+<li><strong>Synchronization:</strong> controlling access so that only
+one thread uses shared data at a time. The tools are
+<strong>locks</strong>, <strong>semaphores</strong> and
+<strong>monitors</strong>.</li>
+<li><strong>Deadlock:</strong> two threads wait for each other for ever.
+A holds lock 1 and wants lock 2; B holds lock 2 and wants lock 1.</li>
+<li><strong>Starvation:</strong> a thread never gets its turn, because
+others are always preferred.</li>
+<li><strong>Context-switch overhead:</strong> time is lost whenever the
+CPU changes from one thread to another.</li>
+</ul>
+<p><strong>Advantages:</strong> quick communication through shared
+memory, and fine control over execution.</p>
+<p><strong>Disadvantages:</strong> hard to write and debug, all
+synchronization is the programmer's job, and ordinary threads cannot go
+beyond one machine.</p>
+<p><strong>In the cloud:</strong> Aneka's <em>Thread Model</em> offers
+"distributed threads". They are written like normal threads but run on
+remote nodes, so they do not share memory as local threads do.</p>
+</div>
 </section><section class="topic must" id="4-3-task-programming" data-sec="4-3-task-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.3 Task Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>You describe jobs; the system decides who runs them and when.</p>
@@ -1364,6 +2439,16 @@ all synchronization, does not scale naturally across machines.</p>
 
 <p>A task is an <mark>independent unit of work placed by a
 scheduler</mark>: HPC, HTC or MTC.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>With threads you manage workers. With tasks you only write a
+<strong>to-do list</strong>. Imagine giving a courier office 500
+parcels: you say what must be delivered, and the office decides which
+rider takes which parcel. If a rider falls ill, the parcel goes to
+another. A task carries its own input, program and output, so it can run
+on any machine, and it can be run again if it fails.</p>
 </div>
 
 <p><strong>Task</strong> = a <strong>unit of work</strong> (a piece of
@@ -1395,12 +2480,47 @@ time</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Task models:</strong> bag-of-tasks (independent),
-<strong>workflow / DAG</strong> (dependencies), parameter sweep.
-<strong>Frameworks:</strong> Aneka Task Programming Model, Condor,
-Globus, Pegasus. <strong>Characteristics:</strong> independent
-execution, scheduling by middleware, fault tolerance (re-run failed
-task), coarse-grained.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Categories of task computing:</strong></p>
+<ul>
+<li><strong>HPC (High-Performance Computing):</strong> one big problem
+solved as fast as possible by processors that communicate constantly
+(<em>tightly coupled</em>). <em>Example:</em> weather simulation using
+<strong>MPI</strong> (Message Passing Interface).</li>
+<li><strong>HTC (High-Throughput Computing):</strong> a very large
+number of independent jobs completed over weeks or months. What matters
+is how many jobs finish, not the speed of one. <em>Example:</em>
+analysing thousands of gene sequences.</li>
+<li><strong>MTC (Many-Task Computing):</strong> between the two: a great
+many short tasks, some depending on others, finished in a short
+time.</li>
+</ul>
+<p><strong>Task models:</strong></p>
+<ul>
+<li><strong>Bag of tasks:</strong> independent tasks that may run in any
+order.</li>
+<li><strong>Workflow (DAG):</strong> tasks with dependencies, drawn as a
+<em>directed acyclic graph</em>: arrows show which task must finish
+first, and there are no loops.</li>
+<li><strong>Parameter sweep:</strong> the same program run many times
+with different input values.</li>
+</ul>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li><strong>Independent execution:</strong> each task carries what it
+needs.</li>
+<li><strong>Automatic scheduling:</strong> middleware chooses the
+machine and the time.</li>
+<li><strong>Fault tolerance:</strong> a failed task is simply run again
+on another node.</li>
+<li><strong>Coarse-grained:</strong> each task is fairly large, so
+little time is lost in communication.</li>
+</ul>
+<p><strong>Frameworks:</strong> Aneka Task Model, Condor (uses idle
+computers), Globus (grid toolkit) and Pegasus (scientific
+workflows).</p>
+</div>
 </section><section class="topic must" id="4-4-mapreduce-programming" data-sec="4-4-mapreduce-programming"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.4 MapReduce Programming</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Many workers each count their own part, then results are added up by
@@ -1411,6 +2531,21 @@ key.</p>
 
 <p>MapReduce processes large data in parallel with <mark>map(k1,v1) →
 list(k2,v2)</mark> and <mark>reduce(k2,list(v2)) → list(v3)</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You want to count how often each word appears in a whole library.
+Give each friend one shelf. Each friend writes a slip for every word:
+"cat, 1" (<strong>Map</strong>). The slips are then sorted into piles,
+one pile per word (<strong>Shuffle</strong>). Finally, someone counts
+each pile (<strong>Reduce</strong>). Nobody had to read the whole
+library, and if a friend goes home, their shelf is given to somebody
+else.</p>
+<p>That is all of MapReduce. Google published it in 2004 because writing
+parallel programs by hand for thousands of machines was too difficult.
+With MapReduce, the programmer writes only the map and reduce functions,
+and the framework does the hard part.</p>
 </div>
 
 <p><strong>Definition:</strong> A <strong>programming model + runtime
@@ -1429,10 +2564,28 @@ with same key.</li>
 <p><strong>Execution flow:</strong></p>
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    I["Input data&lt;br/&gt;(split into blocks)"] --&gt; M1["Map 1"] &amp; M2["Map 2"] &amp; M3["Map 3"]&#10;    M1 &amp; M2 &amp; M3 --&gt; SH["Shuffle &amp; Sort&lt;br/&gt;(group by key)"]&#10;    SH --&gt; R1["Reduce 1"] &amp; R2["Reduce 2"]&#10;    R1 &amp; R2 --&gt; O["Output files"]</pre></figure>
 
-<p><strong>Phases:</strong> 1) <strong>Input split</strong> 2)
-<strong>Map</strong> 3) (optional <strong>Combiner</strong> — local
-mini-reduce) 4) <strong>Partition + Shuffle + Sort</strong> 5)
-<strong>Reduce</strong> 6) <strong>Output</strong>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Phases:</strong></p>
+<ol type="1">
+<li><strong>Input split:</strong> the big file is cut into pieces,
+commonly 64 or 128 MB, and each piece goes to one map task.</li>
+<li><strong>Map:</strong> your function reads each record and gives out
+intermediate <strong>key-value pairs</strong>, such as (cat, 1).</li>
+<li><strong>Combiner (optional):</strong> adds up values on the same
+machine before sending them, so less data crosses the network.</li>
+<li><strong>Partition:</strong> decides which reducer receives which
+key, usually by <em>hash(key) mod number of reducers</em>.</li>
+<li><strong>Shuffle and sort:</strong> pairs are moved across the
+network, so that all values of one key arrive together, in sorted
+order.</li>
+<li><strong>Reduce:</strong> your function receives a key with all its
+values and combines them, for example by adding.</li>
+<li><strong>Output:</strong> the results are written to the distributed
+file system.</li>
+</ol>
+</div>
+
 <p><strong>Word-count example</strong> — input:
 <code>"cat dog cat"</code>, <code>"dog cat"</code></p>
 <div class="tw"><table>
@@ -1461,20 +2614,47 @@ mini-reduce) 4) <strong>Partition + Shuffle + Sort</strong> 5)
     for each word w in value:               sum = 0
         Emit(w, 1)                          for each c in counts: sum += c
                                             Emit(word, sum)</code></pre>
-<p><strong>Architecture (master–worker):</strong> <strong>Master
-(JobTracker)</strong> schedules map/reduce tasks, tracks status,
-re-executes failed tasks; <strong>Workers (TaskTrackers)</strong> run
-tasks; data on <strong>GFS / HDFS</strong> (data locality — move
-computation to data). <strong>Fault tolerance:</strong> worker
-heartbeat; failed task re-run on another node; <strong>speculative
-execution</strong> for stragglers; master checkpoint.
-<strong>Applications:</strong> word count, inverted index, distributed
-grep, log analysis, PageRank, sorting, ML.
-<strong>Implementations:</strong> <strong>Hadoop</strong>, Google
-MapReduce, Aneka MapReduce, Amazon EMR, Azure HDInsight.
-<strong>Limitations:</strong> batch-oriented, not suitable for
-iterative/interactive/low-latency jobs, disk I/O heavy (Spark
-improves).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Architecture (master and workers):</strong></p>
+<ul>
+<li><strong>Master (JobTracker in Hadoop 1):</strong> gives map and
+reduce tasks to machines, watches progress and restarts failed
+tasks.</li>
+<li><strong>Workers (TaskTrackers):</strong> run the tasks and report
+back regularly.</li>
+<li><strong>Distributed file system (GFS or HDFS):</strong> stores the
+data in blocks on many machines, with copies.</li>
+<li><strong>Data locality:</strong> the program is sent to the machine
+that already holds the data, because moving a small program is cheaper
+than moving a large file.</li>
+</ul>
+<p><strong>Fault tolerance:</strong></p>
+<ul>
+<li><strong>Heartbeat:</strong> each worker sends a regular "I am alive"
+signal. If it stops, the worker is considered dead.</li>
+<li><strong>Re-execution:</strong> its tasks are run again on another
+machine.</li>
+<li><strong>Speculative execution:</strong> a very slow task
+(<em>straggler</em>) is also started on a second machine, and the result
+that finishes first is used.</li>
+</ul>
+<p><strong>Applications:</strong> word count, building a search index,
+searching log files (<em>distributed grep</em>), sorting, and
+PageRank.</p>
+<p><strong>Implementations:</strong> Hadoop, Google MapReduce, Aneka
+MapReduce, Amazon EMR, Azure HDInsight.</p>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li><strong>Batch only:</strong> answers take minutes or hours, so it
+does not suit live queries.</li>
+<li><strong>Poor for iterative work:</strong> machine learning repeats
+steps many times, and each round reads the disk again.</li>
+<li><strong>Heavy disk use:</strong> intermediate results are written to
+disk. <strong>Spark</strong> is faster because it keeps data in
+memory.</li>
+</ul>
+</div>
 </section><section class="topic must" id="4-5-parallel-efficiency-of-mapreduce" data-sec="4-5-parallel-efficiency-of-mapreduce"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.5 Parallel Efficiency of MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Ten machines are rarely ten times faster. This measures how close you
@@ -1486,27 +2666,69 @@ get.</p>
 <p><mark>Speedup S = T₁ / Tₚ; efficiency E = S / p.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>If one worker builds a wall in 10 days, will 10 workers build it in 1
+day? No: they wait for each other, share tools and some steps cannot be
+split. Computers behave the same way. <strong>Speedup</strong> tells you
+how many times faster the job became. <strong>Efficiency</strong> tells
+you how much of the added power was really used. An efficiency of 80 %
+means that 20 % of the power went on waiting, moving data and starting
+tasks.</p>
+</div>
+
 <p>Measures how well adding nodes speeds up a job.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Terms and formulas:</strong></p>
 <ul>
-<li><strong>Speedup</strong> S(p) = T₁ / Tₚ (time on 1 processor ÷ time
-on p processors)</li>
-<li><strong>Parallel efficiency</strong> E(p) = S(p) / p = T₁ / (p · Tₚ)
-→ ideal = 1 (100 %).</li>
-<li><strong>Amdahl's law:</strong> S(p) = 1 / (f + (1−f)/p), where f =
-serial fraction.</li>
+<li><strong>Speedup, S(p) = T₁ / Tₚ:</strong> time on one processor
+divided by time on p processors.</li>
+<li><strong>Parallel efficiency, E(p) = S(p) / p:</strong> speedup
+divided by the number of processors. The ideal is 1, or 100 %.</li>
+<li><strong>Amdahl's law, S(p) = 1 / (f + (1 − f)/p):</strong> here f is
+the <em>serial fraction</em>, the part that cannot be parallel. It shows
+that this part limits the speedup however many machines you add.
+<em>Example:</em> if f = 0.1, the speedup can never pass 10.</li>
 </ul>
-<p><strong>Example:</strong> job takes 100 min on 1 node, 12.5 min on 10
-nodes → S = 8, <strong>E = 8/10 = 80 %</strong>.</p>
-<p><strong>Factors reducing efficiency in MapReduce:</strong> (1)
-<strong>Shuffle/communication overhead</strong> (network) (2)
-<strong>Stragglers / load imbalance / data skew</strong> (3)
-<strong>Serial parts</strong> — job setup, final merge, single reducer
-(4) <strong>Task start-up / scheduling overhead</strong> for small tasks
-(5) <strong>Disk I/O</strong> between phases (6) <strong>Fault
-recovery</strong> re-execution (7) Too many/few tasks vs slots.
-<strong>Improvements:</strong> combiners, good partitioner, data
-locality, speculative execution, right number of map/reduce tasks,
-compress intermediate data, large input splits.</p>
+<p><strong>Worked example:</strong> a job takes 100 minutes on 1 node
+and 12.5 minutes on 10 nodes.</p>
+<ul>
+<li>S = 100 / 12.5 = <strong>8</strong>, so it is 8 times faster.</li>
+<li>E = 8 / 10 = 0.8 = <strong>80 %</strong>, so one fifth of the power
+is lost as overhead.</li>
+</ul>
+<p><strong>What reduces efficiency:</strong></p>
+<ul>
+<li><strong>Shuffle cost:</strong> moving intermediate data across the
+network is often the slowest step.</li>
+<li><strong>Data skew:</strong> one key has far more data than others,
+so one reducer works long after the rest have finished.</li>
+<li><strong>Stragglers:</strong> one slow machine delays the whole job,
+because reduce must wait for every map.</li>
+<li><strong>Serial parts:</strong> job set-up and the final merge cannot
+be divided.</li>
+<li><strong>Start-up overhead:</strong> with many tiny tasks, more time
+goes on starting them than on working.</li>
+<li><strong>Disk I/O:</strong> results are written to disk between the
+phases.</li>
+<li><strong>Failure recovery:</strong> repeated tasks use extra
+time.</li>
+</ul>
+<p><strong>How to improve it:</strong></p>
+<ul>
+<li><strong>Use a combiner:</strong> less data to shuffle.</li>
+<li><strong>Use a good partitioner:</strong> work is spread evenly over
+the reducers.</li>
+<li><strong>Keep data locality:</strong> run each map where its data
+is.</li>
+<li><strong>Use speculative execution:</strong> a second copy of a slow
+task removes the wait.</li>
+<li><strong>Compress intermediate data</strong> and <strong>use
+reasonably large splits</strong>, to reduce transfer and start-up
+costs.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="4-6-enterprise-batch-processing-using-mapreduce" data-sec="4-6-enterprise-batch-processing-using-mapreduce"><div class="tags"><span class="pri p2">Important</span></div><h2>4.6 Enterprise Batch Processing Using MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Large jobs run in bulk on a schedule, like nightly reports.</p>
@@ -1518,21 +2740,63 @@ compress intermediate data, large input splits.</p>
 MapReduce fits because it is scalable and fault tolerant.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A bank does not calculate interest each time a customer looks at the
+screen. It collects the whole day's transactions and processes them
+together at night. That is <strong>batch processing</strong>: work is
+gathered and run in bulk, with nobody waiting at the keyboard. When the
+nightly data grows to terabytes, one machine cannot finish before
+morning, so companies use MapReduce to spread the job over many cheap
+machines.</p>
+</div>
+
 <p><strong>Batch processing:</strong> running large volumes of data
 <strong>non-interactively, in bulk, on schedule</strong> (nightly) —
 payroll, billing, ETL, log analysis, reports, data warehouse
 loading.</p>
-<p><strong>Why MapReduce fits:</strong> scales on commodity clusters,
-fault tolerant, handles huge
-<strong>unstructured/semi-structured</strong> data, simple model, low
-cost, high throughput. <strong>Typical enterprise uses:</strong>
-web-log/clickstream analysis, <strong>ETL</strong>, recommendation &amp;
-fraud analysis, <strong>sales reports</strong>, indexing/search, sensor
-data, data mining. <strong>Pipeline:</strong> ingest (HDFS) → MapReduce
-jobs (chained) → aggregate → load to DW/BI → report.
-<strong>Tools:</strong> Hadoop, Hive/Pig (SQL-like over MR), Oozie (job
-workflow), Sqoop (import RDBMS), Amazon EMR. <strong>Limits:</strong>
-latency (not real-time), complexity for multi-step jobs.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Why MapReduce suits batch work:</strong></p>
+<ul>
+<li><strong>Scalable:</strong> if data doubles, add machines and leave
+the program unchanged.</li>
+<li><strong>Fault tolerant:</strong> a failed machine does not ruin the
+whole night's run, because only its tasks are repeated.</li>
+<li><strong>Handles any format:</strong> logs, text and JSON can be
+processed, not only neat tables.</li>
+<li><strong>Low cost:</strong> it runs on ordinary (<em>commodity</em>)
+machines with free software.</li>
+<li><strong>High throughput:</strong> it is designed to process a large
+total amount, even if each job is not instant.</li>
+</ul>
+<p><strong>Typical uses:</strong></p>
+<ul>
+<li><strong>ETL (extract, transform, load):</strong> take data from many
+systems, clean it, and load it into a data warehouse.</li>
+<li><strong>Log and clickstream analysis:</strong> find which pages
+visitors open and where they leave.</li>
+<li><strong>Fraud detection and recommendation:</strong> study millions
+of past records to find patterns.</li>
+<li><strong>Reports, billing and payroll:</strong> scheduled summaries
+for the business.</li>
+</ul>
+<p><strong>Steps of a typical pipeline:</strong></p>
+<ol type="1">
+<li><strong>Ingest:</strong> copy raw data into HDFS.</li>
+<li><strong>Process:</strong> run one or more MapReduce jobs, each using
+the output of the last (<em>job chaining</em>).</li>
+<li><strong>Aggregate:</strong> calculate totals and summaries.</li>
+<li><strong>Load:</strong> put the results in a data warehouse.</li>
+<li><strong>Report:</strong> show them in charts for managers.</li>
+</ol>
+<p><strong>Tools:</strong> <strong>Hive</strong> (SQL-like queries
+turned into jobs), <strong>Pig</strong> (data-flow scripts),
+<strong>Oozie</strong> (runs jobs in order), <strong>Sqoop</strong>
+(moves data between databases and Hadoop).</p>
+<p><strong>Limits:</strong> results are not real-time, and a process
+with many steps becomes complicated to manage.</p>
+</div>
 </section><section class="topic must" id="4-7-comparison-thread-vs-task-vs-mapreduce" data-sec="4-7-comparison-thread-vs-task-vs-mapreduce"><div class="tags"><span class="pri p3">Must know</span></div><h2>4.7 Comparison: Thread vs Task vs MapReduce</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The three programming models side by side.</p>
@@ -1543,6 +2807,16 @@ latency (not real-time), complexity for multi-step jobs.</p>
 <p>Thread is <mark>low level, shared memory</mark>; task is
 <mark>independent jobs</mark>; MapReduce is <mark>data parallel and
 automatic</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The three models form a ladder. As you climb from thread to task to
+MapReduce, <strong>you write less and control less, and the system does
+more</strong>. For cooking: threads are cooking while controlling every
+hand movement; tasks are giving recipes to several cooks; MapReduce is a
+food factory that asks you only for the "cut" and "mix"
+instructions.</p>
 </div>
 
 <div class="tw"><table>
@@ -1617,6 +2891,28 @@ automatic</mark>.</p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Level of abstraction:</strong> how much detail is hidden
+from you. Threads hide almost nothing; MapReduce hides nearly
+everything.</li>
+<li><strong>Memory model:</strong> threads share one memory. Tasks and
+MapReduce run on separate machines (<em>shared-nothing</em>), so data is
+passed through files or messages.</li>
+<li><strong>Granularity:</strong> the size of each unit of work. Threads
+are <em>fine-grained</em> (small pieces, frequent communication); tasks
+are <em>coarse-grained</em> (large pieces, little communication).</li>
+<li><strong>Fault tolerance:</strong> in threads you must handle failure
+yourself; a task is run again; MapReduce recovers automatically.</li>
+<li><strong>Scalability:</strong> threads stop at the size of one
+machine, while MapReduce can use thousands.</li>
+<li><strong>When to choose which:</strong> <em>threads</em> for
+responsive or shared-memory work on one machine; <em>tasks</em> for many
+independent jobs or scientific workflows; <em>MapReduce</em> for one
+simple operation over a huge amount of data.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the
@@ -1684,39 +2980,75 @@ lists.</p>
 availability</mark>.</p>
 </div>
 
-<p><strong>CIA triad:</strong> <strong>Confidentiality</strong> (only
-authorized see data) · <strong>Integrity</strong> (data not altered) ·
-<strong>Availability</strong> (data/service accessible).</p>
-<p><strong>Security issues / risks:</strong></p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>When data was in your own office, you controlled the door. In the
+cloud it sits in someone else's building, on machines shared with
+strangers, and is reached over a public network. Those three facts
+(<strong>not your building, shared machines, open network</strong>)
+create almost every risk in the list. A good answer defines CIA first,
+and then explains each risk as one line on what it is and one line on
+the harm it does.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>The three goals (CIA triad):</strong></p>
+<ul>
+<li><strong>Confidentiality:</strong> only authorised people can see the
+data. <em>Broken when</em> a customer list leaks.</li>
+<li><strong>Integrity:</strong> data is not changed wrongly or secretly.
+<em>Broken when</em> someone alters a bank balance.</li>
+<li><strong>Availability:</strong> data and services are reachable when
+needed. <em>Broken when</em> an attack brings the site down.</li>
+</ul>
+<p><strong>Security issues and risks:</strong></p>
 <ol type="1">
-<li><strong>Data breach / data loss</strong> (leak, deletion,
-corruption)</li>
-<li><strong>Data privacy &amp; location</strong> — unknown storage
-location, cross-border law</li>
-<li><strong>Insecure interfaces &amp; APIs</strong></li>
-<li><strong>Account / service hijacking</strong>, weak authentication,
-credential theft</li>
-<li><strong>Insider threat</strong> (malicious provider/customer
-employee)</li>
-<li><strong>Multi-tenancy</strong> — co-resident attack, side-channel,
-isolation failure</li>
-<li><strong>Denial of Service (DoS/DDoS)</strong></li>
-<li><strong>Malware injection, VM escape</strong>, hypervisor
-attacks</li>
-<li><strong>Vendor lock-in &amp; loss of control</strong></li>
-<li><strong>Insufficient due diligence, shared-technology
-vulnerabilities</strong></li>
-<li><strong>Compliance / audit</strong> difficulty; <strong>data
-remanence</strong></li>
-<li><strong>Abuse of cloud services</strong> (use for attacks)</li>
+<li><strong>Data breach and data loss:</strong> a <em>breach</em> is
+data seen or stolen by outsiders; <em>loss</em> is data deleted or
+damaged with no backup.</li>
+<li><strong>Unknown data location:</strong> you may not know in which
+country the data is stored, so you may not know whose law applies.</li>
+<li><strong>Insecure interfaces and APIs:</strong> the cloud is
+controlled through APIs. A weak one gives an attacker the same control
+as you.</li>
+<li><strong>Account hijacking:</strong> an attacker obtains a password,
+often by <em>phishing</em> (fake messages), and acts as the real
+user.</li>
+<li><strong>Insider threat:</strong> a dishonest or careless employee,
+at the provider or in your own company, misuses access.</li>
+<li><strong>Multi-tenancy risk:</strong> a neighbour on the same machine
+may break the separation, or learn secrets from shared hardware
+(<em>side-channel attack</em>).</li>
+<li><strong>Denial of service (DoS/DDoS):</strong> the service is
+flooded with fake requests, so real users cannot get in.</li>
+<li><strong>Malware and VM escape:</strong> harmful software enters the
+cloud, or an attacker breaks out of a virtual machine into the
+host.</li>
+<li><strong>Vendor lock-in and loss of control:</strong> you cannot
+easily leave or inspect the provider.</li>
+<li><strong>Insufficient due diligence:</strong> a company moves to the
+cloud without studying the risks or the contract.</li>
+<li><strong>Data remanence:</strong> deleted data still remains on the
+disk, and could be read by the next user.</li>
+<li><strong>Abuse of cloud services:</strong> criminals rent cloud
+machines to send spam or attack others.</li>
 </ol>
-<p><strong>Challenges:</strong> lack of visibility/control, shared
-responsibility confusion, standards absent, integrating with on-prem
-security, securing data in transit/at rest/in use, identity management
-at scale.</p>
-<p><strong>Risk types:</strong> technical (attacks) · operational
-(outage) · legal/compliance · organizational (lock-in, provider
-bankruptcy).</p>
+<p><strong>Challenges in handling them:</strong></p>
+<ul>
+<li><strong>Lack of visibility:</strong> the customer cannot see inside
+the provider's systems.</li>
+<li><strong>Confused responsibility:</strong> each side believes the
+other one is protecting something.</li>
+<li><strong>Identity management at scale:</strong> thousands of users
+and devices need the correct permissions.</li>
+<li><strong>Protecting data in every state:</strong> at rest, in transit
+and in use.</li>
+</ul>
+<p><strong>Types of risk:</strong> <em>technical</em> (attacks),
+<em>operational</em> (outages), <em>legal</em> (breaking data laws) and
+<em>organizational</em> (lock-in, or the provider closing down).</p>
+</div>
 </section><section class="topic must" id="5-2-software-as-a-service-saas-security" data-sec="5-2-software-as-a-service-saas-security"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.2 Software-as-a-Service (SaaS) Security</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The provider runs the app, so what must the customer still check?</p>
@@ -1728,27 +3060,57 @@ bankruptcy).</p>
 privacy and network</mark>.</p>
 </div>
 
-<p>Provider controls the app, so customer must <strong>trust and
-verify</strong>. Key concerns:</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>With SaaS, such as Gmail or Salesforce, you own neither the server
+nor the software, so you cannot install your own firewall or fix a bug.
+Your security depends on two things: <strong>the provider doing its
+part</strong> and <strong>you using the service safely</strong>. This is
+why the answer covers both what to check in the provider and what
+remains the customer's duty.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Areas of SaaS security:</strong></p>
 <ul>
-<li><strong>Data security</strong> — encryption at rest/in transit, data
-segregation between tenants, backup, <strong>data
-remanence/deletion</strong>.</li>
-<li><strong>Application security</strong> — web vulns (<strong>OWASP Top
-10</strong>: SQL injection, XSS, CSRF), secure SDLC, patching,
-<strong>API security</strong>.</li>
-<li><strong>Identity &amp; access management</strong> — authentication,
-<strong>SSO, federation (SAML/OAuth)</strong>, MFA, RBAC.</li>
-<li><strong>Availability</strong> — SLA, DR, uptime.</li>
-<li><strong>Privacy &amp; compliance</strong> — GDPR, HIPAA; audit
-logs.</li>
-<li><strong>Network security</strong> — TLS, firewalls, DDoS
-protection.</li>
-<li><strong>Customer responsibility:</strong> user accounts, passwords,
-data classification, config. <strong>Measures:</strong> vet provider
-(certifications), contract/SLA, encryption with customer-held keys,
-monitoring, exit plan.</li>
+<li><strong>Data security:</strong> data must be encrypted when stored
+and when sent. <em>Data segregation</em> keeps each customer's records
+separate, though they may share a database. Backups protect against
+loss, and data must be fully removed when you leave.</li>
+<li><strong>Application security:</strong> the software must resist
+common web attacks. The <strong>OWASP Top 10</strong> is a well-known
+list of these. <em>SQL injection</em> sends database commands through a
+form; <em>XSS</em> (cross-site scripting) runs harmful script in another
+user's browser; <em>CSRF</em> tricks a logged-in user's browser into
+sending a request.</li>
+<li><strong>Identity and access management (IAM):</strong> controls who
+can log in and what they can do. <strong>SSO</strong> (single sign-on)
+is one login for many applications. <strong>MFA</strong> adds a second
+proof. <strong>RBAC</strong> (role-based access control) gives
+permissions by job role.</li>
+<li><strong>Availability:</strong> the SLA should state the uptime, and
+there should be a disaster-recovery plan.</li>
+<li><strong>Network security:</strong> <strong>TLS</strong> encrypts
+traffic between browser and server, and firewalls and DDoS protection
+guard the service.</li>
+<li><strong>Privacy and compliance:</strong> the service must follow
+laws such as GDPR and keep <em>audit logs</em>, which record who did
+what and when.</li>
 </ul>
+<p><strong>What the customer must still do:</strong></p>
+<ul>
+<li>Use strong passwords and MFA, and remove accounts of people who
+leave.</li>
+<li>Decide which data is sensitive (<em>data classification</em>) and
+what may be uploaded.</li>
+<li>Check sharing settings, because a wrong setting can make files
+public.</li>
+</ul>
+<p><strong>Measures when choosing a provider:</strong> check its
+certificates, read the contract and SLA, prefer encryption with your own
+keys, monitor activity, and have an exit plan.</p>
+</div>
 </section><section class="topic imp" id="5-3-security-monitoring" data-sec="5-3-security-monitoring"><div class="tags"><span class="pri p2">Important</span></div><h2>5.3 Security Monitoring</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Watching logs and traffic all the time to catch trouble early.</p>
@@ -1760,21 +3122,59 @@ monitoring, exit plan.</li>
 alerting of security events</mark> (SIEM, IDS/IPS).</p>
 </div>
 
-<p>Continuous <strong>collection, analysis and alerting</strong> of
-security events to detect threats early.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Locks can fail, so buildings also have cameras and guards.
+<strong>Security monitoring</strong> is the camera system of the cloud:
+it records what happens, looks for unusual behaviour and calls someone.
+<em>Example:</em> a user logs in from Kathmandu and, five minutes later,
+from another continent. No lock was broken, but monitoring notices that
+this is impossible and raises an alert.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>What is monitored:</strong></p>
 <ul>
-<li><strong>What:</strong> logs (system, network, application, access),
-traffic flows, VM activity, configuration changes, user behavior.</li>
-<li><strong>Tools/techniques:</strong> <strong>SIEM</strong> (log
-correlation), <strong>IDS/IPS</strong>, vulnerability scanning,
-file-integrity monitoring, <strong>audit trails</strong>, anomaly
-detection, security dashboards (e.g., AWS CloudTrail/GuardDuty, Azure
-Monitor).</li>
-<li><strong>Goals:</strong> detect breaches, ensure compliance, incident
-response/forensics, SLA verification.</li>
-<li><strong>Challenge:</strong> multi-tenant visibility — customers
-cannot see provider's layers; need provider-supplied logs/APIs.</li>
+<li><strong>Logs:</strong> automatic records from systems, networks and
+applications, showing who did what and when.</li>
+<li><strong>Network traffic:</strong> unusual amounts or destinations
+may mean an attack or stolen data.</li>
+<li><strong>VM activity and configuration changes:</strong> new machines
+or changed settings that nobody approved.</li>
+<li><strong>User behaviour:</strong> strange login times, places or
+downloads.</li>
 </ul>
+<p><strong>Tools and techniques:</strong></p>
+<ul>
+<li><strong>SIEM (Security Information and Event Management):</strong>
+collects logs from everywhere, connects related events and raises
+alerts.</li>
+<li><strong>IDS (Intrusion Detection System):</strong> detects
+suspicious activity and <strong>warns</strong>.</li>
+<li><strong>IPS (Intrusion Prevention System):</strong> detects it and
+also <strong>blocks</strong> it.</li>
+<li><strong>Vulnerability scanning:</strong> regularly looks for known
+weaknesses before attackers find them.</li>
+<li><strong>File-integrity monitoring:</strong> warns when important
+files change.</li>
+<li><strong>Anomaly detection:</strong> learns what is normal and
+reports anything different.</li>
+<li><strong>Cloud examples:</strong> AWS CloudTrail (records account
+activity), AWS GuardDuty (detects threats), Azure Monitor.</li>
+</ul>
+<p><strong>Goals:</strong></p>
+<ul>
+<li><strong>Early detection:</strong> stop an attack before it
+spreads.</li>
+<li><strong>Incident response and forensics:</strong> react quickly,
+then use the records to find out what happened.</li>
+<li><strong>Compliance and SLA checking:</strong> prove that rules and
+promises were kept.</li>
+</ul>
+<p><strong>Challenge:</strong> customers cannot see the provider's own
+layers, so they depend on the logs that the provider supplies.</p>
+</div>
 </section><section class="topic imp" id="5-4-security-architecture-design" data-sec="5-4-security-architecture-design"><div class="tags"><span class="pri p2">Important</span></div><h2>5.4 Security Architecture Design</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Several layers of defence, so one failure does not expose
@@ -1787,17 +3187,63 @@ everything.</p>
 virtualization, network, physical.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A castle does not rely on one gate. It has a moat, a wall, guards and
+a locked treasury, so an enemy who passes one still meets the next.
+<strong>Security architecture</strong> plans the cloud in the same way;
+the idea is called <strong>defence in depth</strong>. In an exam, draw
+the layers, write one line for each, and then explain the
+principles.</p>
+</div>
+
 <p>Layered ("defence in depth") design:</p>
 <figure class="fig"><pre class="mermaid">flowchart TB&#10;    A["Governance, risk, compliance, policies"] --&gt; B["Identity &amp; access management (IAM)"]&#10;    B --&gt; C["Application security"]&#10;    C --&gt; D["Data security (encryption, key mgmt, DLP)"]&#10;    D --&gt; E["Virtualization / VM &amp; hypervisor security"]&#10;    E --&gt; F["Network security (firewall, IDS/IPS, VPN, segmentation)"]&#10;    F --&gt; G["Physical security (data centre)"]</pre></figure>
 
-<p><strong>Principles:</strong> least privilege · defence in depth ·
-separation of duties · secure by default · zero trust · fail-safe
-defaults · audit everything. <strong>Components:</strong> IAM,
-encryption &amp; key management, firewalls/WAF, IDS/IPS, SIEM,
-backup/DR, secure APIs, VM isolation, compliance management.
-<strong>Trust boundaries:</strong> provider vs consumer responsibilities
-per service model (IaaS: customer secures OS &amp; up; SaaS: provider
-secures nearly all).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>The layers:</strong></p>
+<ul>
+<li><strong>Governance and compliance:</strong> the rules: policies,
+risk assessment and legal requirements.</li>
+<li><strong>Identity and access management:</strong> decides who may
+enter and what they may do.</li>
+<li><strong>Application security:</strong> safe code, testing and
+protection from web attacks.</li>
+<li><strong>Data security:</strong> encryption, careful handling of
+keys, and <strong>DLP</strong> (data loss prevention: stopping sensitive
+data from leaving).</li>
+<li><strong>Virtualization security:</strong> protecting the hypervisor
+and keeping VMs separate.</li>
+<li><strong>Network security:</strong> firewalls, IDS/IPS,
+<strong>VPN</strong> (an encrypted private tunnel) and
+<em>segmentation</em> (dividing the network, so an attacker cannot move
+freely).</li>
+<li><strong>Physical security:</strong> guards, cameras and locked doors
+at the data centre.</li>
+</ul>
+<p><strong>Design principles:</strong></p>
+<ul>
+<li><strong>Least privilege:</strong> give each user only the access
+needed for their work.</li>
+<li><strong>Separation of duties:</strong> no single person controls a
+whole critical process; one requests and another approves.</li>
+<li><strong>Secure by default:</strong> the original settings are the
+safe ones, and access must be opened deliberately.</li>
+<li><strong>Zero trust:</strong> trust nobody automatically, even inside
+the network; check every request.</li>
+<li><strong>Fail-safe defaults:</strong> if something breaks, access is
+denied, not allowed.</li>
+<li><strong>Audit everything:</strong> keep records of all important
+actions.</li>
+</ul>
+<p><strong>Trust boundary:</strong> the line where the provider's
+responsibility ends and the customer's begins. In <strong>IaaS</strong>
+the customer secures the operating system and everything above it. In
+<strong>PaaS</strong> the customer secures the application and data. In
+<strong>SaaS</strong> the provider secures nearly everything, and the
+customer looks after accounts and data use.</p>
+</div>
 </section><section class="topic must" id="5-5-data-and-application-security" data-sec="5-5-data-and-application-security"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.5 Data and Application Security</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Protecting the information itself and the program that handles
@@ -1810,23 +3256,63 @@ it.</p>
 secure coding, input validation, WAF.</mark></p>
 </div>
 
-<p><strong>Data security (lifecycle: create → store → use → share →
-archive → destroy):</strong></p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Data security protects <strong>the valuables</strong>; application
+security protects <strong>the door that leads to them</strong>. You need
+both. Perfect encryption does not help if a login page lets an attacker
+in as administrator, and perfect code does not help if the backup disk
+is stored unencrypted. Data also needs protection through its whole
+life, from the moment it is created until it is destroyed.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Life cycle of data:</strong> create → store → use → share →
+archive → destroy. Each stage needs its own protection.</p>
+<p><strong>Data security measures:</strong></p>
 <ul>
-<li><strong>Encryption</strong> at rest (AES), in transit (TLS/SSL), key
-management (HSM, customer-managed keys).</li>
-<li><strong>Access control</strong> (RBAC), authentication/MFA.</li>
-<li><strong>Data segregation</strong>, masking/tokenization,
-<strong>DLP</strong>.</li>
-<li><strong>Backup &amp; recovery</strong>, <strong>secure
-deletion</strong>, data classification, integrity checks
-(hash/signature). <strong>Application security:</strong></li>
-<li>Secure coding &amp; testing (SAST/DAST), patching, <strong>input
-validation</strong>.</li>
-<li>Protect against injection, XSS, CSRF, broken authentication.</li>
-<li><strong>WAF</strong>, API gateways, rate limiting, secrets
-management, DevSecOps.</li>
+<li><strong>Encryption at rest:</strong> stored data is unreadable
+without the key, so a stolen disk is useless. <em>Common method:</em>
+AES.</li>
+<li><strong>Encryption in transit:</strong> data moving over the network
+is protected from listeners. <em>Common method:</em> TLS.</li>
+<li><strong>Key management:</strong> encryption is only as safe as its
+keys. Keys are stored separately, often in an <strong>HSM</strong>
+(hardware security module: a protected device for keys).</li>
+<li><strong>Access control:</strong> only permitted roles can open the
+data (RBAC), after proving who they are (MFA).</li>
+<li><strong>Masking and tokenization:</strong> <em>masking</em> hides
+part of a value, as in **** 1234. <em>Tokenization</em> replaces the
+real value with a meaningless substitute.</li>
+<li><strong>DLP (data loss prevention):</strong> tools that detect and
+stop sensitive data being sent outside.</li>
+<li><strong>Backup and recovery:</strong> extra copies, tested
+regularly, so that data can be restored.</li>
+<li><strong>Integrity checks:</strong> a <em>hash</em> is a short
+fingerprint of data; if the data changes, the fingerprint changes.</li>
+<li><strong>Secure deletion:</strong> data is overwritten, or its key
+destroyed, so nobody can recover it.</li>
 </ul>
+<p><strong>Application security measures:</strong></p>
+<ul>
+<li><strong>Secure coding and testing:</strong> <em>SAST</em> examines
+the source code; <em>DAST</em> attacks the running application to find
+weaknesses.</li>
+<li><strong>Input validation:</strong> never trust what a user types;
+check it first. This prevents SQL injection and XSS.</li>
+<li><strong>Patching:</strong> install fixes quickly, because attackers
+use known holes.</li>
+<li><strong>WAF (web application firewall):</strong> filters harmful web
+requests before they reach the application.</li>
+<li><strong>API gateway and rate limiting:</strong> checks every API
+call, and limits how many one user can make.</li>
+<li><strong>Secrets management:</strong> passwords and keys are kept in
+a secure store, never inside the code.</li>
+<li><strong>DevSecOps:</strong> security is checked at every stage of
+development, not only at the end.</li>
+</ul>
+</div>
 </section><section class="topic must" id="5-6-virtual-machine-security" data-sec="5-6-virtual-machine-security"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.6 Virtual Machine Security</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Keeping virtual machines from being attacked or attacking each
@@ -1839,20 +3325,62 @@ other.</p>
 attacks</mark>.</p>
 </div>
 
-<p><strong>Threats:</strong> <strong>VM escape</strong> (guest breaks
-into hypervisor/host), <strong>VM sprawl</strong> (forgotten insecure
-VMs), <strong>hypervisor compromise (hyperjacking)</strong>,
-<strong>co-resident / side-channel attacks</strong>, <strong>VM image
-tampering/ vulnerable templates</strong>, <strong>snapshot/ migration
-exposure</strong> (memory in transit), <strong>inter-VM traffic
-invisible</strong> to physical firewalls, <strong>DoS</strong> by
-resource hogging. <strong>Countermeasures:</strong> harden &amp; patch
-hypervisor, minimize its attack surface; <strong>isolate</strong> VMs
-(VLAN, virtual firewalls); secure/sign VM images; encrypt snapshots
-&amp; live-migration traffic; <strong>access control</strong> on
-management console; monitor VMs (introspection, IDS); anti-malware;
-resource limits; delete unused VMs; separate trust levels onto different
-hosts.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Virtual machines are flats in one building, and the hypervisor is the
+caretaker with the master key. This gives two special dangers that a
+normal server does not have: a <strong>neighbour</strong> may attack
+through the shared wall, and anyone who controls the
+<strong>caretaker</strong> controls every flat. Also, a VM is just a
+file, so it can be copied, stolen or forgotten.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Threats:</strong></p>
+<ul>
+<li><strong>VM escape:</strong> an attacker breaks out of a guest VM
+into the hypervisor or host, and from there can reach the other VMs. The
+most serious threat.</li>
+<li><strong>Hyperjacking:</strong> the attacker takes control of the
+hypervisor itself, or puts a false one beneath the system.</li>
+<li><strong>VM sprawl:</strong> many VMs are created and forgotten.
+Nobody updates them, so they become easy targets.</li>
+<li><strong>Side-channel attack:</strong> a VM on the same host learns
+secrets indirectly, for example by measuring the timing of the shared
+cache.</li>
+<li><strong>Image tampering:</strong> a template contains malware or old
+software, and every VM made from it has the same problem.</li>
+<li><strong>Snapshot and migration exposure:</strong> a snapshot
+contains memory, perhaps with passwords, and a migrating VM sends its
+memory across the network.</li>
+<li><strong>Hidden inter-VM traffic:</strong> VMs on one host talk to
+each other without passing the physical firewall, so it sees
+nothing.</li>
+<li><strong>Resource hogging:</strong> one VM uses so much CPU or disk
+that the others suffer (a form of DoS).</li>
+</ul>
+<p><strong>Countermeasures:</strong></p>
+<ul>
+<li><strong>Harden and patch the hypervisor:</strong> <em>hardening</em>
+means removing unneeded features and closing weak settings, which leaves
+less to attack.</li>
+<li><strong>Isolate VMs:</strong> use VLANs and virtual firewalls, which
+can see traffic inside the host.</li>
+<li><strong>Secure the images:</strong> use only checked and digitally
+signed templates, and keep them updated.</li>
+<li><strong>Encrypt snapshots and migration traffic:</strong> a stolen
+copy is then useless.</li>
+<li><strong>Protect the management console:</strong> allow few
+administrators, and require MFA.</li>
+<li><strong>Set resource limits:</strong> no VM can take
+everything.</li>
+<li><strong>Monitor and clean up:</strong> watch VM activity and delete
+unused VMs.</li>
+<li><strong>Separate by trust level:</strong> keep highly sensitive VMs
+on different hosts from ordinary ones.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="5-7-legal-issues-and-aspects" data-sec="5-7-legal-issues-and-aspects"><div class="tags"><span class="pri p2">Important</span></div><h2>5.7 Legal Issues and Aspects</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Whose laws apply to your data, and who is responsible when something
@@ -1865,21 +3393,47 @@ fails.</p>
 contracts/SLA, compliance and liability</mark>.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Suppose a Nepali company uses an American provider that stores the
+data in Singapore, and the data leaks. Which country's law applies, and
+who pays? This is the heart of the topic: <strong>the cloud crosses
+borders, but laws do not</strong>. The safest protection is to settle
+these questions in the contract before moving any data.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ul>
-<li><strong>Data location / jurisdiction</strong> — data stored abroad
-falls under foreign laws (e.g., US PATRIOT Act).</li>
-<li><strong>Data protection &amp; privacy laws</strong> —
-<strong>GDPR</strong>, HIPAA, PCI-DSS; Nepal's <strong>Electronic
-Transactions Act 2063 / Privacy Act 2075</strong>.</li>
-<li><strong>Ownership of data &amp; IP</strong>;
-<strong>e-discovery</strong>, subpoenas, law-enforcement access.</li>
-<li><strong>Contracts &amp; SLAs</strong> — liability, penalties, breach
-notification, termination &amp; data return/deletion,
-<strong>exit/lock-in</strong>.</li>
-<li><strong>Compliance &amp; audit</strong> rights; <strong>third-party
-/ sub-contractor</strong> liability.</li>
-<li><strong>Cybercrime laws</strong>; copyright/licensing.</li>
+<li><strong>Data location and jurisdiction:</strong>
+<em>jurisdiction</em> means whose law has authority. Data stored abroad
+may be opened under that country's law, even without your
+agreement.</li>
+<li><strong>Data protection and privacy laws:</strong> rules for
+handling personal data. <strong>GDPR</strong> protects people in the
+European Union, <strong>HIPAA</strong> covers health data in the USA,
+and <strong>PCI-DSS</strong> is an industry standard for payment cards.
+In Nepal, the <strong>Electronic Transactions Act 2063</strong> and the
+<strong>Individual Privacy Act 2075</strong> apply.</li>
+<li><strong>Ownership of data and intellectual property:</strong> the
+contract should say that the data remains yours, and that the provider
+may not use it for its own purposes.</li>
+<li><strong>E-discovery and lawful access:</strong> a court or the
+police may order that data be handed over (a <em>subpoena</em>). The
+provider should tell you when the law allows it.</li>
+<li><strong>Contracts and SLAs:</strong> these fix the promised service,
+<em>liability</em> (who pays for damage), how soon a breach must be
+reported, and how data is returned and deleted at the end.</li>
+<li><strong>Compliance and audit rights:</strong> you may have to prove
+to a regulator that rules are followed, so you need the right to inspect
+the provider or see its audit reports.</li>
+<li><strong>Sub-contractors:</strong> your provider may use other
+companies. The contract should make it responsible for them.</li>
+<li><strong>Licensing and cybercrime:</strong> software licences must
+allow use in the cloud, and hacking or misuse is punished under
+cybercrime law.</li>
 </ul>
+</div>
 </section><section class="topic must" id="5-8-multi-tenancy-issues" data-sec="5-8-multi-tenancy-issues"><div class="tags"><span class="pri p3">Must know</span></div><h2>5.8 Multi-tenancy Issues</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Many customers share the same system, like tenants in one
@@ -1890,6 +3444,17 @@ building.</p>
 
 <p>Multi-tenancy is <mark>one shared instance serving many customers
 with logical isolation</mark>.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A block of flats is cheaper than separate houses, because the land,
+roof and lift are shared. But noise passes through the walls, one tenant
+may use all the water, and a fire affects everyone.
+<strong>Multi-tenancy</strong> gives the cloud its low price in the same
+way, and brings the same kind of problems. The word to keep repeating is
+<strong>isolation</strong>: tenants share the system, but must feel as
+if they are alone.</p>
 </div>
 
 <p><strong>Multi-tenancy:</strong> one instance/infrastructure
@@ -1933,12 +3498,49 @@ isolation of their data and config.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Models:</strong> shared DB+shared schema (cheap, weakest
-isolation) → shared DB + separate schema → separate DB per tenant
-(strong isolation, costly). <strong>Mitigation:</strong> strong
-isolation (hypervisor/containers), encryption per tenant, quotas/QoS,
-RBAC, tenant-aware monitoring, dedicated hosts for sensitive
-tenants.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Issues explained:</strong></p>
+<ul>
+<li><strong>Data leakage:</strong> a mistake in a query or setting shows
+one tenant's data to another. <em>Example:</em> a programmer forgets to
+filter by tenant ID.</li>
+<li><strong>Co-residency attack:</strong> an attacker deliberately gets
+a VM on the victim's host and spies through shared hardware.</li>
+<li><strong>Noisy neighbour:</strong> one tenant uses so much CPU or
+disk that others become slow.</li>
+<li><strong>Limited customization:</strong> a change for one tenant may
+affect all, so only settings can differ.</li>
+<li><strong>Different compliance needs:</strong> a hospital and a game
+company share the platform, but the law asks far more of the
+hospital.</li>
+<li><strong>Fault propagation:</strong> one failure or attack can reach
+every tenant at once.</li>
+</ul>
+<p><strong>Three ways to store tenants' data:</strong></p>
+<ul>
+<li><strong>Shared database, shared schema:</strong> all tenants' rows
+are in the same tables, marked with a tenant ID. Cheapest, but weakest
+isolation.</li>
+<li><strong>Shared database, separate schema:</strong> one database, but
+each tenant has its own tables. Medium cost and isolation.</li>
+<li><strong>Separate database per tenant:</strong> strongest isolation
+and easiest backup, but the most expensive.</li>
+</ul>
+<p><strong>Solutions:</strong></p>
+<ul>
+<li><strong>Strong isolation:</strong> separate tenants with
+hypervisors, containers and separate networks.</li>
+<li><strong>Encryption per tenant:</strong> each has its own key, so
+leaked data stays unreadable.</li>
+<li><strong>Quotas and QoS (quality of service):</strong> limits on use
+stop noisy neighbours.</li>
+<li><strong>RBAC and tenant-aware monitoring:</strong> check the tenant
+on every request, and watch each one separately.</li>
+<li><strong>Dedicated hosts:</strong> very sensitive tenants get
+hardware of their own.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the
@@ -2008,6 +3610,15 @@ format.</p>
 <p>A web service is <mark>software reached over standard Internet
 protocols with a machine-readable interface</mark> (SOAP, WSDL, UDDI, or
 REST).</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>A travel website shows flights from many airlines. It does not own
+that data; its program <strong>asks each airline's program</strong> over
+the Internet. The airline may use Java and the travel site Python, yet
+they understand each other because both follow the same standards. That
+is a web service: a website for programs instead of people.</p>
 </div>
 
 <p><strong>Definition:</strong> A <strong>web service</strong> is a
@@ -2086,8 +3697,51 @@ regardless of platform/language.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Role in cloud:</strong> cloud services (S3, Azure) exposed as
-web services/REST APIs; basis of SOA &amp; mash-ups.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>The SOAP family of standards:</strong></p>
+<ul>
+<li><strong>XML:</strong> a text format that marks data with tags, so
+that any system can read it.</li>
+<li><strong>SOAP:</strong> the rules for the message. Each message is an
+XML <em>envelope</em> with a <em>header</em> (extra information, such as
+security) and a <em>body</em> (the actual request or reply).</li>
+<li><strong>WSDL (Web Services Description Language):</strong> a
+document that describes the service: what operations it has, what they
+need, and its address. Like an instruction manual.</li>
+<li><strong>UDDI:</strong> a directory where services are published and
+found. Like a phone book.</li>
+</ul>
+<p><strong>How a call works:</strong></p>
+<ol type="1">
+<li><strong>Publish:</strong> the provider puts the service description
+in the registry.</li>
+<li><strong>Find:</strong> the consumer searches the registry and gets
+the description.</li>
+<li><strong>Bind and invoke:</strong> the consumer sends a request to
+the provider and gets a reply.</li>
+</ol>
+<p><strong>REST explained:</strong></p>
+<ul>
+<li><strong>REST (Representational State Transfer):</strong> a simpler
+style. Everything is a <em>resource</em> with its own address (URI),
+such as <code>/students/5</code>.</li>
+<li><strong>HTTP verbs do the work:</strong> GET reads, POST creates,
+PUT updates and DELETE removes.</li>
+<li><strong>Stateless:</strong> each request carries all the information
+needed, so any server can answer it.</li>
+<li><strong>JSON:</strong> the usual reply format, shorter and lighter
+than XML.</li>
+</ul>
+<p><strong>Benefits of web services:</strong> <em>interoperability</em>
+(different languages and platforms work together), <em>reuse</em> (one
+service for many applications) and <em>loose coupling</em> (each side
+can change inside without breaking the other).</p>
+<p><strong>Role in the cloud:</strong> almost every cloud service, such
+as Amazon S3, is controlled through a web API. Web services are also the
+building blocks of SOA and of <em>mash-ups</em>, which combine several
+services, such as a map with hotel prices.</p>
+</div>
 </section><section class="topic must" id="6-2-google-app-engine" data-sec="6-2-google-app-engine"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.2 Google App Engine</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Google runs your web app and scales it; you only write the code.</p>
@@ -2099,30 +3753,68 @@ web services/REST APIs; basis of SOA &amp; mash-ups.</p>
 applications</mark>, running them in a sandbox.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>You have written a web application. Normally you must now rent a
+server, install the operating system, set up a database, and worry about
+what happens if a million people arrive. With App Engine you upload the
+code, and Google does the rest: it starts more copies of your app when
+traffic grows and stops them when it falls. In return, you must follow
+the platform's rules.</p>
+</div>
+
 <p><strong>What:</strong> Google's <strong>PaaS</strong> to build and
 host <strong>scalable web applications</strong> on Google's
 infrastructure; no server management; <strong>auto-scaling</strong>; pay
 for resources used (free quota).</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>How a request travels:</strong></p>
+<ol type="1">
+<li><strong>Front end / load balancer:</strong> receives the user's
+request and chooses an instance.</li>
+<li><strong>App instance:</strong> a running copy of your application.
+More are started as traffic grows.</li>
+<li><strong>Services:</strong> the instance uses ready services for
+data, caching and background work.</li>
+<li><strong>Response:</strong> the result returns to the user.</li>
+</ol>
+<p><strong>Sandbox:</strong> a restricted, isolated space where the
+application runs. In the classic (standard) environment it cannot freely
+write to the local disk or run without a time limit. This keeps
+applications from harming each other, and lets Google move or copy them
+easily.</p>
+<p><strong>Main services:</strong></p>
 <ul>
-<li><strong>Languages:</strong> Python, Java, Go, PHP, Node.js, Ruby
-(runtimes).</li>
-<li><strong>Services:</strong> <strong>Datastore</strong> (NoSQL /
-Firestore), <strong>Memcache</strong>, <strong>Task queues</strong>,
-<strong>URL Fetch</strong>, <strong>Mail</strong>,
-<strong>Blobstore</strong>, <strong>Cron</strong>, <strong>Users API /
-authentication</strong>, <strong>Images</strong>.</li>
-<li><strong>Architecture:</strong> requests → <strong>front end / load
-balancer</strong> → <strong>app servers (sandbox instances)</strong> →
-services (datastore, memcache…). Apps run in a <strong>sandbox</strong>
-(restrictions: no file writes, no long-running threads, request
-timeout).</li>
-<li><strong>Features:</strong> automatic scaling &amp; load balancing,
-versioning/traffic splitting, built-in security, integrated monitoring,
-SDK for local testing.</li>
-<li><strong>Pros:</strong> easy, scalable, cheap start.
-<strong>Cons:</strong> <strong>vendor lock-in</strong>, sandbox
-restrictions, limited control.</li>
+<li><strong>Datastore (now Firestore):</strong> a NoSQL database that
+grows automatically.</li>
+<li><strong>Memcache:</strong> keeps frequently used data in memory, so
+that pages load faster.</li>
+<li><strong>Task queue:</strong> holds slow work, such as sending many
+emails, to be done in the background.</li>
+<li><strong>Cron:</strong> runs jobs at fixed times.</li>
+<li><strong>URL Fetch, Mail, Images, Blobstore, Users:</strong> for
+calling other sites, sending mail, editing pictures, storing large files
+and logging in with a Google account.</li>
 </ul>
+<p><strong>Features:</strong></p>
+<ul>
+<li><strong>Automatic scaling and load balancing:</strong> no manual
+work when traffic changes.</li>
+<li><strong>Versioning and traffic splitting:</strong> several versions
+stay online, and a new one can first be shown to a few users.</li>
+<li><strong>Several languages:</strong> Python, Java, Go, PHP, Node.js
+and Ruby.</li>
+<li><strong>Local SDK:</strong> the application can be tested on your
+own computer first.</li>
+</ul>
+<p><strong>Advantages:</strong> easy to start, no servers to manage, a
+free quota, and scaling without effort.</p>
+<p><strong>Disadvantages:</strong> <strong>vendor lock-in</strong>,
+because the code depends on Google's services; <strong>sandbox
+limits</strong>; and <strong>less control</strong> over the system.</p>
+</div>
+
 <figure class="fig"><pre class="mermaid">flowchart LR&#10;    U["Users"] --&gt; FE["Google front end / load balancer"] --&gt; A["App instances (sandbox)"]&#10;    A --&gt; D[("Datastore")] &amp; M["Memcache"] &amp; Q["Task queue"]</pre></figure>
 </section><section class="topic must" id="6-3-microsoft-azure-platform" data-sec="6-3-microsoft-azure-platform"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.3 Microsoft Azure Platform</h2><div class="callout plain"><span class="cl">In plain words</span>
 
@@ -2133,6 +3825,19 @@ restrictions, limited control.</li>
 
 <p>Azure offers <mark>IaaS, PaaS and SaaS</mark>; classic core: compute
 roles, storage, SQL database, Fabric Controller.</p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>App Engine gives one thing: a platform for web apps. Azure is more
+like a supermarket: virtual machines (IaaS), application platforms
+(PaaS) and finished software (SaaS) from one provider. Companies already
+using Windows, .NET or Office often choose it because these connect
+easily.</p>
+<p>A useful picture is a photo website. The <strong>web role</strong>
+receives the upload, puts a message in a <strong>queue</strong>, and
+replies at once. A <strong>worker role</strong> takes the message later
+and resizes the photo. The user never waits.</p>
 </div>
 
 <p><strong>What:</strong> Microsoft's cloud platform providing
@@ -2184,10 +3889,48 @@ Disk</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Features:</strong> supports .NET, Java, Python, Node; hybrid
-(Azure Stack); auto-scale; high availability (SLA); global reach.
-<strong>Role model:</strong> Web role ↔︎ queue ↔︎ Worker role = typical
-decoupled design.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Components explained:</strong></p>
+<ul>
+<li><strong>Web role:</strong> a machine prepared to run the website and
+answer users. It uses <strong>IIS</strong>, Microsoft's web server.</li>
+<li><strong>Worker role:</strong> a machine that does background
+processing, with no direct contact with users.</li>
+<li><strong>VM role / Virtual Machines:</strong> a full machine that you
+control yourself (IaaS).</li>
+<li><strong>Blob storage:</strong> for large unstructured files such as
+images, video and backups.</li>
+<li><strong>Table storage:</strong> a simple NoSQL store for large
+amounts of structured records.</li>
+<li><strong>Queue storage:</strong> holds messages between parts of an
+application, so that they can work at different speeds.</li>
+<li><strong>Azure SQL Database:</strong> a relational database that
+Microsoft maintains for you.</li>
+<li><strong>Fabric Controller:</strong> the "brain" of the data centre.
+It allocates machines, starts applications, watches their health and
+replaces those that fail.</li>
+<li><strong>Service Bus:</strong> passes messages reliably between
+separate applications.</li>
+<li><strong>Azure Active Directory (now Microsoft Entra ID):</strong>
+manages users and logins.</li>
+<li><strong>Traffic Manager and CDN:</strong> direct users to the best
+location, and keep copies of content near them.</li>
+</ul>
+<p><strong>Features:</strong></p>
+<ul>
+<li><strong>Many languages:</strong> .NET, Java, Python and
+Node.js.</li>
+<li><strong>Hybrid support:</strong> <strong>Azure Stack</strong> runs
+Azure services in your own data centre.</li>
+<li><strong>Auto-scaling and high availability:</strong> backed by an
+SLA.</li>
+<li><strong>Global reach:</strong> data centres in many regions.</li>
+</ul>
+<p><strong>Web role ↔︎ queue ↔︎ worker role</strong> is called a
+<em>decoupled design</em>: if one part is slow or fails, the message
+waits safely, and the other part continues.</p>
+</div>
 </section><section class="topic must" id="6-4-aneka" data-sec="6-4-aneka"><div class="tags"><span class="pri p3">Must know</span></div><h2>6.4 Aneka</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>A .NET toolkit that turns your own or rented machines into a cloud
@@ -2201,28 +3944,69 @@ task and MapReduce</mark> models on private, public or hybrid
 clouds.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>App Engine runs only on Google's machines. <strong>Aneka</strong> is
+different: it is software that you install on <strong>your own</strong>
+machines to turn them into a cloud. A university can join its laboratory
+PCs, idle at night, into one computing platform, and rent extra machines
+from Amazon when a deadline is near. Aneka hides where the work really
+runs. It was developed by Manjrasoft from research led by Rajkumar Buyya
+at the University of Melbourne.</p>
+</div>
+
 <p><strong>What:</strong> <strong>Aneka</strong> (Manjrasoft, University
 of Melbourne — Buyya) is a <strong>.NET-based PaaS / cloud application
 development framework</strong> that lets you build and deploy
 applications on <strong>private, public or hybrid clouds</strong> using
 multiple programming models.</p>
-<p><strong>Key features:</strong> multiple <strong>programming
-models</strong> (Thread, Task, MapReduce), <strong>dynamic
-provisioning</strong>, <strong>SLA/QoS-based scheduling &amp;
-accounting</strong>, runs on desktops, clusters, data centres and public
-clouds (Amazon, Azure) — <strong>cloud bursting</strong>.</p>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Key features:</strong></p>
+<ul>
+<li><strong>Multiple programming models:</strong> the same platform
+supports Thread, Task and MapReduce applications.</li>
+<li><strong>Dynamic provisioning:</strong> it adds machines when there
+is much work, and releases them afterwards.</li>
+<li><strong>Cloud bursting:</strong> when the private machines are full,
+extra work goes to a public cloud.</li>
+<li><strong>SLA and QoS-based scheduling:</strong> it considers the
+user's deadline and budget when placing work.</li>
+<li><strong>Accounting and billing:</strong> it records who used how
+much.</li>
+<li><strong>Runs anywhere:</strong> desktops, clusters, data centres and
+public clouds.</li>
+</ul>
+</div>
+
 <p><strong>Architecture (three layers):</strong></p>
 <figure class="fig"><pre class="mermaid">flowchart TB&#10;    A["Application development &amp; management layer — SDK, APIs, Management Studio/Console"]&#10;    B["Middleware (PaaS) layer — Container, Scheduling, Execution, Storage, Accounting, Reservation, Security services"]&#10;    C["Infrastructure layer — physical/virtual machines (desktop grid, cluster, public cloud)"]&#10;    A --&gt; B --&gt; C</pre></figure>
 
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Parts of the architecture:</strong></p>
 <ul>
-<li><strong>Container</strong> = Aneka's runtime hosted on each node,
-runs services. <strong>Master</strong> (scheduling, management) and
-<strong>Worker</strong> (execution) nodes.</li>
-<li><strong>Fabric services:</strong> resource provisioning, hardware
-profiling. <strong>Foundation services:</strong> storage, accounting,
-resource reservation, billing. <strong>Application services:</strong>
-scheduling &amp; execution per programming model.</li>
+<li><strong>Container:</strong> the Aneka software running on each
+machine. It is the basic unit of the Aneka cloud, and it hosts all the
+services. (This is not a Docker container.)</li>
+<li><strong>Master node:</strong> schedules the work and manages the
+other nodes.</li>
+<li><strong>Worker nodes:</strong> execute the work.</li>
 </ul>
+<p><strong>Services inside the middleware layer:</strong></p>
+<ul>
+<li><strong>Fabric services:</strong> deal with the machines themselves:
+finding hardware details, monitoring, and adding or removing nodes.</li>
+<li><strong>Foundation services:</strong> support all applications:
+storage, accounting, billing, licensing and resource reservation.</li>
+<li><strong>Application (execution) services:</strong> schedule and run
+the work of each programming model.</li>
+</ul>
+<p><strong>Top layer:</strong> the <strong>SDK</strong> (software
+development kit) for programmers and the <strong>Management
+Studio</strong> for administrators.</p>
+</div>
+
 <p><strong>Use:</strong> scientific computing, enterprise batch,
 bioinformatics, finance.</p>
 </section><section class="topic imp" id="6-5-comparison-gae-vs-azure-vs-aneka" data-sec="6-5-comparison-gae-vs-azure-vs-aneka"><div class="tags"><span class="pri p2">Important</span></div><h2>6.5 Comparison: GAE vs Azure vs Aneka</h2><div class="callout plain"><span class="cl">In plain words</span>
@@ -2234,6 +4018,15 @@ bioinformatics, finance.</p>
 
 <p><mark>App Engine is pure PaaS, Azure does all three, Aneka is a
 framework you can run on your own machines.</mark></p>
+</div>
+
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The fastest way to separate the three is to ask <strong>whose
+machines run it and how much is included</strong>. App Engine: Google's
+machines, platform only. Azure: Microsoft's machines, everything from
+VMs to software. Aneka: any machines, as it is a framework you install.
+Nearly every other difference follows from this.</p>
 </div>
 
 <div class="tw"><table>
@@ -2284,6 +4077,28 @@ framework you can run on your own machines.</mark></p>
 </tr>
 </tbody>
 </table></div>
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<ul>
+<li><strong>Service model:</strong> App Engine is PaaS only; Azure
+covers IaaS, PaaS and SaaS; Aneka is a PaaS framework.</li>
+<li><strong>Deployment:</strong> App Engine runs only on Google's cloud.
+Azure runs on Microsoft's cloud, and can extend to your data centre.
+Aneka runs on private, public or hybrid clouds.</li>
+<li><strong>Languages:</strong> App Engine and Azure support many; Aneka
+is for .NET.</li>
+<li><strong>Scaling:</strong> automatic in App Engine; automatic or
+manual in Azure; by adding nodes in Aneka (<em>dynamic
+provisioning</em>).</li>
+<li><strong>Lock-in:</strong> highest in App Engine because of its
+special services, and lowest in Aneka because you choose the
+machines.</li>
+<li><strong>Best use:</strong> App Engine for web applications with
+changing traffic; Azure for companies needing a full range, especially
+with Microsoft products; Aneka for research and heavy computing on
+existing machines.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="6-6-open-challenges" data-sec="6-6-open-challenges"><div class="tags"><span class="pri p2">Important</span></div><h2>6.6 Open Challenges</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Problems the cloud has not fully solved yet.</p>
@@ -2295,24 +4110,55 @@ framework you can run on your own machines.</mark></p>
 movement and billing.</mark></p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>The cloud is successful but not finished. These are areas where
+researchers and companies are still looking for good solutions. In an
+exam, write each one as <strong>problem, then why it is hard</strong>,
+and close with the new directions such as edge computing and
+serverless.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
 <ul>
-<li><strong>Cloud interoperability &amp; standards</strong>
-(portability, lock-in)</li>
-<li><strong>Scalability &amp; fault tolerance</strong>;
-<strong>performance unpredictability</strong></li>
-<li><strong>Security, privacy, trust</strong>;
-<strong>legal/regulatory</strong> compliance</li>
-<li><strong>Service Level Agreements</strong> (SLA) management, QoS,
-<strong>energy efficiency / green computing</strong></li>
-<li><strong>Data management</strong> — latency, bandwidth cost, big-data
-movement</li>
-<li><strong>Billing/pricing models</strong>; <strong>resource
-management</strong> and scheduling</li>
-<li><strong>Network dependency</strong>; <strong>skills gap</strong>;
-<strong>migration of legacy apps</strong></li>
-<li>Emerging: <strong>edge/fog computing, serverless, multi-cloud,
-containers</strong>.</li>
+<li><strong>Interoperability and standards:</strong> providers use
+different interfaces, so moving or combining services is difficult.
+Common standards exist, but not everybody follows them.</li>
+<li><strong>Scalability and fault tolerance:</strong> with thousands of
+machines, something is always broken. The system must grow and still
+hide failures.</li>
+<li><strong>Unpredictable performance:</strong> resources are shared, so
+speed changes with what the neighbours are doing.</li>
+<li><strong>Security, privacy and trust:</strong> data is on shared
+machines controlled by others, and laws differ between countries.</li>
+<li><strong>SLA management:</strong> it is hard to measure promised
+quality accurately, and to agree on who is at fault.</li>
+<li><strong>Energy efficiency (green computing):</strong> data centres
+use a great deal of electricity for machines and cooling. The aim is the
+same work with less power.</li>
+<li><strong>Data movement:</strong> sending terabytes over the Internet
+is slow and costly, so data tends to stay where it is.</li>
+<li><strong>Resource management and pricing:</strong> deciding which VM
+runs on which machine, at what price, while keeping everybody
+satisfied.</li>
+<li><strong>Legacy migration and skills gap:</strong> old applications
+were not designed for the cloud, and trained people are few.</li>
 </ul>
+<p><strong>New directions:</strong></p>
+<ul>
+<li><strong>Edge and fog computing:</strong> processing is done near the
+user or sensor to reduce delay. <em>Edge</em> is on or beside the
+device; <em>fog</em> is the local network between the device and the
+cloud.</li>
+<li><strong>Serverless:</strong> you supply functions, and the provider
+runs them only when needed.</li>
+<li><strong>Multi-cloud:</strong> using several providers together, to
+avoid depending on one.</li>
+<li><strong>Containers:</strong> light packages that run the same on any
+cloud.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="6-7-scientific-applications" data-sec="6-7-scientific-applications"><div class="tags"><span class="pri p2">Important</span></div><h2>6.7 Scientific Applications</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>How researchers use rented computing power.</p>
@@ -2324,20 +4170,49 @@ containers</strong>.</li>
 astronomy</mark> for large, bursty computations.</p>
 </div>
 
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p>Scientific computing comes in bursts. A researcher may need 500
+machines for three days and none for the rest of the month. Buying 500
+machines is impossible for most laboratories, and booking a
+supercomputer can mean a long wait. The cloud lets them rent the power
+for those three days and share the data with colleagues elsewhere.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Application areas:</strong></p>
 <ul>
-<li><strong>Healthcare/ bioinformatics:</strong> gene sequencing, drug
-discovery, medical imaging (ECG analysis, protein folding).</li>
-<li><strong>Geoscience:</strong> earthquake modelling, satellite image
-processing, weather/climate simulation, GIS.</li>
-<li><strong>Astronomy / physics:</strong> telescope data, CERN LHC data
-analysis.</li>
-<li><strong>Biology:</strong> genome analysis (BLAST), cancer research
-(BLAST on cloud).</li>
-<li><strong>Why cloud:</strong> elastic compute for bursty large
-simulations, cheap storage, <strong>collaboration</strong>,
-reproducibility, workflow engines (Pegasus, Kepler), HTC/MTC
-models.</li>
+<li><strong>Healthcare:</strong> heart signals (<strong>ECG</strong>)
+from a patient's wearable device are sent to the cloud, analysed at
+once, and the doctor is alerted if something is wrong.</li>
+<li><strong>Biology:</strong> <em>protein structure prediction</em>
+finds the 3D shape of a protein, which helps in designing medicines. It
+needs huge computation.</li>
+<li><strong>Genomics:</strong> <em>gene sequencing</em> reads DNA, and
+tools such as <strong>BLAST</strong> compare a sequence with millions of
+known ones. Many comparisons can run in parallel.</li>
+<li><strong>Geoscience:</strong> satellite images are processed to study
+land, floods and weather; earthquakes and climate are simulated.</li>
+<li><strong>Physics and astronomy:</strong> telescopes and particle
+experiments, such as CERN's LHC, produce more data than one laboratory
+can handle.</li>
 </ul>
+<p><strong>Why the cloud suits science:</strong></p>
+<ul>
+<li><strong>Elastic power:</strong> hundreds of machines for a short
+time, paid by the hour.</li>
+<li><strong>Large, cheap storage:</strong> for images, sequences and
+results.</li>
+<li><strong>Collaboration:</strong> teams in different countries use the
+same data and tools.</li>
+<li><strong>Reproducibility:</strong> the exact environment can be
+saved, so others can repeat the experiment.</li>
+<li><strong>Workflow engines:</strong> tools such as
+<strong>Pegasus</strong> and <strong>Kepler</strong> run long chains of
+steps in the right order.</li>
+</ul>
+</div>
 </section><section class="topic imp" id="6-8-business-and-consumer-applications" data-sec="6-8-business-and-consumer-applications"><div class="tags"><span class="pri p2">Important</span></div><h2>6.8 Business and Consumer Applications</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>Cloud services used by companies and by ordinary people.</p>
@@ -2349,22 +4224,63 @@ models.</li>
 media, email, storage, streaming</mark>.</p>
 </div>
 
-<p><strong>Business:</strong> <strong>CRM</strong> (Salesforce),
-<strong>ERP</strong> (SAP/Oracle Cloud, NetSuite),
-<strong>Productivity</strong> (Office 365, Google Workspace),
-<strong>Accounting</strong> (QuickBooks Online),
-<strong>HR/payroll</strong>, <strong>e-commerce</strong>,
-<strong>business analytics</strong>, <strong>supply chain</strong>,
-<strong>collaboration</strong> (Slack, Teams), video conferencing
-(Zoom), <strong>backup/DR</strong>. <strong>Consumer:</strong>
-<strong>Social networking</strong> (Facebook), <strong>email</strong>
-(Gmail), <strong>file storage</strong> (Dropbox, Google Drive, iCloud),
-<strong>media streaming</strong> (Netflix, Spotify, YouTube),
-<strong>online games</strong>, <strong>photo sharing</strong>,
-<strong>online office</strong> (Google Docs),
-<strong>e-learning</strong>, <strong>mobile apps</strong> back-ends.
-<strong>Benefits:</strong> accessibility, low cost, no installation,
-automatic updates, collaboration.</p>
+<div class="callout why"><span class="cl">Understand it</span>
+
+<p><strong>Business applications</strong> help an organisation run its
+work; <strong>consumer applications</strong> serve individuals in daily
+life. Businesses choose the cloud to avoid buying servers and to connect
+branches. Consumers mostly do not even notice that they use it: they
+only see that their photos are on every device. In an answer, define
+each type, then give the purpose with every example.</p>
+</div>
+
+<div class="callout points"><span class="cl">Points to write, explained</span>
+
+<p><strong>Business applications:</strong></p>
+<ul>
+<li><strong>CRM (customer relationship management):</strong> stores
+customer details, sales and complaints, so that every employee sees the
+same history. <em>Example:</em> Salesforce.</li>
+<li><strong>ERP (enterprise resource planning):</strong> joins finance,
+stock, purchasing and staff in one system, so that departments share the
+same data. <em>Examples:</em> SAP, Oracle Cloud, NetSuite.</li>
+<li><strong>Productivity and collaboration:</strong> documents, meetings
+and chat used by a team together. <em>Examples:</em> Office 365, Google
+Workspace, Slack, Zoom.</li>
+<li><strong>Accounting, HR and payroll:</strong> salaries, bills and
+attendance without local servers. <em>Example:</em> QuickBooks
+Online.</li>
+<li><strong>E-commerce and analytics:</strong> online shops that handle
+festival crowds, and reports that show sales trends.</li>
+<li><strong>Backup and disaster recovery:</strong> a safe copy of
+business data in another location.</li>
+</ul>
+<p><strong>Consumer applications:</strong></p>
+<ul>
+<li><strong>Social networking:</strong> billions of posts and photos are
+stored and shown quickly. <em>Example:</em> Facebook.</li>
+<li><strong>Email and file storage:</strong> reached from any device.
+<em>Examples:</em> Gmail, Google Drive, Dropbox, iCloud.</li>
+<li><strong>Media streaming:</strong> video and music are played without
+downloading the full file first. <em>Examples:</em> Netflix, YouTube,
+Spotify.</li>
+<li><strong>Online games:</strong> the game world and scores are kept on
+servers, so players everywhere meet in one place.</li>
+<li><strong>E-learning and online office:</strong> classes and documents
+in the browser. <em>Example:</em> Google Docs.</li>
+</ul>
+<p><strong>Common benefits:</strong></p>
+<ul>
+<li><strong>Accessibility:</strong> use it from any place and
+device.</li>
+<li><strong>Low cost:</strong> free or a small subscription, with no
+server to buy.</li>
+<li><strong>No installation, automatic updates:</strong> always the
+latest version.</li>
+<li><strong>Collaboration:</strong> many people work on the same thing
+together.</li>
+</ul>
+</div>
 </section><section class="topic must" id="which-is-which" data-sec="which-is-which"><div class="tags"><span class="pri p3">Must know</span></div><h2>Which is which</h2><div class="callout plain"><span class="cl">In plain words</span>
 
 <p>The pairs in this unit that are easiest to swap by mistake. Cover the

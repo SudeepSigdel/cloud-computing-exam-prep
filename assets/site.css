@@ -324,3 +324,8 @@ details.map[open] summary{background:none;border:0}
 .go.main,.go.main span{color:var(--bg)}
 .go.main:hover{background:var(--accent)}
 .side a.cta{font-weight:700;color:var(--accent)}
+
+/* longer explanations: plain text, no box */
+.callout.why,.callout.points{background:none;border-left:0;padding-left:0}
+.callout.points li{margin:.45em 0}
+@media print{.callout.points{break-inside:auto}}

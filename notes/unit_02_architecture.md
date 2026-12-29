@@ -6,6 +6,9 @@
 
 > [!KEY] A ==front end== (client) connects over the Internet to a ==back end== built as SaaS on PaaS on IaaS on hardware.
 
+> [!WHY]
+> A **reference architecture** is a standard picture that everyone can use to talk about cloud systems. Think of a restaurant. The dining room, menu and waiter are what you see (front end); the kitchen, cooks and store room do the work (back end). You never enter the kitchen, and you do not need to. In the cloud, the browser on your phone is the dining room, and the provider's data centre is the kitchen.
+
 ```mermaid
 flowchart TB
     U["Cloud consumers (browser / app)"] --> SaaS
@@ -15,8 +18,25 @@ flowchart TB
       IaaS --> HW["Physical hardware / Data centre + virtualization layer"]
     end
 ```
-- **Front end:** client devices, browser, interface. **Back end:** servers, storage, VMs, management, security. Connected through the **Internet**.
-- **NIST actors:** Cloud **consumer**, **provider**, **auditor**, **broker**, **carrier**.
+
+> [!POINTS]
+> **Two sides:**
+> - **Front end:** everything the user touches: the device, the browser or app, and the interface it shows.
+> - **Back end:** everything the provider runs: servers, storage, virtual machines, management software and security.
+> - **Network (Internet):** carries requests and replies between the two.
+>
+> **Back-end layers, bottom to top:**
+> - **Hardware and virtualization:** physical servers, divided into virtual ones by a hypervisor.
+> - **IaaS layer:** offers those virtual servers, storage and networks to customers.
+> - **PaaS layer:** adds operating system, runtime and database, so that developers can deploy code.
+> - **SaaS layer:** finished applications that people use directly.
+>
+> **Five actors named by NIST:**
+> - **Cloud consumer:** the person or organisation that uses the service.
+> - **Cloud provider:** the company that owns and runs it, such as AWS.
+> - **Cloud auditor:** an independent examiner who checks security, privacy and performance.
+> - **Cloud broker:** a middleman who helps consumers choose, combine or manage services from several providers.
+> - **Cloud carrier:** the telecom company whose network connects consumer and provider.
 
 ## 2.2 Service Models | must
 
@@ -24,21 +44,47 @@ flowchart TB
 
 > [!KEY] ==IaaS gives infrastructure, PaaS gives a development platform, SaaS gives finished software.==
 
+> [!WHY]
+> Running an application needs a stack of things: building, servers, operating system, database, and finally the application. The three service models only differ in **where the line is drawn** between what the provider manages and what you manage. As you go from IaaS to PaaS to SaaS, your work decreases, and so does your control. In an exam, write the definition of each, who uses it, what each side manages, two examples, and one advantage and one disadvantage.
+
 ### Infrastructure as a Service (IaaS)
-- Provider offers **virtualized compute, storage, networking** on demand. User installs OS, middleware, apps.
-- **Examples:** Amazon EC2/S3, Azure Virtual Machines, Google Compute Engine, Rackspace.
-- **+** full control, no hardware cost, scale fast. **−** user must manage OS/patching, needs expertise, security shared.
-- **Use:** hosting websites, test/dev, storage/backup, high-performance computing.
+
+**Definition:** IaaS gives virtual machines, storage and networks on demand over the Internet. It is like renting an empty flat: the building is ready, and you bring the furniture.
+
+- **You manage:** operating system, middleware, runtime, application and data.
+- **Provider manages:** buildings, physical servers, storage, network and the virtualization layer.
+- **Used by:** system administrators and IT teams.
+- **Examples:** Amazon EC2 (servers) and S3 (storage), Azure Virtual Machines, Google Compute Engine.
+- **Advantage, full control:** you can install any operating system or software you like.
+- **Advantage, no hardware cost:** you scale up or down in minutes and buy nothing.
+- **Disadvantage, more work:** you must patch and secure the operating system yourself, which needs skilled staff.
+- **Used for:** website hosting, testing, backup, and heavy computing for a short time.
 
 ### Platform as a Service (PaaS)
-- Provider offers a **development & deployment platform** (OS, runtime, database, web server) — developer writes only code.
-- **Examples:** Google App Engine, Microsoft Azure App Service, Heroku, AWS Elastic Beanstalk.
-- **+** faster development, no server management, auto-scaling. **−** less control, **vendor lock-in**, language/runtime limits.
+
+**Definition:** PaaS gives a ready platform (operating system, language runtime, database, web server) on which developers build, test and deploy applications. It is like a furnished kitchen: you come and cook.
+
+- **You manage:** only your application code and data.
+- **Provider manages:** everything below, including the operating system, updates and scaling.
+- **Used by:** developers.
+- **Examples:** Google App Engine, Azure App Service, Heroku, AWS Elastic Beanstalk.
+- **Advantage, faster development:** no time is spent installing or maintaining servers.
+- **Advantage, automatic scaling:** the platform adds capacity when traffic increases.
+- **Disadvantage, vendor lock-in:** code written for one platform's special services is hard to move elsewhere.
+- **Disadvantage, limited choice:** you can use only the languages and versions that the platform supports.
 
 ### Software as a Service (SaaS)
-- Provider hosts a **complete application** accessed through browser/thin client; subscription based.
+
+**Definition:** SaaS gives a complete application that users open in a browser, usually by subscription. It is like eating in a restaurant: you only enjoy the meal.
+
+- **You manage:** nothing technical; only your accounts, settings and the data you enter.
+- **Provider manages:** the application and everything beneath it.
+- **Used by:** ordinary end users.
 - **Examples:** Gmail, Google Docs, Office 365, Salesforce, Dropbox, Zoom.
-- **+** no install/maintenance, accessible anywhere, auto-updates. **−** little customization, data security/privacy, depends on Internet.
+- **Advantage, no installation or maintenance:** it opens in a browser, and updates arrive automatically.
+- **Advantage, access anywhere:** your work is on the server, not on one computer.
+- **Disadvantage, little customization:** everyone uses nearly the same software.
+- **Disadvantage, data is with the provider:** you depend on its security and on your Internet connection.
 
 ### Comparison ⭐⭐⭐
 | | **IaaS** | **PaaS** | **SaaS** |
@@ -50,15 +96,22 @@ flowchart TB
 | Control | Highest | Medium | Lowest |
 | Example | AWS EC2 | Google App Engine | Gmail |
 
-**Pizza analogy:** IaaS = bring your own dough & toppings (kitchen provided); PaaS = pizza base provided, add toppings; SaaS = eat ready pizza at restaurant.
+**Pizza analogy:** IaaS = the kitchen is provided and you bring dough and toppings; PaaS = the base is provided and you add toppings; SaaS = you eat a ready pizza.
 
-*Others:* **XaaS** — DaaS (Desktop), StaaS (Storage), **FaaS / Serverless** (Lambda), DBaaS, Security-as-a-Service.
+**Other "as a service" names (XaaS, anything as a service):**
+- **DaaS (Desktop):** your whole desktop runs in the cloud and is shown on your screen.
+- **StaaS (Storage):** storage space rented on demand.
+- **DBaaS (Database):** a database that the provider installs, backs up and patches.
+- **FaaS (Function), or serverless:** you upload one small function; it runs only when an event calls it, and you pay per run. *Example:* AWS Lambda.
 
 ## 2.3 Deployment Models | must
 
 > [!PLAIN] Who is allowed to use the cloud: anyone, one organisation, a group, or a mix.
 
 > [!KEY] ==Public is shared by all, private by one organisation, community by similar organisations, hybrid combines two or more.==
+
+> [!WHY]
+> This is about **who shares the cloud with you**. Compare it with transport. A public cloud is a city bus: cheap and open to all. A private cloud is your own car: costly, but only yours. A community cloud is a school bus: shared by people with the same purpose. A hybrid cloud is using your own car every day and booking a taxi when many guests come.
 
 | Model | Definition | Examples | + | − |
 |---|---|---|---|---|
@@ -72,11 +125,21 @@ flowchart LR
     P["Private cloud<br/>(sensitive data)"] <--> H(("Hybrid<br/>link")) <--> PU["Public cloud<br/>(burst / web)"]
 ```
 
+> [!POINTS]
+> - **Public cloud:** owned and run by a provider, and offered to the general public over the Internet. Many customers share the same hardware. It is *cheap* because the cost is spread over many users, and *easy* because the provider maintains it. The weak point is *less control* over where the data is and how it is protected.
+> - **Private cloud:** built for one organisation only. It can be in the organisation's own building (*on-premises*) or hosted by another company. It gives the *best control and security*, but the organisation pays for hardware and skilled staff, and it can grow only up to the hardware owned.
+> - **Community cloud:** shared by several organisations with common needs, such as banks under the same regulations or a group of universities. The *cost is shared* and the rules suit everyone, but the members must agree on how it is managed.
+> - **Hybrid cloud:** two or more clouds that stay separate but are connected, so data and applications can move between them. Sensitive data stays private and public power is used when needed. It is *flexible*, but harder to connect, manage and secure.
+> - **Cloud bursting:** the best-known hybrid use. An application normally runs in the private cloud, and the extra load "bursts" to a public cloud at peak time. *Example:* an exam board during result day.
+
 ## 2.4 Cloud Design and Implementation using SOA | imp
 
 > [!PLAIN] Build software as small services that find and call each other, then run them on the cloud.
 
 > [!KEY] SOA is ==loosely coupled, reusable services== with three roles: ==provider, registry, consumer== (publish, find, bind).
+
+> [!WHY]
+> Suppose a ticket-booking website is one huge program. Changing the payment part may break the search part. With **SOA** (Service-Oriented Architecture), it is split into small services (search, payment, email), each doing one business job and offering a clear interface. Other programs can use the same payment service. SOA tells you **how to design** the software, and the cloud gives you **the place to run it** and grow each service separately.
 
 **SOA (Service-Oriented Architecture):** design style in which software is built as **loosely coupled, reusable services** that communicate via standard protocols (SOAP/REST, WSDL, UDDI, HTTP/XML).
 
@@ -89,7 +152,27 @@ flowchart LR
 ```
 **Relation to cloud:** cloud = **delivery/infrastructure**, SOA = **design/architecture**. Cloud services (SaaS/PaaS) are exposed as web services; SOA gives **loose coupling, reusability, interoperability, composition (orchestration)**; cloud gives elasticity & pay-per-use. *Cloud + SOA* → "everything as a service".
 
-**Implementation steps:** identify business services → define interfaces (WSDL/REST API) → implement as stateless services → deploy on cloud (IaaS/PaaS) → register in registry → compose/orchestrate (BPEL) → secure, monitor, bill.
+> [!POINTS]
+> **The three roles and three actions:**
+> - **Service provider:** creates the service and **publishes** its description.
+> - **Service registry (broker):** a directory of services, like a phone book. Consumers **find** services here. The older standard for it is UDDI.
+> - **Service consumer:** the program that needs the service. It **binds** to the provider, meaning it connects and calls the service.
+>
+> **Principles of SOA:**
+> - **Loose coupling:** services depend on each other as little as possible, so one can be changed without breaking the rest.
+> - **Reusability:** one service, such as login, is used by many applications.
+> - **Interoperability:** services written in different languages can work together, because they use standard protocols.
+> - **Composition (orchestration):** small services are joined to make a bigger process. *Example:* booking = check seat + take payment + send ticket.
+> - **Statelessness:** a service does not remember earlier requests, so any copy of it can answer. This makes scaling easy.
+>
+> **Steps to implement SOA on the cloud:**
+> 1. **Identify services:** find the separate business jobs, such as payment or billing.
+> 2. **Define interfaces:** write what each service accepts and returns, using WSDL or a REST API.
+> 3. **Build:** write each one as an independent, stateless service.
+> 4. **Deploy:** run them on IaaS or PaaS.
+> 5. **Register:** list them so that others can find them.
+> 6. **Compose:** connect services into complete business processes. BPEL is a language for this.
+> 7. **Secure, monitor and bill:** control access, watch performance and measure use.
 
 | SOA | Cloud |
 |---|---|
@@ -103,17 +186,38 @@ flowchart LR
 
 > [!KEY] ==Security protects data, trust is confidence in the provider, privacy is control over personal data.==
 
-- **Security:** protect confidentiality, integrity, availability (CIA) — authentication, authorization, encryption (at rest & in transit), firewalls, IDS, isolation of VMs, backups.
-- **Trust:** confidence that provider will behave as promised — built through **SLAs, audits/certifications (ISO 27001, SOC 2), transparency, reputation, third-party assessment**.
-- **Privacy:** control over personal data — where stored, who accesses, retention, **legal jurisdiction**, data-protection laws (GDPR); risks: data breaches, insider access, data remanence, cross-border storage.
-- **Shared responsibility model:** provider secures *the cloud* (hardware, hypervisor); customer secures *what's in the cloud* (data, access, config).
-- Measures: encryption, IAM + MFA, data masking, audit logs, compliance, contract terms.
+> [!WHY]
+> These three words sound similar but ask different questions. Suppose you keep your gold in a bank locker. **Security** is the lock, guard and camera. **Trust** is your belief that the bank is honest and will still be there next year. **Privacy** is that nobody at the bank tells others what you keep. A cloud can be very secure and still break your privacy, for example by using your data for advertising. Good answers define all three separately and then give the measures for each.
+
+> [!POINTS]
+> **Security** means protecting data and services from unauthorised access, change and loss.
+> - **Confidentiality, integrity, availability (CIA):** only allowed people see the data, nobody alters it secretly, and it is reachable when needed.
+> - **Authentication and authorization:** *authentication* checks who you are; *authorization* decides what you may do.
+> - **Encryption:** data is turned into unreadable code, both *at rest* (on disk) and *in transit* (on the network).
+> - **Firewall and IDS:** a *firewall* blocks unwanted traffic; an *intrusion detection system* raises an alarm on suspicious activity.
+>
+> **Trust** is the customer's confidence that the provider will behave as promised. It is built by:
+> - **SLA:** a written promise with penalties.
+> - **Audits and certificates:** independent proof of good practice, such as ISO 27001 or SOC 2.
+> - **Transparency and reputation:** the provider openly reports its methods and incidents, and has a good record.
+>
+> **Privacy** is a person's control over their own personal data: what is collected, who sees it, and how long it is kept. The main risks are:
+> - **Unknown location:** data may be stored in a country with different laws (*jurisdiction*).
+> - **Insider access:** the provider's staff may be able to see it.
+> - **Data remanence:** traces of data stay on the disk after deletion.
+>
+> **Shared responsibility model:** the provider protects the cloud itself (buildings, hardware, hypervisor), and the customer protects what they put in it (data, passwords, settings). Many real leaks happen because the customer left a setting open.
+>
+> **Measures to write:** encryption, identity management with **MFA** (multi-factor authentication: password plus a second proof such as a phone code), data masking, audit logs, and clear contract terms.
 
 ## 2.6 Cloud Architecture Layers | basic
 
 > [!PLAIN] The stack from the machines at the bottom to the app you see at the top.
 
 > [!KEY] ==Hardware → virtualization → infrastructure → platform → application.==
+
+> [!WHY]
+> A cloud is built in layers, like a building: foundation, structure, rooms, and then people living in them. Each layer uses the one below and serves the one above, without knowing its inner details. This separation is useful, because the provider can replace a broken server without any application noticing.
 
 | Layer | Role |
 |---|---|
@@ -122,6 +226,13 @@ flowchart LR
 | Infrastructure | VM, storage, network (IaaS) |
 | Virtualization | Hypervisor abstracts hardware |
 | Hardware / Data centre | Servers, power, cooling |
+
+> [!POINTS]
+> - **Hardware / data-centre layer:** the real machines: servers, disks, network switches, power supply and cooling. Everything else depends on it.
+> - **Virtualization layer:** a hypervisor divides the physical machines into many virtual ones and pools them. This layer makes sharing and elasticity possible.
+> - **Infrastructure layer (IaaS):** offers virtual machines, storage and networks as a service.
+> - **Platform layer (PaaS):** adds operating system, programming runtime and database, so that developers can deploy applications directly.
+> - **Application layer (SaaS):** the finished software that the end user sees.
 
 ## Which is which | must
 
